@@ -1,0 +1,376 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------
+| Tool Version     : Vivado v.2022.2 (win64) Build 3671981 Fri Oct 14 05:00:03 MDT 2022
+| Date             : Fri Nov 20 01:32:42 2026
+| Host             : Yehia running 64-bit major release  (build 9200)
+| Command          : report_power -file F:/thesis_imp/Edge-ViT-Gated/vivado_impl/power.rpt
+| Design           : ViT_compute
+| Device           : xczu9eg-ffvb1156-2-e
+| Design State     : routed
+| Grade            : extended
+| Process          : typical
+| Characterization : Production
+---------------------------------------------------------------------------------------------------
+
+Power Report
+
+Table of Contents
+-----------------
+1. Summary
+1.1 On-Chip Components
+1.2 Power Supply Summary
+1.3 Confidence Level
+2. Settings
+2.1 Environment
+2.2 Clock Constraints
+3. Detailed Reports
+3.1 By Hierarchy
+
+1. Summary
+----------
+
++--------------------------+--------------+
+| Total On-Chip Power (W)  | 6.260        |
+| Design Power Budget (W)  | Unspecified* |
+| Power Budget Margin (W)  | NA           |
+| Dynamic (W)              | 5.601        |
+| Device Static (W)        | 0.659        |
+| Effective TJA (C/W)      | 1.0          |
+| Max Ambient (C)          | 93.9         |
+| Junction Temperature (C) | 31.1         |
+| Confidence Level         | Medium       |
+| Setting File             | ---          |
+| Simulation Activity File | ---          |
+| Design Nets Matched      | NA           |
++--------------------------+--------------+
+* Specify Design Power Budget using, set_operating_conditions -design_power_budget <value in Watts>
+
+
+1.1 On-Chip Components
+----------------------
+
++--------------------------+-----------+----------+-----------+-----------------+
+| On-Chip                  | Power (W) | Used     | Available | Utilization (%) |
++--------------------------+-----------+----------+-----------+-----------------+
+| Clocks                   |     0.844 |        3 |       --- |             --- |
+| CLB Logic                |     1.265 |   249412 |       --- |             --- |
+|   LUT as Logic           |     0.782 |    72758 |    274080 |           26.55 |
+|   LUT as Distributed RAM |     0.165 |     8758 |    144000 |            6.08 |
+|   LUT as Shift Register  |     0.164 |     8090 |    144000 |            5.62 |
+|   Register               |     0.099 |   125490 |    548160 |           22.89 |
+|   CARRY8                 |     0.056 |     4950 |     34260 |           14.45 |
+|   BUFG                   |    <0.001 |        5 |        32 |           15.63 |
+|   Others                 |     0.000 |     3039 |       --- |             --- |
+|   F7/F8 Muxes            |     0.000 |     1185 |    274080 |            0.43 |
+| Signals                  |     1.797 |   280669 |       --- |             --- |
+| Block RAM                |     0.775 |      457 |       912 |           50.11 |
+| DSPs                     |     0.920 |     1612 |      2520 |           63.97 |
+| Static Power             |     0.659 |          |           |                 |
+| Total                    |     6.260 |          |           |                 |
++--------------------------+-----------+----------+-----------+-----------------+
+
+
+1.2 Power Supply Summary
+------------------------
+
++-----------------+-------------+-----------+-------------+------------+-------------+-------------+------------+
+| Source          | Voltage (V) | Total (A) | Dynamic (A) | Static (A) | Powerup (A) | Budget (A)  | Margin (A) |
++-----------------+-------------+-----------+-------------+------------+-------------+-------------+------------+
+| Vccint          |       0.850 |     6.764 |       6.537 |      0.227 |       NA    | Unspecified | NA         |
+| Vccint_io       |       0.850 |     0.036 |       0.000 |      0.036 |       NA    | Unspecified | NA         |
+| Vccbram         |       0.850 |     0.056 |       0.053 |      0.004 |       NA    | Unspecified | NA         |
+| Vccaux          |       1.800 |     0.192 |       0.000 |      0.192 |       NA    | Unspecified | NA         |
+| Vccaux_io       |       1.800 |     0.033 |       0.000 |      0.033 |       NA    | Unspecified | NA         |
+| Vcco33          |       3.300 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| Vcco25          |       2.500 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| Vcco18          |       1.800 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| Vcco15          |       1.500 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| Vcco135         |       1.350 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| Vcco12          |       1.200 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| Vcco10          |       1.000 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| Vccadc          |       1.800 |     0.008 |       0.000 |      0.008 |       NA    | Unspecified | NA         |
+| VCC_PSINTFP     |       0.850 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| VCC_PSINTLP     |       0.850 |     0.006 |       0.000 |      0.006 |       NA    | Unspecified | NA         |
+| VPS_MGTRAVCC    |       0.850 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| VCC_PSINTFP_DDR |       0.850 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| VCC_PSPLL       |       1.200 |     0.002 |       0.000 |      0.002 |       NA    | Unspecified | NA         |
+| VPS_MGTRAVTT    |       1.800 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| VCCO_PSDDR_504  |       1.200 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| VCC_PSAUX       |       1.800 |     0.002 |       0.000 |      0.002 |       NA    | Unspecified | NA         |
+| VCC_PSBATT      |       1.200 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| VCC_PSDDR_PLL   |       1.800 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| VCCO_PSIO0_500  |       3.300 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| VCCO_PSIO1_501  |       3.300 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| VCCO_PSIO2_502  |       3.300 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| VCCO_PSIO3_503  |       3.300 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| VCC_PSADC       |       1.800 |     0.002 |       0.000 |      0.002 |       NA    | Unspecified | NA         |
+| MGTAVcc         |       0.900 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| MGTAVtt         |       1.200 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| MGTVccaux       |       1.800 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
++-----------------+-------------+-----------+-------------+------------+-------------+-------------+------------+
+
+
+1.3 Confidence Level
+--------------------
+
++-----------------------------+------------+------------------------------------------------+------------------------------------------------------------------------------------------------------------+
+| User Input Data             | Confidence | Details                                        | Action                                                                                                     |
++-----------------------------+------------+------------------------------------------------+------------------------------------------------------------------------------------------------------------+
+| Design implementation state | High       | Design is routed                               |                                                                                                            |
+| Clock nodes activity        | High       | User specified more than 95% of clocks         |                                                                                                            |
+| I/O nodes activity          | High       | User specified more than 95% of inputs         |                                                                                                            |
+| Internal nodes activity     | Medium     | User specified less than 25% of internal nodes | Provide missing internal nodes activity with simulation results or by editing the "By Resource Type" views |
+| Device models               | High       | Device models are Production                   |                                                                                                            |
+|                             |            |                                                |                                                                                                            |
+| Overall confidence level    | Medium     |                                                |                                                                                                            |
++-----------------------------+------------+------------------------------------------------+------------------------------------------------------------------------------------------------------------+
+
+
+2. Settings
+-----------
+
+2.1 Environment
+---------------
+
++-----------------------+--------------------------+
+| Ambient Temp (C)      | 25.0                     |
+| ThetaJA (C/W)         | 1.0                      |
+| Airflow (LFM)         | 250                      |
+| Heat Sink             | medium (Medium Profile)  |
+| ThetaSA (C/W)         | 1.5                      |
+| Board Selection       | medium (10"x10")         |
+| # of Board Layers     | 12to15 (12 to 15 Layers) |
+| Board Temperature (C) | 25.0                     |
++-----------------------+--------------------------+
+
+
+2.2 Clock Constraints
+---------------------
+
++--------+--------+-----------------+
+| Clock  | Domain | Constraint (ns) |
++--------+--------+-----------------+
+| ap_clk | ap_clk |             3.6 |
++--------+--------+-----------------+
+
+
+3. Detailed Reports
+-------------------
+
+3.1 By Hierarchy
+----------------
+
++-------------------------------------------------------------------------------------------------+-----------+
+| Name                                                                                            | Power (W) |
++-------------------------------------------------------------------------------------------------+-----------+
+| ViT_compute                                                                                     |     5.601 |
+|   control_s_axi_U                                                                               |     0.023 |
+|   expert_queues_1_U                                                                             |     0.004 |
+|   grp_apply_reuse_fu_964                                                                        |     0.088 |
+|     grp_apply_reuse_Pipeline_ln63_for_each_dim_block_fu_74                                      |     0.088 |
+|       mul_32s_23ns_54_2_1_U1324                                                                 |     0.001 |
+|       mul_32s_23ns_54_2_1_U1325                                                                 |     0.002 |
+|       mul_32s_23ns_54_2_1_U1326                                                                 |     0.001 |
+|       mul_32s_23ns_54_2_1_U1327                                                                 |     0.001 |
+|       mul_32s_23ns_54_2_1_U1328                                                                 |     0.001 |
+|       mul_32s_23ns_54_2_1_U1329                                                                 |     0.001 |
+|       mul_32s_23ns_54_2_1_U1330                                                                 |     0.002 |
+|       mul_32s_23ns_54_2_1_U1331                                                                 |     0.002 |
+|       mul_32s_23ns_54_2_1_U1332                                                                 |     0.002 |
+|       mul_32s_23ns_54_2_1_U1333                                                                 |     0.002 |
+|       mul_32s_23ns_54_2_1_U1334                                                                 |     0.002 |
+|       mul_32s_23ns_54_2_1_U1335                                                                 |     0.001 |
+|       mul_32s_23ns_54_2_1_U1336                                                                 |     0.001 |
+|       mul_32s_23ns_54_2_1_U1337                                                                 |     0.001 |
+|       mul_32s_23ns_54_2_1_U1338                                                                 |     0.001 |
+|       mul_32s_23ns_54_2_1_U1339                                                                 |     0.002 |
+|       mul_32s_23ns_54_2_1_U1340                                                                 |     0.002 |
+|       mul_32s_23ns_54_2_1_U1341                                                                 |     0.001 |
+|       mul_32s_23ns_54_2_1_U1342                                                                 |     0.002 |
+|       mul_32s_23ns_54_2_1_U1343                                                                 |     0.001 |
+|       mul_32s_23ns_54_2_1_U1344                                                                 |     0.001 |
+|       mul_32s_23ns_54_2_1_U1345                                                                 |     0.001 |
+|       mul_32s_23ns_54_2_1_U1346                                                                 |     0.001 |
+|       mul_32s_23ns_54_2_1_U1347                                                                 |     0.002 |
+|       mul_32s_23ns_54_2_1_U1348                                                                 |     0.001 |
+|       mul_32s_23ns_54_2_1_U1349                                                                 |     0.001 |
+|       mul_32s_23ns_54_2_1_U1350                                                                 |     0.002 |
+|       mul_32s_23ns_54_2_1_U1351                                                                 |     0.001 |
+|       mul_32s_23ns_54_2_1_U1352                                                                 |     0.002 |
+|       mul_32s_23ns_54_2_1_U1353                                                                 |     0.001 |
+|       mul_32s_23ns_54_2_1_U1354                                                                 |     0.001 |
+|       mul_32s_23ns_54_2_1_U1355                                                                 |     0.002 |
+|   grp_compute_add_fu_940                                                                        |     0.025 |
+|     grp_compute_add_Pipeline_ln11_for_each_i_fu_71                                              |     0.024 |
+|   grp_compute_attn_matmul_v_fu_911                                                              |     1.042 |
+|     attn_matmul_v_stream_U                                                                      |     0.004 |
+|       U_ViT_compute_fifo_w256_d2_S_x0_ShiftReg                                                  |     0.003 |
+|     attn_softmax_info_stream_U                                                                  |     0.004 |
+|       U_ViT_compute_fifo_w256_d2_S_x0_ShiftReg                                                  |     0.003 |
+|     attn_stream_U                                                                               |     0.003 |
+|       U_ViT_compute_fifo_w128_d2_S_x_ShiftReg                                                   |     0.003 |
+|     compute_attn_matmul_v_7_U0                                                                  |     0.965 |
+|       grp_compute_attn_matmul_v_7_Pipeline_ln478_for_each_v_patch_ln480_for_block_dim_fu_224    |     0.951 |
+|     prepare_attn_U0                                                                             |     0.025 |
+|       grp_prepare_attn_Pipeline_ln391_for_each_k_patch_ln393_for_offset_q_patch_fu_204          |     0.021 |
+|     qxk_out_stream_U                                                                            |     0.005 |
+|       U_ViT_compute_fifo_w512_d2_S_x0_ShiftReg                                                  |     0.005 |
+|     read_attn_U0                                                                                |     0.018 |
+|       grp_read_attn_Pipeline_ln350_for_each_q_patch_block_ln353_for_each_k_patch_ln355_s_fu_126 |     0.010 |
+|       grp_read_attn_Pipeline_ln362_for_each_k_patch_ln365_for_each_q_patch_offset_fu_136        |     0.006 |
+|     read_attn_softmax_info_U0                                                                   |     0.002 |
+|       grp_read_attn_softmax_info_Pipeline_ln422_for_each_q_patch_fu_64                          |     0.001 |
+|     read_kv_6_U0                                                                                |     0.005 |
+|       grp_read_kv_6_Pipeline_ln55_for_each_k_patch_ln57_for_block_dim_fu_74                     |     0.004 |
+|     v_stream_U                                                                                  |     0.003 |
+|       U_ViT_compute_fifo_w256_d2_S_x0_ShiftReg                                                  |     0.003 |
+|     write_attn_matmul_v_U0                                                                      |     0.007 |
+|       grp_write_attn_matmul_v_Pipeline_ln442_for_block_dim_fu_68                                |     0.006 |
+|   grp_compute_linear_fu_667                                                                     |     1.423 |
+|     compute_linear_on_stream_U0                                                                 |     1.344 |
+|       grp_compute_linear_on_stream_Pipeline_ln461_for_each_i_fu_110                             |     1.342 |
+|       mul_mul_14ns_9ns_21_4_1_U809                                                              |     0.001 |
+|     in_stream_U                                                                                 |     0.008 |
+|       U_ViT_compute_fifo_w512_d48_A_ram                                                         |     0.008 |
+|     out_stream_U                                                                                |     0.006 |
+|       U_ViT_compute_fifo_w512_d2_S_ShiftReg                                                     |     0.006 |
+|     read_in_stream_U0                                                                           |     0.032 |
+|       grp_read_in_stream_direct_fu_114                                                          |     0.012 |
+|       grp_read_in_stream_indirect_fu_98                                                         |     0.020 |
+|     write_out_stream_U0                                                                         |     0.031 |
+|       grp_write_out_stream_direct_fu_85                                                         |     0.008 |
+|       grp_write_out_stream_indirect_fu_72                                                       |     0.022 |
+|   grp_compute_norm_fu_850                                                                       |     0.333 |
+|     dataflow_in_loop_ln147_for_each_patch_U0                                                    |     0.333 |
+|       layernorm_accumulate_U0                                                                   |     0.128 |
+|       layernorm_output_U0                                                                       |     0.195 |
+|       x_patch_data_M_elems_V_1_U                                                                |     0.001 |
+|       x_patch_data_M_elems_V_4_U                                                                |     0.001 |
+|       x_patch_data_M_elems_V_6_U                                                                |     0.001 |
+|       x_patch_data_M_elems_V_U                                                                  |     0.001 |
+|   grp_compute_patch_embed_fu_817                                                                |     0.248 |
+|     grp_compute_patch_embed_Pipeline_ln160_for_block_dim_fu_134                                 |     0.003 |
+|     grp_compute_patch_embed_Pipeline_ln169_for_each_det_ln171_for_block_dim_fu_144              |     0.003 |
+|     grp_dataflow_parent_loop_proc_fu_114                                                        |     0.240 |
+|       dataflow_in_loop_ln150_for_block_y_U0                                                     |     0.240 |
+|   grp_compute_q_matmul_k_fu_878                                                                 |     0.593 |
+|     attn_softmax_info_stream_U                                                                  |     0.003 |
+|       U_ViT_compute_fifo_w256_d2_S_x_ShiftReg                                                   |     0.002 |
+|     attn_stream_U                                                                               |     0.003 |
+|       U_ViT_compute_fifo_w128_d2_S_ShiftReg                                                     |     0.003 |
+|     compute_q_matmul_k_5_U0                                                                     |     0.272 |
+|       grp_compute_q_matmul_k_5_Pipeline_ln101_for_each_k_patch_ln103_for_block_dim_fu_112       |     0.270 |
+|     finalize_attn_U0                                                                            |     0.262 |
+|       grp_finalize_attn_Pipeline_ln193_for_each_k_patch_ln195_for_offset_q_patch_unadjus_fu_136 |     0.255 |
+|     k_stream_U                                                                                  |     0.003 |
+|       U_ViT_compute_fifo_w256_d2_S_x_ShiftReg                                                   |     0.003 |
+|     q_stream_U                                                                                  |     0.005 |
+|       U_ViT_compute_fifo_w256_d2_S_x_ShiftReg                                                   |     0.004 |
+|     qxk_stream_U                                                                                |     0.005 |
+|       U_ViT_compute_fifo_w512_d2_S_x_ShiftReg                                                   |     0.005 |
+|     read_kv_U0                                                                                  |     0.005 |
+|       grp_read_kv_Pipeline_ln55_for_each_k_patch_ln57_for_block_dim_fu_74                       |     0.005 |
+|     read_q_U0                                                                                   |     0.005 |
+|       grp_read_q_Pipeline_ln35_for_block_in_dim_fu_80                                           |     0.005 |
+|     write_attn_U0                                                                               |     0.026 |
+|       grp_write_attn_Pipeline_ln273_for_each_q_patch_block_ln276_for_each_k_patch_ln278_fu_118  |     0.004 |
+|       grp_write_attn_Pipeline_ln285_for_each_k_patch_ln288_for_each_q_patch_offset_fu_128       |     0.017 |
+|     write_attn_softmax_info_U0                                                                  |     0.003 |
+|       grp_write_attn_softmax_info_Pipeline_ln304_for_each_q_patch_fu_75                         |     0.002 |
+|   grp_copy_patches_fu_994                                                                       |     0.003 |
+|     grp_copy_patches_Pipeline_ln93_for_each_i_fu_75                                             |     0.002 |
+|   grp_load_linear_bias_ap_fixed_16_4_5_3_0_s_fu_868                                             |     0.004 |
+|     grp_load_linear_bias_ap_fixed_16_4_5_3_0_Pipeline_ln127_for_each_src_block_fu_53            |     0.004 |
+|   grp_load_linear_bias_ap_fixed_16_5_5_3_0_s_fu_951                                             |     0.025 |
+|     grp_load_linear_bias_ap_fixed_16_5_5_3_0_Pipeline_ln127_for_each_src_block_fu_68            |     0.024 |
+|   grp_load_linear_weights_fu_618                                                                |     0.337 |
+|     grp_load_linear_weights_Pipeline_ln44_for_each_src_block_fu_66                              |     0.336 |
+|       weights_cache_data_M_elems_V_5_10_U                                                       |     0.001 |
+|   grp_load_norms_fu_834                                                                         |     0.026 |
+|     grp_load_norms_Pipeline_ln19_for_block_dim_out_fu_96                                        |     0.006 |
+|     grp_load_norms_Pipeline_ln33_for_block_dim_out_fu_105                                       |     0.006 |
+|     grp_load_norms_Pipeline_ln47_for_block_dim_out_fu_114                                       |     0.006 |
+|     grp_load_norms_Pipeline_ln61_for_block_dim_out_fu_123                                       |     0.006 |
+|   grp_load_one_time_weights_fu_759                                                              |     0.060 |
+|     grp_load_one_time_weights_Pipeline_ln14_for_block_dim_out_fu_73                             |     0.006 |
+|     grp_load_one_time_weights_Pipeline_ln32_for_each_channel_ln36_for_block_dim_out_l_fu_82     |     0.054 |
+|   grp_set_active_tokens_fu_775                                                                  |     0.009 |
+|     grp_set_active_tokens_Pipeline_ln18_for_each_i_fu_60                                        |     0.008 |
+|   grp_set_reuse_table_fu_787                                                                    |     0.012 |
+|   inout1_m_axi_U                                                                                |     0.159 |
+|     bus_read                                                                                    |     0.016 |
+|       rs_rdata                                                                                  |     0.006 |
+|       rs_rreq                                                                                   |     0.004 |
+|     bus_write                                                                                   |     0.032 |
+|       rs_wreq                                                                                   |     0.004 |
+|       wreq_throttle                                                                             |     0.022 |
+|     load_unit                                                                                   |     0.054 |
+|       buff_rdata                                                                                |     0.031 |
+|       fifo_rreq                                                                                 |     0.020 |
+|     store_unit                                                                                  |     0.058 |
+|       buff_wdata                                                                                |     0.036 |
+|       fifo_wreq                                                                                 |     0.020 |
+|   inout2_m_axi_U                                                                                |     0.160 |
+|     bus_read                                                                                    |     0.016 |
+|       rs_rdata                                                                                  |     0.006 |
+|       rs_rreq                                                                                   |     0.004 |
+|     bus_write                                                                                   |     0.035 |
+|       rs_wreq                                                                                   |     0.004 |
+|       wreq_throttle                                                                             |     0.025 |
+|     load_unit                                                                                   |     0.054 |
+|       buff_rdata                                                                                |     0.034 |
+|       fifo_rreq                                                                                 |     0.018 |
+|     store_unit                                                                                  |     0.056 |
+|       buff_wdata                                                                                |     0.038 |
+|       fifo_wreq                                                                                 |     0.015 |
+|   inout3_m_axi_U                                                                                |     0.149 |
+|     bus_read                                                                                    |     0.014 |
+|       rs_rdata                                                                                  |     0.006 |
+|       rs_rreq                                                                                   |     0.003 |
+|     bus_write                                                                                   |     0.034 |
+|       rs_wreq                                                                                   |     0.004 |
+|       wreq_throttle                                                                             |     0.025 |
+|     load_unit                                                                                   |     0.055 |
+|       buff_rdata                                                                                |     0.039 |
+|       fifo_rreq                                                                                 |     0.015 |
+|     store_unit                                                                                  |     0.045 |
+|       buff_wdata                                                                                |     0.030 |
+|       fifo_wreq                                                                                 |     0.013 |
+|   inout4_m_axi_U                                                                                |     0.130 |
+|     bus_read                                                                                    |     0.015 |
+|       rs_rdata                                                                                  |     0.006 |
+|       rs_rreq                                                                                   |     0.003 |
+|     bus_write                                                                                   |     0.033 |
+|       rs_wreq                                                                                   |     0.003 |
+|       wreq_throttle                                                                             |     0.024 |
+|     load_unit                                                                                   |     0.028 |
+|       buff_rdata                                                                                |     0.015 |
+|       fifo_rreq                                                                                 |     0.011 |
+|     store_unit                                                                                  |     0.054 |
+|       buff_wdata                                                                                |     0.033 |
+|       fifo_wreq                                                                                 |     0.018 |
+|   linear_bias_ping_data_U                                                                       |     0.023 |
+|   linear_bias_pong_data_U                                                                       |     0.024 |
+|   linear_weights_ping_data_U                                                                    |     0.214 |
+|   linear_weights_pong_data_U                                                                    |     0.233 |
+|   norm1_bias_U                                                                                  |     0.008 |
+|   norm1_weights_U                                                                               |     0.008 |
+|   norm2_bias_U                                                                                  |     0.008 |
+|   norm2_weights_U                                                                               |     0.008 |
+|   p_ZL10reuse_srcs_0_U                                                                          |     0.001 |
+|   p_ZL10reuse_srcs_1_U                                                                          |     0.001 |
+|   p_ZL10reuse_srcs_2_U                                                                          |     0.001 |
+|   p_ZL10reuse_srcs_3_U                                                                          |     0.001 |
+|   patch_embed_bias_r_U                                                                          |     0.007 |
+|   patch_embed_weights_r_U                                                                       |     0.048 |
+|   reuse_tokens_U                                                                                |     0.001 |
+|   weights_m_axi_U                                                                               |     0.074 |
+|     bus_read                                                                                    |     0.013 |
+|       rs_rdata                                                                                  |     0.007 |
+|       rs_rreq                                                                                   |     0.002 |
+|     load_unit                                                                                   |     0.061 |
+|       buff_rdata                                                                                |     0.045 |
+|       fifo_rreq                                                                                 |     0.015 |
++-------------------------------------------------------------------------------------------------+-----------+
+
+

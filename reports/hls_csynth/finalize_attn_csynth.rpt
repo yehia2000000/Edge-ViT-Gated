@@ -1,0 +1,208 @@
+
+
+================================================================
+== Vitis HLS Report for 'finalize_attn'
+================================================================
+* Date:           Fri Nov 20 01:55:25 2026
+
+* Version:        2022.2 (Build 3670227 on Oct 13 2022)
+* Project:        vitis_hls_project
+* Solution:       solution1 (Vitis Kernel Flow Target)
+* Product family: zynquplus
+* Target device:  xczu9eg-ffvb1156-2-e
+
+
+================================================================
+== Performance Estimates
+================================================================
++ Timing: 
+    * Summary: 
+    +--------+---------+----------+------------+
+    |  Clock |  Target | Estimated| Uncertainty|
+    +--------+---------+----------+------------+
+    |ap_clk  |  3.33 ns|  2.433 ns|     0.90 ns|
+    +--------+---------+----------+------------+
+
++ Latency: 
+    * Summary: 
+    +---------+---------+----------+----------+-----+--------+---------+
+    |  Latency (cycles) |  Latency (absolute) |   Interval   | Pipeline|
+    |   min   |   max   |    min   |    max   | min |   max  |   Type  |
+    +---------+---------+----------+----------+-----+--------+---------+
+    |       86|   755754|  0.287 us|  2.519 ms|   86|  755754|       no|
+    +---------+---------+----------+----------+-----+--------+---------+
+
+    + Detail: 
+        * Instance: 
+        +-------------------------------------------------------------------------------------------+--------------------------------------------------------------------------------+---------+---------+----------+-----------+-----+------+---------+
+        |                                                                                           |                                                                                |  Latency (cycles) |  Latency (absolute)  |  Interval  | Pipeline|
+        |                                          Instance                                         |                                     Module                                     |   min   |   max   |    min   |    max    | min |  max |   Type  |
+        +-------------------------------------------------------------------------------------------+--------------------------------------------------------------------------------+---------+---------+----------+-----------+-----+------+---------+
+        |grp_finalize_attn_Pipeline_ln193_for_each_k_patch_ln195_for_offset_q_patch_unadjus_fu_136  |finalize_attn_Pipeline_ln193_for_each_k_patch_ln195_for_offset_q_patch_unadjus  |       82|     6043|  0.273 us|  20.141 us|   82|  6043|       no|
+        +-------------------------------------------------------------------------------------------+--------------------------------------------------------------------------------+---------+---------+----------+-----------+-----+------+---------+
+
+        * Loop: 
+        +--------------------+---------+---------+-----------+-----------+-----------+---------+----------+
+        |                    |  Latency (cycles) | Iteration |  Initiation Interval  |   Trip  |          |
+        |      Loop Name     |   min   |   max   |  Latency  |  achieved |   target  |  Count  | Pipelined|
+        +--------------------+---------+---------+-----------+-----------+-----------+---------+----------+
+        |- VITIS_LOOP_188_1  |       85|   755752|  85 ~ 6046|          -|          -|  1 ~ 125|        no|
+        +--------------------+---------+---------+-----------+-----------+-----------+---------+----------+
+
+
+
+================================================================
+== Utilization Estimates
+================================================================
+* Summary: 
++-----------------+---------+------+--------+--------+-----+
+|       Name      | BRAM_18K|  DSP |   FF   |   LUT  | URAM|
++-----------------+---------+------+--------+--------+-----+
+|DSP              |        -|     -|       -|       -|    -|
+|Expression       |        -|     -|       0|     134|    -|
+|FIFO             |        -|     -|       -|       -|    -|
+|Instance         |        5|    30|   12562|    6981|    -|
+|Memory           |        -|     -|       -|       -|    -|
+|Multiplexer      |        -|     -|       -|     107|    -|
+|Register         |        -|     -|    1139|       -|    -|
++-----------------+---------+------+--------+--------+-----+
+|Total            |        5|    30|   13701|    7222|    0|
++-----------------+---------+------+--------+--------+-----+
+|Available        |     1824|  2520|  548160|  274080|    0|
++-----------------+---------+------+--------+--------+-----+
+|Utilization (%)  |       ~0|     1|       2|       2|    0|
++-----------------+---------+------+--------+--------+-----+
+
++ Detail: 
+    * Instance: 
+    +-------------------------------------------------------------------------------------------+--------------------------------------------------------------------------------+---------+----+-------+------+-----+
+    |                                          Instance                                         |                                     Module                                     | BRAM_18K| DSP|   FF  |  LUT | URAM|
+    +-------------------------------------------------------------------------------------------+--------------------------------------------------------------------------------+---------+----+-------+------+-----+
+    |grp_finalize_attn_Pipeline_ln193_for_each_k_patch_ln195_for_offset_q_patch_unadjus_fu_136  |finalize_attn_Pipeline_ln193_for_each_k_patch_ln195_for_offset_q_patch_unadjus  |        5|  30|  12562|  6981|    0|
+    +-------------------------------------------------------------------------------------------+--------------------------------------------------------------------------------+---------+----+-------+------+-----+
+    |Total                                                                                      |                                                                                |        5|  30|  12562|  6981|    0|
+    +-------------------------------------------------------------------------------------------+--------------------------------------------------------------------------------+---------+----+-------+------+-----+
+
+    * DSP: 
+    N/A
+
+    * Memory: 
+    N/A
+
+    * FIFO: 
+    N/A
+
+    * Expression: 
+    +--------------------------------------+----------+----+---+----+------------+------------+
+    |             Variable Name            | Operation| DSP| FF| LUT| Bitwidth P0| Bitwidth P1|
+    +--------------------------------------+----------+----+---+----+------------+------------+
+    |overflow_iters_fu_186_p2              |         +|   0|  0|   9|           2|           2|
+    |q_patch_unadjusted_base_fu_267_p2     |         +|   0|  0|  17|          10|           3|
+    |q_patch_unadjusted_block_2_fu_220_p2  |         +|   0|  0|  39|          32|           1|
+    |q_patch_unadjusted_limit_fu_180_p2    |         +|   0|  0|  17|          10|           2|
+    |cmp37_not_fu_192_p2                   |      icmp|   0|  0|   8|           2|           1|
+    |cmp38_not_fu_249_p2                   |      icmp|   0|  0|  11|          10|          10|
+    |cmp98_fu_242_p2                       |      icmp|   0|  0|  20|          32|           1|
+    |icmp_ln189_fu_215_p2                  |      icmp|   0|  0|  11|          10|          10|
+    |ap_block_state1                       |        or|   0|  0|   2|           1|           1|
+    +--------------------------------------+----------+----+---+----+------------+------------+
+    |Total                                 |          |   0|  0| 134|         109|          31|
+    +--------------------------------------+----------+----+---+----+------------+------------+
+
+    * Multiplexer: 
+    +---------------------------------+----+-----------+-----+-----------+
+    |               Name              | LUT| Input Size| Bits| Total Bits|
+    +---------------------------------+----+-----------+-----+-----------+
+    |ap_NS_fsm                        |  26|          5|    1|          5|
+    |ap_done                          |   9|          2|    1|          2|
+    |attn_softmax_info_stream_write   |   9|          2|    1|          2|
+    |attn_stream_write                |   9|          2|    1|          2|
+    |nq_blk_n                         |   9|          2|    1|          2|
+    |nq_c15_blk_n                     |   9|          2|    1|          2|
+    |nq_c_blk_n                       |   9|          2|    1|          2|
+    |q_patch_unadjusted_base_1_fu_78  |   9|          2|   10|         20|
+    |q_patch_unadjusted_block_fu_74   |   9|          2|   32|         64|
+    |qxk_stream_read                  |   9|          2|    1|          2|
+    +---------------------------------+----+-----------+-----+-----------+
+    |Total                            | 107|         23|   50|        103|
+    +---------------------------------+----+-----------+-----+-----------+
+
+    * Register: 
+    +--------------------------------------------------------------------------------------------------------+-----+----+-----+-----------+
+    |                                                  Name                                                  |  FF | LUT| Bits| Const Bits|
+    +--------------------------------------------------------------------------------------------------------+-----+----+-----+-----------+
+    |ap_CS_fsm                                                                                               |    4|   0|    4|          0|
+    |ap_done_reg                                                                                             |    1|   0|    1|          0|
+    |attn_blocks_0_0_fu_82                                                                                   |  128|   0|  128|          0|
+    |attn_blocks_0_2_loc_fu_98                                                                               |  128|   0|  128|          0|
+    |attn_blocks_1_0_fu_86                                                                                   |  128|   0|  128|          0|
+    |attn_blocks_1_2_loc_fu_102                                                                              |  128|   0|  128|          0|
+    |attn_blocks_2_0_fu_90                                                                                   |  128|   0|  128|          0|
+    |attn_blocks_2_2_loc_fu_106                                                                              |  128|   0|  128|          0|
+    |attn_blocks_3_0_fu_94                                                                                   |  128|   0|  128|          0|
+    |attn_blocks_3_2_loc_fu_110                                                                              |  128|   0|  128|          0|
+    |cmp37_not_reg_383                                                                                       |    1|   0|    1|          0|
+    |cmp38_not_reg_417                                                                                       |    1|   0|    1|          0|
+    |cmp98_reg_412                                                                                           |    1|   0|    1|          0|
+    |grp_finalize_attn_Pipeline_ln193_for_each_k_patch_ln195_for_offset_q_patch_unadjus_fu_136_ap_start_reg  |    1|   0|    1|          0|
+    |icmp_ln189_reg_391                                                                                      |    1|   0|    1|          0|
+    |nq_cast21_reg_368                                                                                       |    9|   0|   10|          1|
+    |nq_read_reg_363                                                                                         |    9|   0|    9|          0|
+    |overflow_iters_reg_378                                                                                  |    2|   0|    2|          0|
+    |q_patch_unadjusted_base_1_fu_78                                                                         |   10|   0|   10|          0|
+    |q_patch_unadjusted_block_2_reg_395                                                                      |   32|   0|   32|          0|
+    |q_patch_unadjusted_block_fu_74                                                                          |   32|   0|   32|          0|
+    |q_patch_unadjusted_limit_reg_373                                                                        |   10|   0|   10|          0|
+    |targetBlock_reg_422                                                                                     |    1|   0|    1|          0|
+    +--------------------------------------------------------------------------------------------------------+-----+----+-----+-----------+
+    |Total                                                                                                   | 1139|   0| 1140|          1|
+    +--------------------------------------------------------------------------------------------------------+-----+----+-----+-----------+
+
+
+
+================================================================
+== Interface
+================================================================
+* Summary: 
++-----------------------------------------+-----+-----+------------+--------------------------+--------------+
+|                RTL Ports                | Dir | Bits|  Protocol  |       Source Object      |    C Type    |
++-----------------------------------------+-----+-----+------------+--------------------------+--------------+
+|ap_clk                                   |   in|    1|  ap_ctrl_hs|             finalize_attn|  return value|
+|ap_rst                                   |   in|    1|  ap_ctrl_hs|             finalize_attn|  return value|
+|ap_start                                 |   in|    1|  ap_ctrl_hs|             finalize_attn|  return value|
+|ap_done                                  |  out|    1|  ap_ctrl_hs|             finalize_attn|  return value|
+|ap_continue                              |   in|    1|  ap_ctrl_hs|             finalize_attn|  return value|
+|ap_idle                                  |  out|    1|  ap_ctrl_hs|             finalize_attn|  return value|
+|ap_ready                                 |  out|    1|  ap_ctrl_hs|             finalize_attn|  return value|
+|qxk_stream_dout                          |   in|  512|     ap_fifo|                qxk_stream|       pointer|
+|qxk_stream_num_data_valid                |   in|    2|     ap_fifo|                qxk_stream|       pointer|
+|qxk_stream_fifo_cap                      |   in|    2|     ap_fifo|                qxk_stream|       pointer|
+|qxk_stream_empty_n                       |   in|    1|     ap_fifo|                qxk_stream|       pointer|
+|qxk_stream_read                          |  out|    1|     ap_fifo|                qxk_stream|       pointer|
+|attn_stream_din                          |  out|  128|     ap_fifo|               attn_stream|       pointer|
+|attn_stream_num_data_valid               |   in|    2|     ap_fifo|               attn_stream|       pointer|
+|attn_stream_fifo_cap                     |   in|    2|     ap_fifo|               attn_stream|       pointer|
+|attn_stream_full_n                       |   in|    1|     ap_fifo|               attn_stream|       pointer|
+|attn_stream_write                        |  out|    1|     ap_fifo|               attn_stream|       pointer|
+|attn_softmax_info_stream_din             |  out|  256|     ap_fifo|  attn_softmax_info_stream|       pointer|
+|attn_softmax_info_stream_num_data_valid  |   in|    2|     ap_fifo|  attn_softmax_info_stream|       pointer|
+|attn_softmax_info_stream_fifo_cap        |   in|    2|     ap_fifo|  attn_softmax_info_stream|       pointer|
+|attn_softmax_info_stream_full_n          |   in|    1|     ap_fifo|  attn_softmax_info_stream|       pointer|
+|attn_softmax_info_stream_write           |  out|    1|     ap_fifo|  attn_softmax_info_stream|       pointer|
+|nq_dout                                  |   in|    9|     ap_fifo|                        nq|       pointer|
+|nq_num_data_valid                        |   in|    2|     ap_fifo|                        nq|       pointer|
+|nq_fifo_cap                              |   in|    2|     ap_fifo|                        nq|       pointer|
+|nq_empty_n                               |   in|    1|     ap_fifo|                        nq|       pointer|
+|nq_read                                  |  out|    1|     ap_fifo|                        nq|       pointer|
+|nq_c_din                                 |  out|    9|     ap_fifo|                      nq_c|       pointer|
+|nq_c_num_data_valid                      |   in|    2|     ap_fifo|                      nq_c|       pointer|
+|nq_c_fifo_cap                            |   in|    2|     ap_fifo|                      nq_c|       pointer|
+|nq_c_full_n                              |   in|    1|     ap_fifo|                      nq_c|       pointer|
+|nq_c_write                               |  out|    1|     ap_fifo|                      nq_c|       pointer|
+|nq_c15_din                               |  out|    9|     ap_fifo|                    nq_c15|       pointer|
+|nq_c15_num_data_valid                    |   in|    2|     ap_fifo|                    nq_c15|       pointer|
+|nq_c15_fifo_cap                          |   in|    2|     ap_fifo|                    nq_c15|       pointer|
+|nq_c15_full_n                            |   in|    1|     ap_fifo|                    nq_c15|       pointer|
+|nq_c15_write                             |  out|    1|     ap_fifo|                    nq_c15|       pointer|
++-----------------------------------------+-----+-----+------------+--------------------------+--------------+
+

@@ -1,0 +1,952 @@
+diff --git a/include/attention.hpp b/include/attention.hpp
+index 320a556..a4a7aec 100644
+--- a/include/attention.hpp
++++ b/include/attention.hpp
+@@ -14,17 +14,22 @@ enum AttentionLinear {
+ 
+ extern fm_t attn_scale;
+ 
++// Query rows are gated: nq queries, taken in the order of the active-token queue
++// (expert_queues[ACTIVE_QUEUE][0..nq-1]); keys and values are all NUM_PATCHES tokens.
++// attn x V writes its result to the queued token rows only.
+ void compute_q_matmul_k(
+     patch_blocks_t q,
+     patch_blocks_t k,
+     qxk_out_t attn,
+-    softmax_info_t attn_softmax_info
++    softmax_info_t attn_softmax_info,
++    unsigned int nq
+ );
+ void compute_attn_matmul_v(
+     patch_blocks_t v,
+     qxk_out_t attn,
+     softmax_info_t attn_softmax_info,
+-    patch_blocks_t attn_matmul_v
++    patch_blocks_t attn_matmul_v,
++    unsigned int nq
+ );
+ 
+ #endif
+diff --git a/include/datatypes.hpp b/include/datatypes.hpp
+index c0a39b2..697010e 100644
+--- a/include/datatypes.hpp
++++ b/include/datatypes.hpp
+@@ -11,6 +11,7 @@ typedef ap_fixed<16, 7> wt_attn_bias_t;
+ typedef ap_fixed<16, 5> wt_bias_t;
+ typedef ap_fixed<16, 5> wt_norm_t;
+ typedef ap_fixed<16, 0> wt_patch_embed_t;
++typedef ap_ufixed<16, 1> wt_reuse_t;      // bilinear weights of reused tokens, [0, 1]
+ 
+ typedef ap_ufixed<8, 0> pixel_t;
+ typedef pixel_t image_t[INPUT_CHANNELS][INPUT_HEIGHT][INPUT_WIDTH];
+diff --git a/include/kernel.hpp b/include/kernel.hpp
+index ed2dc88..f86fe84 100644
+--- a/include/kernel.hpp
++++ b/include/kernel.hpp
+@@ -1,13 +1,24 @@
+ #ifndef __KERNEL_HPP__
+ #define __KERNEL_HPP__
+ 
+-// https://support.xilinx.com/s/question/0D52E00006iHkfp/vivado-20153-hls-bug-gmph?language=en_US
+-//#include <gmp.h>
+-//#define __gmp_const const
+-
+ #include "dcl.hpp"
+ #include "attention.hpp"
+ #include "layernorm.hpp"
++#include "token_gate.hpp"
++
++// ============================================================================
++// ViT_compute: plain 12-layer ViT backbone with codec-driven token reuse.
++//
++// Gating ports (new vs Edge-MoE):
++//   active_list[num_active]  : tokens computed in every layer (Q, attention, proj, FFN)
++//   reuse_list[num_reused]   : tokens not computed; after each layer
++//        x[t] = sum_i reuse_w[j][i] * layer_cache_prev[layer][reuse_src[j][i]]
++//   layer_cache_prev[layer]  : every layer's output from the previous frame (read)
++//   layer_cache_cur[layer]   : every layer's output of this frame (written); the host
++//                              swaps the two buffers between frames
++//   num_active == NUM_PATCHES and num_reused == 0 : dense (identical to ungated)
++// K and V are always computed for all tokens. The first frame and I-frames run dense.
++// ============================================================================
+ 
+ extern "C"
+ {
+@@ -20,7 +31,7 @@ extern "C"
+         patch_blocks_t tmp2,
+         patch_blocks_t tmp3,
+         patch_blocks_t tmp4,
+-        fm_block_t tmp_hidden[NUM_PATCHES * ceildiv(max(VIT_HIDDEN_DIM, EXPERT_HIDDEN_DIM), FEATURE_BLOCK_SIZE)],
++        fm_block_t tmp_hidden[NUM_PATCHES * ceildiv(VIT_HIDDEN_DIM, FEATURE_BLOCK_SIZE)],
+         qxk_out_t attn,
+         softmax_info_t attn_softmax_info,
+         wt_patch_embed_t patch_embed_weights[FEATURE_DIM][INPUT_CHANNELS][PATCH_HEIGHT][PATCH_WIDTH],
+@@ -28,17 +39,20 @@ extern "C"
+         patch_blocks_t pos_embed,
+         wt_linear_t attn_weights[NUM_LAYERS][NUM_ATTN_LINEAR][FEATURE_DIM][FEATURE_DIM],
+         wt_attn_bias_t attn_bias[NUM_LAYERS][NUM_ATTN_LINEAR][FEATURE_DIM],
+-        wt_linear_t moe_w_gate[max(NUM_LAYERS / 2, 1U)][NUM_EXPERTS][FEATURE_DIM],
+-        wt_linear_t moe_weights_l1[max(NUM_LAYERS / 2, 1U)][NUM_EXPERTS][EXPERT_HIDDEN_DIM][FEATURE_DIM],
+-        wt_bias_t moe_bias_l1[max(NUM_LAYERS / 2, 1U)][NUM_EXPERTS][EXPERT_HIDDEN_DIM],
+-        wt_linear_t moe_weights_l2[max(NUM_LAYERS / 2, 1U)][NUM_EXPERTS][FEATURE_DIM][EXPERT_HIDDEN_DIM],
+-        wt_bias_t moe_bias_l2[max(NUM_LAYERS / 2, 1U)][NUM_EXPERTS][FEATURE_DIM],
+-        wt_linear_t vit_weights_l1[max((NUM_LAYERS + 1) / 2, 1U)][VIT_HIDDEN_DIM][FEATURE_DIM],
+-        wt_bias_t vit_bias_l1[max((NUM_LAYERS + 1) / 2, 1U)][VIT_HIDDEN_DIM],
+-        wt_linear_t vit_weights_l2[max((NUM_LAYERS + 1) / 2, 1U)][FEATURE_DIM][VIT_HIDDEN_DIM],
+-        wt_bias_t vit_bias_l2[max((NUM_LAYERS + 1) / 2, 1U)][FEATURE_DIM],
++        wt_linear_t vit_weights_l1[NUM_LAYERS][VIT_HIDDEN_DIM][FEATURE_DIM],
++        wt_bias_t vit_bias_l1[NUM_LAYERS][VIT_HIDDEN_DIM],
++        wt_linear_t vit_weights_l2[NUM_LAYERS][FEATURE_DIM][VIT_HIDDEN_DIM],
++        wt_bias_t vit_bias_l2[NUM_LAYERS][FEATURE_DIM],
+         wt_norm_t norm_weights[NUM_LAYERS][NUM_LAYER_NORMS][FEATURE_DIM],
+         wt_bias_t norm_bias[NUM_LAYERS][NUM_LAYER_NORMS][FEATURE_DIM],
++        const unsigned int active_list[NUM_PATCHES],
++        unsigned int num_active,
++        const unsigned int reuse_list[NUM_PATCHES],
++        const unsigned int reuse_src[NUM_PATCHES][REUSE_TAPS],
++        const wt_reuse_t reuse_w[NUM_PATCHES][REUSE_TAPS],
++        unsigned int num_reused,
++        patch_blocks_t layer_cache_prev[NUM_LAYERS],
++        patch_blocks_t layer_cache_cur[NUM_LAYERS],
+         unsigned int debug_id
+     );
+ }
+diff --git a/include/model.hpp b/include/model.hpp
+index eba5f23..8dbba51 100644
+--- a/include/model.hpp
++++ b/include/model.hpp
+@@ -1,22 +1,38 @@
+ #ifndef __MODEL_HPP__
+ #define __MODEL_HPP__
+ 
++// ============================================================================
++// Plain ViT backbone (all 12 blocks dense FFN; the MoE path of Edge-MoE is gone).
++//
++// Dimensions match YOLOS-Tiny / DeiT-Tiny: hidden 192, 3 heads, MLP 768, 12 layers.
++// Geometry is CIF so that one 16x16 H.264 macroblock == one ViT patch token.
++//
++// Token layout (NUM_PATCHES = total tokens the kernel processes):
++//   token 0                                  : CLS
++//   tokens 1 .. NUM_IMAGE_PATCHES             : image patches, raster order
++//                                               (token = macroblock index + 1)
++//   tokens NUM_IMAGE_PATCHES+1 .. end         : YOLOS detection tokens
++// Set NUM_DET_TOKENS = 0 for a plain DeiT-style classifier backbone.
++// ============================================================================
++
+ constexpr unsigned int INPUT_CHANNELS = 3;
+-constexpr unsigned int INPUT_WIDTH = 256;
+-constexpr unsigned int INPUT_HEIGHT = 128;
++constexpr unsigned int INPUT_WIDTH = 352;   // CIF
++constexpr unsigned int INPUT_HEIGHT = 288;  // CIF
+ 
+ constexpr unsigned int FEATURE_DIM = 192;
+ constexpr unsigned int VIT_HIDDEN_DIM = 768;
+-constexpr unsigned int EXPERT_HIDDEN_DIM = 384;
+ 
+ constexpr unsigned int PATCH_WIDTH = 16;
+ constexpr unsigned int PATCH_HEIGHT = 16;
+-constexpr unsigned int NUM_PATCHES = (INPUT_WIDTH / PATCH_WIDTH) * (INPUT_HEIGHT / PATCH_HEIGHT) + 1;
++
++constexpr unsigned int NUM_PATCH_COLS = INPUT_WIDTH / PATCH_WIDTH;     // 22
++constexpr unsigned int NUM_PATCH_ROWS = INPUT_HEIGHT / PATCH_HEIGHT;   // 18
++constexpr unsigned int NUM_IMAGE_PATCHES = NUM_PATCH_COLS * NUM_PATCH_ROWS;  // 396
++constexpr unsigned int NUM_DET_TOKENS = 100;                           // YOLOS
++constexpr unsigned int FIRST_DET_TOKEN = 1 + NUM_IMAGE_PATCHES;
++constexpr unsigned int NUM_PATCHES = 1 + NUM_IMAGE_PATCHES + NUM_DET_TOKENS;  // 497
+ 
+ constexpr unsigned int NUM_LAYERS = 12;
+ constexpr unsigned int NUM_HEADS = 3;
+ 
+-constexpr unsigned int NUM_EXPERTS = 16;
+-constexpr unsigned int NUM_SELECTED_EXPERTS = 2;
+-
+ #endif
+diff --git a/include/token_gate.hpp b/include/token_gate.hpp
+new file mode 100644
+index 0000000..1d2c151
+--- /dev/null
++++ b/include/token_gate.hpp
+@@ -0,0 +1,50 @@
++#ifndef __TOKEN_GATE_HPP__
++#define __TOKEN_GATE_HPP__
++
++#include "dcl.hpp"
++
++// ============================================================================
++// Codec-driven token gating with motion-compensated reuse.
++//
++// Every token of a frame is either
++//   ACTIVE : computed in every layer. The list lives in queue 0 of Edge-MoE's
++//            expert queues, so compute_linear's indirect (gather/scatter) path and
++//            the gated attention run on these rows only.
++//   REUSED : not computed. After each layer its output is
++//                x[t] = sum_{i<4} w[t][i] * cache_prev[layer][src[t][i]]
++//            i.e. the previous frame's output of that layer, bilinearly interpolated
++//            at the position the motion vector points to. A static block uses
++//            src = {t, ...}, w = {1, 0, 0, 0}.
++// The host (ARM) builds both lists from the H.264 metadata; the hardware does not
++// know about macroblock types, residuals or motion vectors.
++// Each layer's output is also written to cache_cur[layer] for the next frame; the
++// host swaps cache_prev / cache_cur between frames.
++// ============================================================================
++
++constexpr unsigned int NUM_TOKEN_QUEUES = 1;
++constexpr unsigned int ACTIVE_QUEUE = 0;
++constexpr unsigned int REUSE_TAPS = 4;
++
++extern unsigned int expert_queues[NUM_TOKEN_QUEUES][NUM_PATCHES];
++extern fm_t expert_scores[NUM_TOKEN_QUEUES][NUM_PATCHES];   // unused (use_score is always false)
++extern unsigned int expert_queue_lens[NUM_TOKEN_QUEUES];
++
++// Copy the host's active-token list into queue 0.
++// num_active == NUM_PATCHES selects the original dense path inside compute_linear.
++void set_active_tokens(const unsigned int active_list[NUM_PATCHES], unsigned int num_active);
++
++// Copy the host's reuse table on chip.
++void set_reuse_table(
++    const unsigned int reuse_list[NUM_PATCHES],
++    const unsigned int reuse_src[NUM_PATCHES][REUSE_TAPS],
++    const wt_reuse_t reuse_w[NUM_PATCHES][REUSE_TAPS],
++    unsigned int num_reused
++);
++
++// x[reuse_list[j]] = sum_i w[j][i] * cache_prev[src[j][i]]   for j < num_reused
++void apply_reuse(patch_blocks_t x, patch_blocks_t cache_prev);
++
++// dst = src (all tokens)
++void copy_patches(patch_blocks_t src, patch_blocks_t dst);
++
++#endif
+diff --git a/src/ViT_compute.cpp b/src/ViT_compute.cpp
+index d0e87e5..a27ca93 100644
+--- a/src/ViT_compute.cpp
++++ b/src/ViT_compute.cpp
+@@ -1,7 +1,6 @@
+ #include "../include/add.hpp"
+ #include "../include/conv.hpp"
+ #include "../include/kernel.hpp"
+-#include "../include/moe.hpp"
+ 
+ void load_one_time_weights(
+     wt_patch_embed_t patch_embed_weights_load[FEATURE_DIM][INPUT_CHANNELS][PATCH_HEIGHT][PATCH_WIDTH],
+@@ -75,7 +74,7 @@ void ViT_compute(
+     patch_blocks_t tmp2,
+     patch_blocks_t tmp3,
+     patch_blocks_t tmp4,
+-    fm_block_t tmp_hidden[NUM_PATCHES * ceildiv(max(VIT_HIDDEN_DIM, EXPERT_HIDDEN_DIM), FEATURE_BLOCK_SIZE)],
++    fm_block_t tmp_hidden[NUM_PATCHES * ceildiv(VIT_HIDDEN_DIM, FEATURE_BLOCK_SIZE)],
+     qxk_out_t attn,
+     softmax_info_t attn_softmax_info,
+     wt_patch_embed_t patch_embed_weights[FEATURE_DIM][INPUT_CHANNELS][PATCH_HEIGHT][PATCH_WIDTH],
+@@ -83,17 +82,20 @@ void ViT_compute(
+     patch_blocks_t pos_embed,
+     wt_linear_t attn_weights[NUM_LAYERS][NUM_ATTN_LINEAR][FEATURE_DIM][FEATURE_DIM],
+     wt_attn_bias_t attn_bias[NUM_LAYERS][NUM_ATTN_LINEAR][FEATURE_DIM],
+-    wt_linear_t moe_w_gate[max(NUM_LAYERS / 2, 1U)][NUM_EXPERTS][FEATURE_DIM],
+-    wt_linear_t moe_weights_l1[max(NUM_LAYERS / 2, 1U)][NUM_EXPERTS][EXPERT_HIDDEN_DIM][FEATURE_DIM],
+-    wt_bias_t moe_bias_l1[max(NUM_LAYERS / 2, 1U)][NUM_EXPERTS][EXPERT_HIDDEN_DIM],
+-    wt_linear_t moe_weights_l2[max(NUM_LAYERS / 2, 1U)][NUM_EXPERTS][FEATURE_DIM][EXPERT_HIDDEN_DIM],
+-    wt_bias_t moe_bias_l2[max(NUM_LAYERS / 2, 1U)][NUM_EXPERTS][FEATURE_DIM],
+-    wt_linear_t vit_weights_l1[max((NUM_LAYERS + 1) / 2, 1U)][VIT_HIDDEN_DIM][FEATURE_DIM],
+-    wt_bias_t vit_bias_l1[max((NUM_LAYERS + 1) / 2, 1U)][VIT_HIDDEN_DIM],
+-    wt_linear_t vit_weights_l2[max((NUM_LAYERS + 1) / 2, 1U)][FEATURE_DIM][VIT_HIDDEN_DIM],
+-    wt_bias_t vit_bias_l2[max((NUM_LAYERS + 1) / 2, 1U)][FEATURE_DIM],
++    wt_linear_t vit_weights_l1[NUM_LAYERS][VIT_HIDDEN_DIM][FEATURE_DIM],
++    wt_bias_t vit_bias_l1[NUM_LAYERS][VIT_HIDDEN_DIM],
++    wt_linear_t vit_weights_l2[NUM_LAYERS][FEATURE_DIM][VIT_HIDDEN_DIM],
++    wt_bias_t vit_bias_l2[NUM_LAYERS][FEATURE_DIM],
+     wt_norm_t norm_weights[NUM_LAYERS][NUM_LAYER_NORMS][FEATURE_DIM],
+     wt_bias_t norm_bias[NUM_LAYERS][NUM_LAYER_NORMS][FEATURE_DIM],
++    const unsigned int active_list[NUM_PATCHES],
++    unsigned int num_active,
++    const unsigned int reuse_list[NUM_PATCHES],
++    const unsigned int reuse_src[NUM_PATCHES][REUSE_TAPS],
++    const wt_reuse_t reuse_w[NUM_PATCHES][REUSE_TAPS],
++    unsigned int num_reused,
++    patch_blocks_t layer_cache_prev[NUM_LAYERS],
++    patch_blocks_t layer_cache_cur[NUM_LAYERS],
+     unsigned int debug_id
+ )
+ {
+@@ -113,17 +115,20 @@ void ViT_compute(
+     #pragma HLS interface m_axi depth=1 port=pos_embed offset=slave bundle=weights max_widen_bitwidth=AXI_XFER_BIT_WIDTH
+     #pragma HLS interface m_axi depth=1 port=attn_weights offset=slave bundle=weights max_widen_bitwidth=AXI_XFER_BIT_WIDTH
+     #pragma HLS interface m_axi depth=1 port=attn_bias offset=slave bundle=weights max_widen_bitwidth=AXI_XFER_BIT_WIDTH
+-    #pragma HLS interface m_axi depth=1 port=moe_w_gate offset=slave bundle=weights max_widen_bitwidth=AXI_XFER_BIT_WIDTH
+-    #pragma HLS interface m_axi depth=1 port=moe_weights_l1 offset=slave bundle=weights max_widen_bitwidth=AXI_XFER_BIT_WIDTH
+-    #pragma HLS interface m_axi depth=1 port=moe_bias_l1 offset=slave bundle=weights max_widen_bitwidth=AXI_XFER_BIT_WIDTH
+-    #pragma HLS interface m_axi depth=1 port=moe_weights_l2 offset=slave bundle=weights max_widen_bitwidth=AXI_XFER_BIT_WIDTH
+-    #pragma HLS interface m_axi depth=1 port=moe_bias_l2 offset=slave bundle=weights max_widen_bitwidth=AXI_XFER_BIT_WIDTH
+     #pragma HLS interface m_axi depth=1 port=vit_weights_l1 offset=slave bundle=weights max_widen_bitwidth=AXI_XFER_BIT_WIDTH
+     #pragma HLS interface m_axi depth=1 port=vit_bias_l1 offset=slave bundle=weights max_widen_bitwidth=AXI_XFER_BIT_WIDTH
+     #pragma HLS interface m_axi depth=1 port=vit_weights_l2 offset=slave bundle=weights max_widen_bitwidth=AXI_XFER_BIT_WIDTH
+     #pragma HLS interface m_axi depth=1 port=vit_bias_l2 offset=slave bundle=weights max_widen_bitwidth=AXI_XFER_BIT_WIDTH
+     #pragma HLS interface m_axi depth=1 port=norm_weights offset=slave bundle=weights max_widen_bitwidth=AXI_XFER_BIT_WIDTH
+     #pragma HLS interface m_axi depth=1 port=norm_bias offset=slave bundle=weights max_widen_bitwidth=AXI_XFER_BIT_WIDTH
++    #pragma HLS interface m_axi depth=1 port=active_list offset=slave bundle=inout1
++    #pragma HLS interface m_axi depth=1 port=reuse_list offset=slave bundle=inout1
++    #pragma HLS interface m_axi depth=1 port=reuse_src offset=slave bundle=inout1
++    #pragma HLS interface m_axi depth=1 port=reuse_w offset=slave bundle=inout1
++    #pragma HLS interface m_axi depth=1 port=layer_cache_prev offset=slave bundle=inout3 max_widen_bitwidth=AXI_XFER_BIT_WIDTH
++    #pragma HLS interface m_axi depth=1 port=layer_cache_cur offset=slave bundle=inout4 max_widen_bitwidth=AXI_XFER_BIT_WIDTH
++    #pragma HLS interface s_axilite port=num_active
++    #pragma HLS interface s_axilite port=num_reused
+ 
+     #pragma HLS allocation function instances=compute_linear limit=1
+     #pragma HLS allocation function instances=load_linear_weights limit=1
+@@ -135,6 +140,10 @@ void ViT_compute(
+         load_one_time_weights(patch_embed_weights, patch_embed_bias);
+     }
+ 
++    set_active_tokens(active_list, num_active);
++    set_reuse_table(reuse_list, reuse_src, reuse_w, num_reused);
++    const unsigned int nq = expert_queue_lens[ACTIVE_QUEUE];
++
+     FOR_EACH(image, num_images)
+     {
+         #pragma HLS loop_tripcount min=1 max=1 avg=1
+@@ -147,60 +156,49 @@ void ViT_compute(
+         {
+             #pragma HLS pipeline off
+ 
++            // Active tokens (queue 0) run the whole layer; K and V are computed for every
++            // token because the active queries attend to all of them.
+             load_norms(norm_weights[layer], norm_bias[layer]);
+             compute_norm1(x[image], tmp1);
+             if (debug_id == layer * 16 + 1) return;
+             load_linear_weights(linear_weights_ping, reinterpret_cast<wt_linear_t*>(attn_weights[layer][ATTN_Q]), FEATURE_DIM, FEATURE_DIM);
+             load_linear_bias(linear_bias_ping, reinterpret_cast<wt_attn_bias_t*>(attn_bias[layer][ATTN_Q]), FEATURE_DIM);
+-            compute_linear(reinterpret_cast<fm_block_t*>(tmp2), reinterpret_cast<fm_block_t*>(tmp1), linear_weights_ping, linear_bias_ping, FEATURE_DIM, FEATURE_DIM, 0, false, false, false);
++            compute_linear(reinterpret_cast<fm_block_t*>(tmp2), reinterpret_cast<fm_block_t*>(tmp1), linear_weights_ping, linear_bias_ping, FEATURE_DIM, FEATURE_DIM, ACTIVE_QUEUE, false, true, false);
+             if (debug_id == layer * 16 + 2) return;
+             load_linear_weights(linear_weights_pong, reinterpret_cast<wt_linear_t*>(attn_weights[layer][ATTN_K]), FEATURE_DIM, FEATURE_DIM);
+             load_linear_bias(linear_bias_pong, reinterpret_cast<wt_attn_bias_t*>(attn_bias[layer][ATTN_K]), FEATURE_DIM);
+             compute_linear(reinterpret_cast<fm_block_t*>(tmp3), reinterpret_cast<fm_block_t*>(tmp1), linear_weights_pong, linear_bias_pong, FEATURE_DIM, FEATURE_DIM, 0, false, false, false);
+             if (debug_id == layer * 16 + 3) return;
+-            compute_q_matmul_k(tmp2, tmp3, attn, attn_softmax_info);
++            compute_q_matmul_k(tmp2, tmp3, attn, attn_softmax_info, nq);
+             if (debug_id == layer * 16 + 4) return;
+             load_linear_weights(linear_weights_ping, reinterpret_cast<wt_linear_t*>(attn_weights[layer][ATTN_V]), FEATURE_DIM, FEATURE_DIM);
+             load_linear_bias(linear_bias_ping, reinterpret_cast<wt_attn_bias_t*>(attn_bias[layer][ATTN_V]), FEATURE_DIM);
+             compute_linear(reinterpret_cast<fm_block_t*>(tmp2), reinterpret_cast<fm_block_t*>(tmp1), linear_weights_ping, linear_bias_ping, FEATURE_DIM, FEATURE_DIM, 0, false, false, false);
+             if (debug_id == layer * 16 + 5) return;
+-            compute_attn_matmul_v(tmp2, attn, attn_softmax_info, tmp1);
++            compute_attn_matmul_v(tmp2, attn, attn_softmax_info, tmp1, nq);
+             if (debug_id == layer * 16 + 6) return;
+             load_linear_weights(linear_weights_pong, reinterpret_cast<wt_linear_t*>(attn_weights[layer][ATTN_PROJ]), FEATURE_DIM, FEATURE_DIM);
+             load_linear_bias(linear_bias_pong, reinterpret_cast<wt_attn_bias_t*>(attn_bias[layer][ATTN_PROJ]), FEATURE_DIM);
+-            compute_linear(reinterpret_cast<fm_block_t*>(tmp3), reinterpret_cast<fm_block_t*>(tmp1), linear_weights_pong, linear_bias_pong, FEATURE_DIM, FEATURE_DIM, 0, false, false, false);
++            compute_linear(reinterpret_cast<fm_block_t*>(tmp3), reinterpret_cast<fm_block_t*>(tmp1), linear_weights_pong, linear_bias_pong, FEATURE_DIM, FEATURE_DIM, ACTIVE_QUEUE, false, true, false);
+             if (debug_id == layer * 16 + 7) return;
++            // The adds and norm2 run over all rows (cheap); rows of reused tokens hold
++            // don't-care values until apply_reuse overwrites them below.
+             compute_add(x[image], tmp3, x[image]);
+             if (debug_id == layer * 16 + 8) return;
+             compute_norm2(x[image], tmp1);
+             if (debug_id == layer * 16 + 9) return;
+-
+-            if (layer % 2 == 0)
+-            {
+-                load_linear_weights(linear_weights_ping, reinterpret_cast<wt_linear_t*>(vit_weights_l1[layer / 2]), VIT_HIDDEN_DIM, FEATURE_DIM);
+-                load_linear_bias(linear_bias_ping, reinterpret_cast<wt_bias_t*>(vit_bias_l1[layer / 2]), VIT_HIDDEN_DIM);
+-                compute_linear(tmp_hidden, reinterpret_cast<fm_block_t*>(tmp1), linear_weights_ping, linear_bias_ping, VIT_HIDDEN_DIM, FEATURE_DIM, 0, true, false, false);
+-                if (debug_id == layer * 16 + 10) return;
+-                load_linear_weights(linear_weights_pong, reinterpret_cast<wt_linear_t*>(vit_weights_l2[layer / 2]), FEATURE_DIM, VIT_HIDDEN_DIM);
+-                load_linear_bias(linear_bias_pong, reinterpret_cast<wt_bias_t*>(vit_bias_l2[layer / 2]), FEATURE_DIM);
+-                compute_linear(reinterpret_cast<fm_block_t*>(tmp3), tmp_hidden, linear_weights_pong, linear_bias_pong, FEATURE_DIM, VIT_HIDDEN_DIM, 0, false, false, false);
+-                if (debug_id == layer * 16 + 11) return;
+-            }
+-            else
+-            {
+-                load_w_gate(moe_w_gate[layer / 2]);
+-                compute_moe(
+-                    tmp1,
+-                    tmp3,
+-                    tmp_hidden,
+-                    moe_weights_l1[layer / 2],
+-                    moe_bias_l1[layer / 2],
+-                    moe_weights_l2[layer / 2],
+-                    moe_bias_l2[layer / 2]
+-                );
+-                if (debug_id == layer * 16 + 10 || debug_id == layer * 16 + 11) return;
+-            }
++            load_linear_weights(linear_weights_ping, reinterpret_cast<wt_linear_t*>(vit_weights_l1[layer]), VIT_HIDDEN_DIM, FEATURE_DIM);
++            load_linear_bias(linear_bias_ping, reinterpret_cast<wt_bias_t*>(vit_bias_l1[layer]), VIT_HIDDEN_DIM);
++            compute_linear(tmp_hidden, reinterpret_cast<fm_block_t*>(tmp1), linear_weights_ping, linear_bias_ping, VIT_HIDDEN_DIM, FEATURE_DIM, ACTIVE_QUEUE, true, true, false);
++            if (debug_id == layer * 16 + 10) return;
++            load_linear_weights(linear_weights_pong, reinterpret_cast<wt_linear_t*>(vit_weights_l2[layer]), FEATURE_DIM, VIT_HIDDEN_DIM);
++            load_linear_bias(linear_bias_pong, reinterpret_cast<wt_bias_t*>(vit_bias_l2[layer]), FEATURE_DIM);
++            compute_linear(reinterpret_cast<fm_block_t*>(tmp3), tmp_hidden, linear_weights_pong, linear_bias_pong, FEATURE_DIM, VIT_HIDDEN_DIM, ACTIVE_QUEUE, false, true, false);
++            if (debug_id == layer * 16 + 11) return;
+             compute_add(x[image], tmp3, x[image]);
++            // Reused tokens: this layer's output from the previous frame, motion-compensated.
++            apply_reuse(x[image], layer_cache_prev[layer]);
++            copy_patches(x[image], layer_cache_cur[layer]);
+             if (debug_id == layer * 16 + 12) return;
+         }
+     }
+diff --git a/src/attention.cpp b/src/attention.cpp
+index 5d0657f..0f90e19 100644
+--- a/src/attention.cpp
++++ b/src/attention.cpp
+@@ -1,40 +1,63 @@
+ #include "../include/attention.hpp"
+ #include "../include/linear.hpp"
++#include "../include/token_gate.hpp"
+ #include <hls_math.h>
+ #include <hls_stream.h>
+ 
++// ============================================================================
++// Edge-MoE attention, gated on query rows.
++//
++// The upstream code runs nq = NUM_PATCHES queries against NUM_PATCHES keys. Here the
++// number of queries is a runtime value nq (the active-token queue), while keys and
++// values stay dense:
++//   * queries are gathered in queue order: query slot j = token expert_queues[0][j]
++//   * scores and softmax info are stored per query slot (compact)
++//   * attn x V results are scattered back to row expert_queues[0][j]
++// The skewed pipeline (query offset o starts at key o and finishes at key o-1 of the
++// next block) is unchanged; only the loop bounds and the "last block" checks use nq
++// instead of NUM_PATCHES. With nq == NUM_PATCHES and an identity queue the arithmetic
++// and the order of every stream are identical to upstream.
++// ============================================================================
++
+ static constexpr unsigned int DIM_PER_HEAD = FEATURE_DIM / NUM_HEADS;
++static constexpr unsigned int Q_BLOCKS_MAX = (NUM_PATCHES + ATTN_MATMUL_PARALLEL - 1) / ATTN_MATMUL_PARALLEL;
+ 
+ fm_t attn_scale;
+ 
+-void read_x(hls::stream<fm_block_t>& x_stream, patch_blocks_t x)
++void read_q(hls::stream<fm_block_t>& q_stream, patch_blocks_t q, unsigned int nq)
+ {
+     #pragma HLS inline off
+ 
+-    FOR_EACH(patch, NUM_PATCHES)
++    FOR_EACH(slot, nq)
+     {
++        #pragma HLS loop_tripcount min=1 max=NUM_PATCHES avg=NUM_PATCHES
++        unsigned int patch = expert_queues[ACTIVE_QUEUE][slot];
+         FOR_BLOCK(in_dim, FEATURE_DIM, FEATURE_BLOCK_SIZE)
+         {
+             #pragma HLS pipeline
+ 
+-            x_stream << x[patch][in_dim_block];
++            q_stream << q[patch][in_dim_block];
+         }
+     }
+ }
+ 
+-void read_kv(hls::stream<fm_block_t>& k_stream, patch_blocks_t k)
++void read_kv(hls::stream<fm_block_t>& k_stream, patch_blocks_t k, unsigned int nq)
+ {
+     #pragma HLS inline off
+ 
+-    FOR_BLOCK(q_patch, NUM_PATCHES + ATTN_MATMUL_PARALLEL - 1, ATTN_MATMUL_PARALLEL)
++    constexpr unsigned int q_patch_step = ATTN_MATMUL_PARALLEL;
++    const unsigned int q_patch_limit = nq + ATTN_MATMUL_PARALLEL - 1;
++    const unsigned int overflow_iters = q_patch_limit % q_patch_step;
++
++    for (unsigned int q_patch_base = 0; q_patch_base < q_patch_limit; q_patch_base += q_patch_step)
+     {
++        #pragma HLS loop_tripcount min=1 max=Q_BLOCKS_MAX avg=Q_BLOCKS_MAX
+         FOR_EACH(k_patch, NUM_PATCHES)
+         {
+             FOR_BLOCK(dim, FEATURE_DIM, FEATURE_BLOCK_SIZE)
+             {
+                 #pragma HLS pipeline
+-                constexpr unsigned int overflow_iters = q_patch_limit % q_patch_step;
+-                if (overflow_iters > 0 && q_patch_base >= NUM_PATCHES && k_patch >= overflow_iters) return;
++                if (overflow_iters > 0 && q_patch_base >= nq && k_patch >= overflow_iters) return;
+ 
+                 k_stream << k[k_patch][dim_block];
+             }
+@@ -45,7 +68,8 @@ void read_kv(hls::stream<fm_block_t>& k_stream, patch_blocks_t k)
+ void compute_q_matmul_k(
+     hls::stream<attn_parallel_t>& attn_stream,
+     hls::stream<fm_block_t>& q_stream,
+-    hls::stream<fm_block_t>& k_stream
++    hls::stream<fm_block_t>& k_stream,
++    unsigned int nq
+ )
+ {
+     #pragma HLS inline off
+@@ -59,17 +83,21 @@ void compute_q_matmul_k(
+ 
+     static_assert(ATTN_MATMUL_PARALLEL < NUM_PATCHES, "ATTN_MATMUL_PARALLEL must be less than NUM_PATCHES");
+ 
+-    FOR_BLOCK(q_patch, NUM_PATCHES + ATTN_MATMUL_PARALLEL - 1, ATTN_MATMUL_PARALLEL)
++    constexpr unsigned int q_patch_step = ATTN_MATMUL_PARALLEL;
++    const unsigned int q_patch_limit = nq + ATTN_MATMUL_PARALLEL - 1;
++    const unsigned int overflow_iters = q_patch_limit % q_patch_step;
++
++    for (unsigned int q_patch_base = 0; q_patch_base < q_patch_limit; q_patch_base += q_patch_step)
+     {
++        #pragma HLS loop_tripcount min=1 max=Q_BLOCKS_MAX avg=Q_BLOCKS_MAX
+         FOR_EACH(k_patch, NUM_PATCHES)
+         {
+             FOR_BLOCK(dim, FEATURE_DIM, FEATURE_BLOCK_SIZE)
+             {
+                 #pragma HLS pipeline
+-                constexpr unsigned int overflow_iters = q_patch_limit % q_patch_step;
+-                if (overflow_iters > 0 && q_patch_base >= NUM_PATCHES && k_patch >= overflow_iters) return;
++                if (overflow_iters > 0 && q_patch_base >= nq && k_patch >= overflow_iters) return;
+ 
+-                if (k_patch < ATTN_MATMUL_PARALLEL && q_patch_base + k_patch < NUM_PATCHES)
++                if (k_patch < ATTN_MATMUL_PARALLEL && q_patch_base + k_patch < nq)
+                 {
+                     q_stream >> q_blocks[k_patch][dim_block];
+                 }
+@@ -127,7 +155,8 @@ void compute_q_matmul_k(
+ void finalize_attn(
+     hls::stream<attn_parallel_t>& qxk_stream,
+     hls::stream<heads_t>& attn_stream,
+-    hls::stream<softmax_info_row_t>& attn_softmax_info_stream
++    hls::stream<softmax_info_row_t>& attn_softmax_info_stream,
++    unsigned int nq
+ )
+ {
+     #pragma HLS inline off
+@@ -142,8 +171,15 @@ void finalize_attn(
+     heads_t attn_blocks[ATTN_MATMUL_PARALLEL];
+     #pragma HLS array_partition variable=attn_blocks complete dim=1
+ 
+-    FOR_BLOCK(q_patch_unadjusted, NUM_PATCHES + ATTN_MATMUL_PARALLEL - 1, ATTN_MATMUL_PARALLEL)
++    constexpr unsigned int q_patch_unadjusted_step = ATTN_MATMUL_PARALLEL;
++    const unsigned int q_patch_unadjusted_limit = nq + ATTN_MATMUL_PARALLEL - 1;
++    const unsigned int overflow_iters = q_patch_unadjusted_limit % q_patch_unadjusted_step;
++
++    for (unsigned int q_patch_unadjusted_base = 0, q_patch_unadjusted_block = 0;
++         q_patch_unadjusted_base < q_patch_unadjusted_limit;
++         q_patch_unadjusted_base += q_patch_unadjusted_step, q_patch_unadjusted_block++)
+     {
++        #pragma HLS loop_tripcount min=1 max=Q_BLOCKS_MAX avg=Q_BLOCKS_MAX
+         FOR_EACH(k_patch, NUM_PATCHES)
+         {
+             FOR_OFFSET_UNSAFE(q_patch_unadjusted)
+@@ -151,8 +187,7 @@ void finalize_attn(
+                 #pragma HLS pipeline
+                 #pragma HLS dependence variable=softmax_sums inter true distance=q_patch_unadjusted_step
+                 #pragma HLS dependence variable=softmax_biases inter true distance=q_patch_unadjusted_step
+-                constexpr unsigned int overflow_iters = q_patch_unadjusted_limit % q_patch_unadjusted_step;
+-                if (overflow_iters > 0 && q_patch_unadjusted_base >= NUM_PATCHES && k_patch >= overflow_iters) return;
++                if (overflow_iters > 0 && q_patch_unadjusted_base >= nq && k_patch >= overflow_iters) return;
+ 
+                 if (q_patch_unadjusted_offset == 0)
+                 {
+@@ -200,7 +235,7 @@ void finalize_attn(
+                 }
+ 
+                 unsigned int q_patch = (k_patch >= q_patch_unadjusted_offset) ? q_patch_unadjusted : q_patch_unadjusted - ATTN_MATMUL_PARALLEL;
+-                bool q_patch_valid = ((k_patch >= q_patch_unadjusted_offset) || (q_patch_unadjusted_block > 0)) && (q_patch < NUM_PATCHES);
++                bool q_patch_valid = ((k_patch >= q_patch_unadjusted_offset) || (q_patch_unadjusted_block > 0)) && (q_patch < nq);
+                 if (q_patch_valid && k_patch == ((q_patch_unadjusted_offset == 0) ? (NUM_PATCHES - 1) : (q_patch_unadjusted_offset - 1)))
+                 {
+                     #pragma HLS occurrence cycle=(NUM_PATCHES + 1)
+@@ -214,18 +249,20 @@ void finalize_attn(
+ 
+ void write_attn(
+     hls::stream<heads_t>& attn_stream,
+-    qxk_out_t attn
++    qxk_out_t attn,
++    unsigned int nq
+ )
+ {
+     #pragma HLS inline off
+ 
+-    constexpr unsigned int q_patch_limit = NUM_PATCHES + ATTN_MATMUL_PARALLEL - 1;
+     constexpr unsigned int q_patch_step = ATTN_MATMUL_PARALLEL;
+-    constexpr unsigned int q_patch_block_limit = q_patch_limit / q_patch_step;
+-    constexpr unsigned int overflow_iters = q_patch_limit % q_patch_step;
++    const unsigned int q_patch_limit = nq + ATTN_MATMUL_PARALLEL - 1;
++    const unsigned int q_patch_block_limit = q_patch_limit / q_patch_step;
++    const unsigned int overflow_iters = q_patch_limit % q_patch_step;
+ 
+     FOR_EACH(q_patch_block, q_patch_block_limit)
+     {
++        #pragma HLS loop_tripcount min=1 max=Q_BLOCKS_MAX avg=Q_BLOCKS_MAX
+         FOR_EACH(k_patch, NUM_PATCHES)
+         {
+             FOR_EACH(q_patch_offset, q_patch_step)
+@@ -237,6 +274,7 @@ void write_attn(
+     }
+     FOR_EACH(k_patch, overflow_iters)
+     {
++        #pragma HLS loop_tripcount min=0 max=ATTN_MATMUL_PARALLEL-1
+         FOR_EACH(q_patch_offset, q_patch_step)
+         {
+             #pragma HLS pipeline
+@@ -247,13 +285,15 @@ void write_attn(
+ 
+ void write_attn_softmax_info(
+     hls::stream<softmax_info_row_t>& attn_softmax_info_stream,
+-    softmax_info_t attn_softmax_info
++    softmax_info_t attn_softmax_info,
++    unsigned int nq
+ )
+ {
+     #pragma HLS inline off
+ 
+-    FOR_EACH(q_patch, NUM_PATCHES)
++    FOR_EACH(q_patch, nq)
+     {
++        #pragma HLS loop_tripcount min=1 max=NUM_PATCHES avg=NUM_PATCHES
+         #pragma HLS pipeline
+         attn_softmax_info_stream >> attn_softmax_info[q_patch];
+     }
+@@ -263,7 +303,8 @@ void compute_q_matmul_k(
+     patch_blocks_t q,
+     patch_blocks_t k,
+     qxk_out_t attn,
+-    softmax_info_t attn_softmax_info
++    softmax_info_t attn_softmax_info,
++    unsigned int nq
+ )
+ {
+     #pragma HLS inline off
+@@ -275,28 +316,30 @@ void compute_q_matmul_k(
+     hls::stream<heads_t> attn_stream("attn_stream");
+     hls::stream<softmax_info_row_t> attn_softmax_info_stream("attn_softmax_info_stream");
+ 
+-    read_x(q_stream, q);
+-    read_kv(k_stream, k);
+-    compute_q_matmul_k(qxk_stream, q_stream, k_stream);
+-    finalize_attn(qxk_stream, attn_stream, attn_softmax_info_stream);
+-    write_attn(attn_stream, attn);
+-    write_attn_softmax_info(attn_softmax_info_stream, attn_softmax_info);
++    read_q(q_stream, q, nq);
++    read_kv(k_stream, k, nq);
++    compute_q_matmul_k(qxk_stream, q_stream, k_stream, nq);
++    finalize_attn(qxk_stream, attn_stream, attn_softmax_info_stream, nq);
++    write_attn(attn_stream, attn, nq);
++    write_attn_softmax_info(attn_softmax_info_stream, attn_softmax_info, nq);
+ }
+ 
+ void read_attn(
+     hls::stream<heads_t>& attn_stream,
+-    qxk_out_t attn
++    qxk_out_t attn,
++    unsigned int nq
+ )
+ {
+     #pragma HLS inline off
+ 
+-    constexpr unsigned int q_patch_limit = NUM_PATCHES + ATTN_MATMUL_PARALLEL - 1;
+     constexpr unsigned int q_patch_step = ATTN_MATMUL_PARALLEL;
+-    constexpr unsigned int q_patch_block_limit = q_patch_limit / q_patch_step;
+-    constexpr unsigned int overflow_iters = q_patch_limit % q_patch_step;
++    const unsigned int q_patch_limit = nq + ATTN_MATMUL_PARALLEL - 1;
++    const unsigned int q_patch_block_limit = q_patch_limit / q_patch_step;
++    const unsigned int overflow_iters = q_patch_limit % q_patch_step;
+ 
+     FOR_EACH(q_patch_block, q_patch_block_limit)
+     {
++        #pragma HLS loop_tripcount min=1 max=Q_BLOCKS_MAX avg=Q_BLOCKS_MAX
+         FOR_EACH(k_patch, NUM_PATCHES)
+         {
+             FOR_EACH(q_patch_offset, q_patch_step)
+@@ -308,6 +351,7 @@ void read_attn(
+     }
+     FOR_EACH(k_patch, overflow_iters)
+     {
++        #pragma HLS loop_tripcount min=0 max=ATTN_MATMUL_PARALLEL-1
+         FOR_EACH(q_patch_offset, q_patch_step)
+         {
+             #pragma HLS pipeline
+@@ -318,7 +362,8 @@ void read_attn(
+ 
+ void prepare_attn(
+     hls::stream<heads_t>& attn_stream,
+-    hls::stream<attn_parallel_t>& qxk_out_stream
++    hls::stream<attn_parallel_t>& qxk_out_stream,
++    unsigned int nq
+ )
+ {
+     #pragma HLS inline off
+@@ -326,15 +371,19 @@ void prepare_attn(
+     heads_t attn_blocks[ATTN_MATMUL_PARALLEL];
+     #pragma HLS array_partition variable=attn_blocks complete dim=1
+ 
+-    FOR_BLOCK(q_patch, NUM_PATCHES + ATTN_MATMUL_PARALLEL - 1, ATTN_MATMUL_PARALLEL)
++    constexpr unsigned int q_patch_step = ATTN_MATMUL_PARALLEL;
++    const unsigned int q_patch_limit = nq + ATTN_MATMUL_PARALLEL - 1;
++    const unsigned int overflow_iters = q_patch_limit % q_patch_step;
++
++    for (unsigned int q_patch_base = 0; q_patch_base < q_patch_limit; q_patch_base += q_patch_step)
+     {
++        #pragma HLS loop_tripcount min=1 max=Q_BLOCKS_MAX avg=Q_BLOCKS_MAX
+         FOR_EACH(k_patch, NUM_PATCHES)
+         {
+             FOR_OFFSET_UNSAFE(q_patch)
+             {
+                 #pragma HLS pipeline
+-                constexpr unsigned int overflow_iters = q_patch_limit % q_patch_step;
+-                if (overflow_iters > 0 && q_patch_base >= NUM_PATCHES && k_patch >= overflow_iters) return;
++                if (overflow_iters > 0 && q_patch_base >= nq && k_patch >= overflow_iters) return;
+ 
+                 attn_stream >> attn_blocks[q_patch_offset];
+                 if (q_patch_offset == q_patch_step - 1)
+@@ -354,13 +403,15 @@ void prepare_attn(
+ 
+ void read_attn_softmax_info(
+     hls::stream<softmax_info_row_t>& attn_softmax_info_stream,
+-    softmax_info_t attn_softmax_info
++    softmax_info_t attn_softmax_info,
++    unsigned int nq
+ )
+ {
+     #pragma HLS inline off
+ 
+-    FOR_EACH(q_patch, NUM_PATCHES)
++    FOR_EACH(q_patch, nq)
+     {
++        #pragma HLS loop_tripcount min=1 max=NUM_PATCHES avg=NUM_PATCHES
+         #pragma HLS pipeline
+         attn_softmax_info_stream << attn_softmax_info[q_patch];
+     }
+@@ -368,13 +419,16 @@ void read_attn_softmax_info(
+ 
+ void write_attn_matmul_v(
+     patch_blocks_t attn_matmul_v,
+-    hls::stream<fm_block_t>& attn_matmul_v_stream
++    hls::stream<fm_block_t>& attn_matmul_v_stream,
++    unsigned int nq
+ )
+ {
+     #pragma HLS inline off
+ 
+-    FOR_EACH(patch, NUM_PATCHES)
++    FOR_EACH(slot, nq)
+     {
++        #pragma HLS loop_tripcount min=1 max=NUM_PATCHES avg=NUM_PATCHES
++        unsigned int patch = expert_queues[ACTIVE_QUEUE][slot];
+         FOR_BLOCK(dim, FEATURE_DIM, FEATURE_BLOCK_SIZE)
+         {
+             #pragma HLS pipeline
+@@ -388,7 +442,8 @@ void compute_attn_matmul_v(
+     hls::stream<fm_block_t>& attn_matmul_v_stream,
+     hls::stream<attn_parallel_t>& qxk_out_stream,
+     hls::stream<softmax_info_row_t>& attn_softmax_info_stream,
+-    hls::stream<fm_block_t>& v_stream
++    hls::stream<fm_block_t>& v_stream,
++    unsigned int nq
+ )
+ {
+     #pragma HLS inline off
+@@ -401,21 +456,27 @@ void compute_attn_matmul_v(
+     softmax_info_row_t attn_softmax_info[ATTN_MATMUL_PARALLEL];
+     #pragma HLS array_partition variable=attn_softmax_info complete dim=1
+ 
+-    FOR_BLOCK(attn_patch, NUM_PATCHES + ATTN_MATMUL_PARALLEL - 1, ATTN_MATMUL_PARALLEL)
++    constexpr unsigned int attn_patch_step = ATTN_MATMUL_PARALLEL;
++    const unsigned int attn_patch_limit = nq + ATTN_MATMUL_PARALLEL - 1;
++    const unsigned int overflow_iters = attn_patch_limit % attn_patch_step;
++
++    for (unsigned int attn_patch_base = 0, attn_patch_block = 0;
++         attn_patch_base < attn_patch_limit;
++         attn_patch_base += attn_patch_step, attn_patch_block++)
+     {
++        #pragma HLS loop_tripcount min=1 max=Q_BLOCKS_MAX avg=Q_BLOCKS_MAX
+         FOR_EACH(v_patch, NUM_PATCHES)
+         {
+             FOR_BLOCK(dim, FEATURE_DIM, FEATURE_BLOCK_SIZE)
+             {
+                 #pragma HLS pipeline
+-                constexpr unsigned int overflow_iters = attn_patch_limit % attn_patch_step;
+-                if (overflow_iters > 0 && attn_patch_base >= NUM_PATCHES && v_patch >= overflow_iters) return;
++                if (overflow_iters > 0 && attn_patch_base >= nq && v_patch >= overflow_iters) return;
+ 
+                 if (dim_block == 0)
+                 {
+                     #pragma HLS occurrence cycle=dim_iters
+ 
+-                    if (v_patch < ATTN_MATMUL_PARALLEL && attn_patch_base + v_patch < NUM_PATCHES)
++                    if (v_patch < ATTN_MATMUL_PARALLEL && attn_patch_base + v_patch < nq)
+                     {
+                         attn_softmax_info_stream >> attn_softmax_info[v_patch];
+                     }
+@@ -458,7 +519,10 @@ void compute_attn_matmul_v(
+ 
+                 if (v_patch == NUM_PATCHES - 1)
+                 {
+-                    attn_matmul_v_stream << acc_blocks[0][dim_block];
++                    if (attn_patch_base < nq)
++                    {
++                        attn_matmul_v_stream << acc_blocks[0][dim_block];
++                    }
+                 }
+                 else if (v_patch < ATTN_MATMUL_PARALLEL - 1 && attn_patch_block > 0)
+                 {
+@@ -473,7 +537,8 @@ void compute_attn_matmul_v(
+     patch_blocks_t v,
+     qxk_out_t attn,
+     softmax_info_t attn_softmax_info,
+-    patch_blocks_t attn_matmul_v
++    patch_blocks_t attn_matmul_v,
++    unsigned int nq
+ )
+ {
+     #pragma HLS inline off
+@@ -485,10 +550,10 @@ void compute_attn_matmul_v(
+     hls::stream<softmax_info_row_t> attn_softmax_info_stream("attn_softmax_info_stream");
+     hls::stream<fm_block_t> v_stream("v_stream");
+ 
+-    read_kv(v_stream, v);
+-    read_attn(attn_stream, attn);
+-    read_attn_softmax_info(attn_softmax_info_stream, attn_softmax_info);
+-    prepare_attn(attn_stream, qxk_out_stream);
+-    compute_attn_matmul_v(attn_matmul_v_stream, qxk_out_stream, attn_softmax_info_stream, v_stream);
+-    write_attn_matmul_v(attn_matmul_v, attn_matmul_v_stream);
++    read_kv(v_stream, v, nq);
++    read_attn(attn_stream, attn, nq);
++    read_attn_softmax_info(attn_softmax_info_stream, attn_softmax_info, nq);
++    prepare_attn(attn_stream, qxk_out_stream, nq);
++    compute_attn_matmul_v(attn_matmul_v_stream, qxk_out_stream, attn_softmax_info_stream, v_stream, nq);
++    write_attn_matmul_v(attn_matmul_v, attn_matmul_v_stream, nq);
+ }
+diff --git a/src/conv.cpp b/src/conv.cpp
+index 60dccb7..f79eac2 100644
+--- a/src/conv.cpp
++++ b/src/conv.cpp
+@@ -163,4 +163,15 @@ void compute_patch_embed(image_t x, patch_blocks_t out, patch_blocks_t pos_embed
+ 
+         out[0][dim_block] = pos_embed[0][dim_block];
+     }
++
++    // YOLOS detection tokens: like CLS, the learned token is folded into pos_embed
++    // at export time, so the embedding is just a copy of those rows.
++    FOR_EACH(det, NUM_DET_TOKENS)
++    {
++        FOR_BLOCK(dim, FEATURE_DIM, FEATURE_BLOCK_SIZE)
++        {
++            #pragma HLS pipeline
++            out[FIRST_DET_TOKEN + det][dim_block] = pos_embed[FIRST_DET_TOKEN + det][dim_block];
++        }
++    }
+ }
+diff --git a/src/gelu.cpp b/src/gelu.cpp
+index 5b5479a..cf3490b 100644
+--- a/src/gelu.cpp
++++ b/src/gelu.cpp
+@@ -222,6 +222,5 @@ hls::vector<fm_t, N> gelu(hls::vector<fm_t, N> x)
+     return y;
+ }
+ 
+-template hls::vector<fm_t, 16 * FEATURE_DIM / EXPERT_HIDDEN_DIM> gelu(hls::vector<fm_t, 16 * FEATURE_DIM / EXPERT_HIDDEN_DIM> x);
+ template hls::vector<fm_t, 16 * FEATURE_DIM / VIT_HIDDEN_DIM> gelu(hls::vector<fm_t, 16 * FEATURE_DIM / VIT_HIDDEN_DIM> x);
+ template hls::vector<fm_t, LINEAR_OUT_SIZE> gelu(hls::vector<fm_t, LINEAR_OUT_SIZE> x);
+diff --git a/src/linear.cpp b/src/linear.cpp
+index 8a41b8b..a19cf18 100644
+--- a/src/linear.cpp
++++ b/src/linear.cpp
+@@ -1,6 +1,6 @@
+ #include "../include/linear.hpp"
+ #include "../include/gelu.hpp"
+-#include "../include/moe.hpp"
++#include "../include/token_gate.hpp"
+ 
+ wt_linear_block_t linear_weights_ping[ceildiv(MAX_LINEAR_DIM_PRODUCT, LINEAR_IN_SIZE * LINEAR_OUT_SIZE)];
+ wt_bias_block_t linear_bias_ping[ceildiv(MAX_LINEAR_OUT_DIM, LINEAR_OUT_SIZE)];
+diff --git a/src/token_gate.cpp b/src/token_gate.cpp
+new file mode 100644
+index 0000000..058a503
+--- /dev/null
++++ b/src/token_gate.cpp
+@@ -0,0 +1,98 @@
++#include "../include/token_gate.hpp"
++
++unsigned int expert_queues[NUM_TOKEN_QUEUES][NUM_PATCHES];
++fm_t expert_scores[NUM_TOKEN_QUEUES][NUM_PATCHES];
++unsigned int expert_queue_lens[NUM_TOKEN_QUEUES];
++
++static unsigned int reuse_tokens[NUM_PATCHES];
++static unsigned int reuse_srcs[NUM_PATCHES][REUSE_TAPS];
++static fm_t reuse_weights[NUM_PATCHES][REUSE_TAPS];
++static unsigned int reuse_count;
++
++void set_active_tokens(const unsigned int active_list[NUM_PATCHES], unsigned int num_active)
++{
++    #pragma HLS inline off
++
++    unsigned int n = (num_active > NUM_PATCHES) ? NUM_PATCHES : num_active;
++
++    FOR_EACH(i, n)
++    {
++        #pragma HLS pipeline
++        #pragma HLS loop_tripcount min=1 max=NUM_PATCHES avg=NUM_PATCHES
++        expert_queues[ACTIVE_QUEUE][i] = active_list[i];
++        expert_scores[ACTIVE_QUEUE][i] = fm_t(1);
++    }
++    expert_queue_lens[ACTIVE_QUEUE] = n;
++}
++
++void set_reuse_table(
++    const unsigned int reuse_list[NUM_PATCHES],
++    const unsigned int reuse_src[NUM_PATCHES][REUSE_TAPS],
++    const wt_reuse_t reuse_w[NUM_PATCHES][REUSE_TAPS],
++    unsigned int num_reused
++)
++{
++    #pragma HLS inline off
++    #pragma HLS array_partition variable=reuse_srcs complete dim=2
++    #pragma HLS array_partition variable=reuse_weights complete dim=2
++
++    unsigned int n = (num_reused > NUM_PATCHES) ? NUM_PATCHES : num_reused;
++
++    FOR_EACH(j, n)
++    {
++        #pragma HLS loop_tripcount min=0 max=NUM_PATCHES avg=NUM_PATCHES/2
++        #pragma HLS pipeline II=REUSE_TAPS
++        reuse_tokens[j] = reuse_list[j];
++        FOR_EACH(tap, REUSE_TAPS)
++        {
++            reuse_srcs[j][tap] = reuse_src[j][tap];
++            reuse_weights[j][tap] = fm_t(reuse_w[j][tap]);
++        }
++    }
++    reuse_count = n;
++}
++
++void apply_reuse(patch_blocks_t x, patch_blocks_t cache_prev)
++{
++    #pragma HLS inline off
++
++    FOR_EACH(j, reuse_count)
++    {
++        #pragma HLS loop_tripcount min=0 max=NUM_PATCHES avg=NUM_PATCHES/2
++        unsigned int t = reuse_tokens[j];
++        FOR_EACH(dim_block, NUM_FEATURE_BLOCKS)
++        {
++            // REUSE_TAPS reads from one AXI port per output block
++            #pragma HLS pipeline II=REUSE_TAPS
++            fm_block_t acc;
++            FOR_EACH(d, FEATURE_BLOCK_SIZE)
++            {
++                acc[d] = 0;
++            }
++            FOR_EACH(tap, REUSE_TAPS)
++            {
++                fm_block_t src = cache_prev[reuse_srcs[j][tap]][dim_block];
++                fm_t w = reuse_weights[j][tap];
++                FOR_EACH(d, FEATURE_BLOCK_SIZE)
++                {
++                    acc[d] += src[d] * w;
++                }
++            }
++            x[t][dim_block] = acc;
++        }
++    }
++}
++
++void copy_patches(patch_blocks_t src, patch_blocks_t dst)
++{
++    #pragma HLS inline off
++
++    fm_block_t* src_blocks = reinterpret_cast<fm_block_t*>(src);
++    fm_block_t* dst_blocks = reinterpret_cast<fm_block_t*>(dst);
++
++    FOR_EACH(i, NUM_PATCHES * NUM_FEATURE_BLOCKS)
++    {
++        #pragma HLS pipeline
++        dst_blocks[i] = src_blocks[i];
++    }
++}

@@ -1,0 +1,254 @@
+
+
+================================================================
+== Vitis HLS Report for 'copy_patches'
+================================================================
+* Date:           Fri Nov 20 01:56:56 2026
+
+* Version:        2022.2 (Build 3670227 on Oct 13 2022)
+* Project:        vitis_hls_project
+* Solution:       solution1 (Vitis Kernel Flow Target)
+* Product family: zynquplus
+* Target device:  xczu9eg-ffvb1156-2-e
+
+
+================================================================
+== Performance Estimates
+================================================================
++ Timing: 
+    * Summary: 
+    +--------+---------+----------+------------+
+    |  Clock |  Target | Estimated| Uncertainty|
+    +--------+---------+----------+------------+
+    |ap_clk  |  3.33 ns|  2.433 ns|     0.90 ns|
+    +--------+---------+----------+------------+
+
++ Latency: 
+    * Summary: 
+    +---------+---------+-----------+-----------+-------+-------+---------+
+    |  Latency (cycles) |   Latency (absolute)  |    Interval   | Pipeline|
+    |   min   |   max   |    min    |    max    |  min  |  max  |   Type  |
+    +---------+---------+-----------+-----------+-------+-------+---------+
+    |    12070|    12070|  40.229 us|  40.229 us|  12070|  12070|       no|
+    +---------+---------+-----------+-----------+-------+-------+---------+
+
+    + Detail: 
+        * Instance: 
+        +-------------------------------------------------+---------------------------------------+---------+---------+-----------+-----------+-------+-------+---------+
+        |                                                 |                                       |  Latency (cycles) |   Latency (absolute)  |    Interval   | Pipeline|
+        |                     Instance                    |                 Module                |   min   |   max   |    min    |    max    |  min  |  max  |   Type  |
+        +-------------------------------------------------+---------------------------------------+---------+---------+-----------+-----------+-------+-------+---------+
+        |grp_copy_patches_Pipeline_ln93_for_each_i_fu_75  |copy_patches_Pipeline_ln93_for_each_i  |    11931|    11931|  39.766 us|  39.766 us|  11931|  11931|       no|
+        +-------------------------------------------------+---------------------------------------+---------+---------+-----------+-----------+-------+-------+---------+
+
+        * Loop: 
+        N/A
+
+
+
+================================================================
+== Utilization Estimates
+================================================================
+* Summary: 
++-----------------+---------+------+--------+--------+-----+
+|       Name      | BRAM_18K|  DSP |   FF   |   LUT  | URAM|
++-----------------+---------+------+--------+--------+-----+
+|DSP              |        -|     -|       -|       -|    -|
+|Expression       |        -|     -|       -|       -|    -|
+|FIFO             |        -|     -|       -|       -|    -|
+|Instance         |        -|     -|     276|      95|    -|
+|Memory           |        -|     -|       -|       -|    -|
+|Multiplexer      |        -|     -|       -|    1047|    -|
+|Register         |        -|     -|     259|       -|    -|
++-----------------+---------+------+--------+--------+-----+
+|Total            |        0|     0|     535|    1142|    0|
++-----------------+---------+------+--------+--------+-----+
+|Available        |     1824|  2520|  548160|  274080|    0|
++-----------------+---------+------+--------+--------+-----+
+|Utilization (%)  |        0|     0|      ~0|      ~0|    0|
++-----------------+---------+------+--------+--------+-----+
+
++ Detail: 
+    * Instance: 
+    +-------------------------------------------------+---------------------------------------+---------+----+-----+----+-----+
+    |                     Instance                    |                 Module                | BRAM_18K| DSP|  FF | LUT| URAM|
+    +-------------------------------------------------+---------------------------------------+---------+----+-----+----+-----+
+    |grp_copy_patches_Pipeline_ln93_for_each_i_fu_75  |copy_patches_Pipeline_ln93_for_each_i  |        0|   0|  276|  95|    0|
+    +-------------------------------------------------+---------------------------------------+---------+----+-----+----+-----+
+    |Total                                            |                                       |        0|   0|  276|  95|    0|
+    +-------------------------------------------------+---------------------------------------+---------+----+-----+----+-----+
+
+    * DSP: 
+    N/A
+
+    * Memory: 
+    N/A
+
+    * FIFO: 
+    N/A
+
+    * Expression: 
+    N/A
+
+    * Multiplexer: 
+    +-----------------------+-----+-----------+-----+-----------+
+    |          Name         | LUT | Input Size| Bits| Total Bits|
+    +-----------------------+-----+-----------+-----+-----------+
+    |ap_NS_fsm              |  742|        141|    1|        141|
+    |inout2_blk_n_AR        |    9|          2|    1|          2|
+    |inout4_blk_n_AW        |    9|          2|    1|          2|
+    |inout4_blk_n_B         |    9|          2|    1|          2|
+    |m_axi_inout2_ARADDR    |   14|          3|   64|        192|
+    |m_axi_inout2_ARBURST   |    9|          2|    2|          4|
+    |m_axi_inout2_ARCACHE   |    9|          2|    4|          8|
+    |m_axi_inout2_ARID      |    9|          2|    1|          2|
+    |m_axi_inout2_ARLEN     |   14|          3|   32|         96|
+    |m_axi_inout2_ARLOCK    |    9|          2|    2|          4|
+    |m_axi_inout2_ARPROT    |    9|          2|    3|          6|
+    |m_axi_inout2_ARQOS     |    9|          2|    4|          8|
+    |m_axi_inout2_ARREGION  |    9|          2|    4|          8|
+    |m_axi_inout2_ARSIZE    |    9|          2|    3|          6|
+    |m_axi_inout2_ARUSER    |    9|          2|    1|          2|
+    |m_axi_inout2_ARVALID   |   14|          3|    1|          3|
+    |m_axi_inout2_RREADY    |    9|          2|    1|          2|
+    |m_axi_inout4_AWADDR    |   14|          3|   64|        192|
+    |m_axi_inout4_AWBURST   |    9|          2|    2|          4|
+    |m_axi_inout4_AWCACHE   |    9|          2|    4|          8|
+    |m_axi_inout4_AWID      |    9|          2|    1|          2|
+    |m_axi_inout4_AWLEN     |   14|          3|   32|         96|
+    |m_axi_inout4_AWLOCK    |    9|          2|    2|          4|
+    |m_axi_inout4_AWPROT    |    9|          2|    3|          6|
+    |m_axi_inout4_AWQOS     |    9|          2|    4|          8|
+    |m_axi_inout4_AWREGION  |    9|          2|    4|          8|
+    |m_axi_inout4_AWSIZE    |    9|          2|    3|          6|
+    |m_axi_inout4_AWUSER    |    9|          2|    1|          2|
+    |m_axi_inout4_AWVALID   |   14|          3|    1|          3|
+    |m_axi_inout4_BREADY    |   14|          3|    1|          3|
+    |m_axi_inout4_WVALID    |    9|          2|    1|          2|
+    +-----------------------+-----+-----------+-----+-----------+
+    |Total                  | 1047|        208|  249|        832|
+    +-----------------------+-----+-----------+-----+-----------+
+
+    * Register: 
+    +--------------------------------------------------------------+-----+----+-----+-----------+
+    |                             Name                             |  FF | LUT| Bits| Const Bits|
+    +--------------------------------------------------------------+-----+----+-----+-----------+
+    |ap_CS_fsm                                                     |  140|   0|  140|          0|
+    |grp_copy_patches_Pipeline_ln93_for_each_i_fu_75_ap_start_reg  |    1|   0|    1|          0|
+    |trunc_ln93_1_reg_137                                          |   59|   0|   59|          0|
+    |trunc_ln_reg_127                                              |   59|   0|   59|          0|
+    +--------------------------------------------------------------+-----+----+-----+-----------+
+    |Total                                                         |  259|   0|  259|          0|
+    +--------------------------------------------------------------+-----+----+-----+-----------+
+
+
+
+================================================================
+== Interface
+================================================================
+* Summary: 
++-----------------------+-----+-----+------------+--------------+--------------+
+|       RTL Ports       | Dir | Bits|  Protocol  | Source Object|    C Type    |
++-----------------------+-----+-----+------------+--------------+--------------+
+|ap_clk                 |   in|    1|  ap_ctrl_hs|  copy_patches|  return value|
+|ap_rst                 |   in|    1|  ap_ctrl_hs|  copy_patches|  return value|
+|ap_start               |   in|    1|  ap_ctrl_hs|  copy_patches|  return value|
+|ap_done                |  out|    1|  ap_ctrl_hs|  copy_patches|  return value|
+|ap_idle                |  out|    1|  ap_ctrl_hs|  copy_patches|  return value|
+|ap_ready               |  out|    1|  ap_ctrl_hs|  copy_patches|  return value|
+|m_axi_inout2_AWVALID   |  out|    1|       m_axi|        inout2|       pointer|
+|m_axi_inout2_AWREADY   |   in|    1|       m_axi|        inout2|       pointer|
+|m_axi_inout2_AWADDR    |  out|   64|       m_axi|        inout2|       pointer|
+|m_axi_inout2_AWID      |  out|    1|       m_axi|        inout2|       pointer|
+|m_axi_inout2_AWLEN     |  out|   32|       m_axi|        inout2|       pointer|
+|m_axi_inout2_AWSIZE    |  out|    3|       m_axi|        inout2|       pointer|
+|m_axi_inout2_AWBURST   |  out|    2|       m_axi|        inout2|       pointer|
+|m_axi_inout2_AWLOCK    |  out|    2|       m_axi|        inout2|       pointer|
+|m_axi_inout2_AWCACHE   |  out|    4|       m_axi|        inout2|       pointer|
+|m_axi_inout2_AWPROT    |  out|    3|       m_axi|        inout2|       pointer|
+|m_axi_inout2_AWQOS     |  out|    4|       m_axi|        inout2|       pointer|
+|m_axi_inout2_AWREGION  |  out|    4|       m_axi|        inout2|       pointer|
+|m_axi_inout2_AWUSER    |  out|    1|       m_axi|        inout2|       pointer|
+|m_axi_inout2_WVALID    |  out|    1|       m_axi|        inout2|       pointer|
+|m_axi_inout2_WREADY    |   in|    1|       m_axi|        inout2|       pointer|
+|m_axi_inout2_WDATA     |  out|  256|       m_axi|        inout2|       pointer|
+|m_axi_inout2_WSTRB     |  out|   32|       m_axi|        inout2|       pointer|
+|m_axi_inout2_WLAST     |  out|    1|       m_axi|        inout2|       pointer|
+|m_axi_inout2_WID       |  out|    1|       m_axi|        inout2|       pointer|
+|m_axi_inout2_WUSER     |  out|    1|       m_axi|        inout2|       pointer|
+|m_axi_inout2_ARVALID   |  out|    1|       m_axi|        inout2|       pointer|
+|m_axi_inout2_ARREADY   |   in|    1|       m_axi|        inout2|       pointer|
+|m_axi_inout2_ARADDR    |  out|   64|       m_axi|        inout2|       pointer|
+|m_axi_inout2_ARID      |  out|    1|       m_axi|        inout2|       pointer|
+|m_axi_inout2_ARLEN     |  out|   32|       m_axi|        inout2|       pointer|
+|m_axi_inout2_ARSIZE    |  out|    3|       m_axi|        inout2|       pointer|
+|m_axi_inout2_ARBURST   |  out|    2|       m_axi|        inout2|       pointer|
+|m_axi_inout2_ARLOCK    |  out|    2|       m_axi|        inout2|       pointer|
+|m_axi_inout2_ARCACHE   |  out|    4|       m_axi|        inout2|       pointer|
+|m_axi_inout2_ARPROT    |  out|    3|       m_axi|        inout2|       pointer|
+|m_axi_inout2_ARQOS     |  out|    4|       m_axi|        inout2|       pointer|
+|m_axi_inout2_ARREGION  |  out|    4|       m_axi|        inout2|       pointer|
+|m_axi_inout2_ARUSER    |  out|    1|       m_axi|        inout2|       pointer|
+|m_axi_inout2_RVALID    |   in|    1|       m_axi|        inout2|       pointer|
+|m_axi_inout2_RREADY    |  out|    1|       m_axi|        inout2|       pointer|
+|m_axi_inout2_RDATA     |   in|  256|       m_axi|        inout2|       pointer|
+|m_axi_inout2_RLAST     |   in|    1|       m_axi|        inout2|       pointer|
+|m_axi_inout2_RID       |   in|    1|       m_axi|        inout2|       pointer|
+|m_axi_inout2_RFIFONUM  |   in|    9|       m_axi|        inout2|       pointer|
+|m_axi_inout2_RUSER     |   in|    1|       m_axi|        inout2|       pointer|
+|m_axi_inout2_RRESP     |   in|    2|       m_axi|        inout2|       pointer|
+|m_axi_inout2_BVALID    |   in|    1|       m_axi|        inout2|       pointer|
+|m_axi_inout2_BREADY    |  out|    1|       m_axi|        inout2|       pointer|
+|m_axi_inout2_BRESP     |   in|    2|       m_axi|        inout2|       pointer|
+|m_axi_inout2_BID       |   in|    1|       m_axi|        inout2|       pointer|
+|m_axi_inout2_BUSER     |   in|    1|       m_axi|        inout2|       pointer|
+|src                    |   in|   64|     ap_none|           src|        scalar|
+|m_axi_inout4_AWVALID   |  out|    1|       m_axi|        inout4|       pointer|
+|m_axi_inout4_AWREADY   |   in|    1|       m_axi|        inout4|       pointer|
+|m_axi_inout4_AWADDR    |  out|   64|       m_axi|        inout4|       pointer|
+|m_axi_inout4_AWID      |  out|    1|       m_axi|        inout4|       pointer|
+|m_axi_inout4_AWLEN     |  out|   32|       m_axi|        inout4|       pointer|
+|m_axi_inout4_AWSIZE    |  out|    3|       m_axi|        inout4|       pointer|
+|m_axi_inout4_AWBURST   |  out|    2|       m_axi|        inout4|       pointer|
+|m_axi_inout4_AWLOCK    |  out|    2|       m_axi|        inout4|       pointer|
+|m_axi_inout4_AWCACHE   |  out|    4|       m_axi|        inout4|       pointer|
+|m_axi_inout4_AWPROT    |  out|    3|       m_axi|        inout4|       pointer|
+|m_axi_inout4_AWQOS     |  out|    4|       m_axi|        inout4|       pointer|
+|m_axi_inout4_AWREGION  |  out|    4|       m_axi|        inout4|       pointer|
+|m_axi_inout4_AWUSER    |  out|    1|       m_axi|        inout4|       pointer|
+|m_axi_inout4_WVALID    |  out|    1|       m_axi|        inout4|       pointer|
+|m_axi_inout4_WREADY    |   in|    1|       m_axi|        inout4|       pointer|
+|m_axi_inout4_WDATA     |  out|  256|       m_axi|        inout4|       pointer|
+|m_axi_inout4_WSTRB     |  out|   32|       m_axi|        inout4|       pointer|
+|m_axi_inout4_WLAST     |  out|    1|       m_axi|        inout4|       pointer|
+|m_axi_inout4_WID       |  out|    1|       m_axi|        inout4|       pointer|
+|m_axi_inout4_WUSER     |  out|    1|       m_axi|        inout4|       pointer|
+|m_axi_inout4_ARVALID   |  out|    1|       m_axi|        inout4|       pointer|
+|m_axi_inout4_ARREADY   |   in|    1|       m_axi|        inout4|       pointer|
+|m_axi_inout4_ARADDR    |  out|   64|       m_axi|        inout4|       pointer|
+|m_axi_inout4_ARID      |  out|    1|       m_axi|        inout4|       pointer|
+|m_axi_inout4_ARLEN     |  out|   32|       m_axi|        inout4|       pointer|
+|m_axi_inout4_ARSIZE    |  out|    3|       m_axi|        inout4|       pointer|
+|m_axi_inout4_ARBURST   |  out|    2|       m_axi|        inout4|       pointer|
+|m_axi_inout4_ARLOCK    |  out|    2|       m_axi|        inout4|       pointer|
+|m_axi_inout4_ARCACHE   |  out|    4|       m_axi|        inout4|       pointer|
+|m_axi_inout4_ARPROT    |  out|    3|       m_axi|        inout4|       pointer|
+|m_axi_inout4_ARQOS     |  out|    4|       m_axi|        inout4|       pointer|
+|m_axi_inout4_ARREGION  |  out|    4|       m_axi|        inout4|       pointer|
+|m_axi_inout4_ARUSER    |  out|    1|       m_axi|        inout4|       pointer|
+|m_axi_inout4_RVALID    |   in|    1|       m_axi|        inout4|       pointer|
+|m_axi_inout4_RREADY    |  out|    1|       m_axi|        inout4|       pointer|
+|m_axi_inout4_RDATA     |   in|  256|       m_axi|        inout4|       pointer|
+|m_axi_inout4_RLAST     |   in|    1|       m_axi|        inout4|       pointer|
+|m_axi_inout4_RID       |   in|    1|       m_axi|        inout4|       pointer|
+|m_axi_inout4_RFIFONUM  |   in|    9|       m_axi|        inout4|       pointer|
+|m_axi_inout4_RUSER     |   in|    1|       m_axi|        inout4|       pointer|
+|m_axi_inout4_RRESP     |   in|    2|       m_axi|        inout4|       pointer|
+|m_axi_inout4_BVALID    |   in|    1|       m_axi|        inout4|       pointer|
+|m_axi_inout4_BREADY    |  out|    1|       m_axi|        inout4|       pointer|
+|m_axi_inout4_BRESP     |   in|    2|       m_axi|        inout4|       pointer|
+|m_axi_inout4_BID       |   in|    1|       m_axi|        inout4|       pointer|
+|m_axi_inout4_BUSER     |   in|    1|       m_axi|        inout4|       pointer|
+|dst                    |   in|   64|     ap_none|           dst|        scalar|
++-----------------------+-----+-----+------------+--------------+--------------+
+

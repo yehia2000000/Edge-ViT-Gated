@@ -1,0 +1,214 @@
+
+
+================================================================
+== Vitis HLS Report for 'write_attn_matmul_v'
+================================================================
+* Date:           Fri Nov 20 01:56:23 2026
+
+* Version:        2022.2 (Build 3670227 on Oct 13 2022)
+* Project:        vitis_hls_project
+* Solution:       solution1 (Vitis Kernel Flow Target)
+* Product family: zynquplus
+* Target device:  xczu9eg-ffvb1156-2-e
+
+
+================================================================
+== Performance Estimates
+================================================================
++ Timing: 
+    * Summary: 
+    +--------+---------+----------+------------+
+    |  Clock |  Target | Estimated| Uncertainty|
+    +--------+---------+----------+------------+
+    |ap_clk  |  3.33 ns|  2.433 ns|     0.90 ns|
+    +--------+---------+----------+------------+
+
++ Latency: 
+    * Summary: 
+    +---------+---------+----------+-----------+-----+-------+---------+
+    |  Latency (cycles) |  Latency (absolute)  |   Interval  | Pipeline|
+    |   min   |   max   |    min   |    max    | min |  max  |   Type  |
+    +---------+---------+----------+-----------+-----+-------+---------+
+    |       99|    12003|  0.330 us|  40.006 us|   99|  12003|       no|
+    +---------+---------+----------+-----------+-----+-------+---------+
+
+    + Detail: 
+        * Instance: 
+        +------------------------------------------------------------+--------------------------------------------------+---------+---------+----------+-----------+-----+-------+---------+
+        |                                                            |                                                  |  Latency (cycles) |  Latency (absolute)  |   Interval  | Pipeline|
+        |                          Instance                          |                      Module                      |   min   |   max   |    min   |    max    | min |  max  |   Type  |
+        +------------------------------------------------------------+--------------------------------------------------+---------+---------+----------+-----------+-----+-------+---------+
+        |grp_write_attn_matmul_v_Pipeline_ln442_for_block_dim_fu_68  |write_attn_matmul_v_Pipeline_ln442_for_block_dim  |       97|    12001|  0.323 us|  39.999 us|   97|  12001|       no|
+        +------------------------------------------------------------+--------------------------------------------------+---------+---------+----------+-----------+-----+-------+---------+
+
+        * Loop: 
+        N/A
+
+
+
+================================================================
+== Utilization Estimates
+================================================================
+* Summary: 
++-----------------+---------+------+--------+--------+-----+
+|       Name      | BRAM_18K|  DSP |   FF   |   LUT  | URAM|
++-----------------+---------+------+--------+--------+-----+
+|DSP              |        -|     -|       -|       -|    -|
+|Expression       |        -|     -|       0|      23|    -|
+|FIFO             |        -|     -|       -|       -|    -|
+|Instance         |        -|     -|     749|     521|    -|
+|Memory           |        -|     -|       -|       -|    -|
+|Multiplexer      |        -|     -|       -|      83|    -|
+|Register         |        -|     -|      89|       -|    -|
++-----------------+---------+------+--------+--------+-----+
+|Total            |        0|     0|     838|     627|    0|
++-----------------+---------+------+--------+--------+-----+
+|Available        |     1824|  2520|  548160|  274080|    0|
++-----------------+---------+------+--------+--------+-----+
+|Utilization (%)  |        0|     0|      ~0|      ~0|    0|
++-----------------+---------+------+--------+--------+-----+
+
++ Detail: 
+    * Instance: 
+    +------------------------------------------------------------+--------------------------------------------------+---------+----+-----+-----+-----+
+    |                          Instance                          |                      Module                      | BRAM_18K| DSP|  FF | LUT | URAM|
+    +------------------------------------------------------------+--------------------------------------------------+---------+----+-----+-----+-----+
+    |grp_write_attn_matmul_v_Pipeline_ln442_for_block_dim_fu_68  |write_attn_matmul_v_Pipeline_ln442_for_block_dim  |        0|   0|  749|  521|    0|
+    +------------------------------------------------------------+--------------------------------------------------+---------+----+-----+-----+-----+
+    |Total                                                       |                                                  |        0|   0|  749|  521|    0|
+    +------------------------------------------------------------+--------------------------------------------------+---------+----+-----+-----+-----+
+
+    * DSP: 
+    N/A
+
+    * Memory: 
+    N/A
+
+    * FIFO: 
+    N/A
+
+    * Expression: 
+    +-----------------+----------+----+---+----+------------+------------+
+    |  Variable Name  | Operation| DSP| FF| LUT| Bitwidth P0| Bitwidth P1|
+    +-----------------+----------+----+---+----+------------+------------+
+    |bound_fu_98_p2   |         -|   0|  0|  21|          14|          14|
+    |ap_block_state1  |        or|   0|  0|   2|           1|           1|
+    +-----------------+----------+----+---+----+------------+------------+
+    |Total            |          |   0|  0|  23|          15|          15|
+    +-----------------+----------+----+---+----+------------+------------+
+
+    * Multiplexer: 
+    +---------------------------+----+-----------+-----+-----------+
+    |            Name           | LUT| Input Size| Bits| Total Bits|
+    +---------------------------+----+-----------+-----+-----------+
+    |ap_NS_fsm                  |  20|          4|    1|          4|
+    |ap_done                    |   9|          2|    1|          2|
+    |attn_matmul_v_blk_n        |   9|          2|    1|          2|
+    |attn_matmul_v_stream_read  |   9|          2|    1|          2|
+    |m_axi_inout1_AWVALID       |   9|          2|    1|          2|
+    |m_axi_inout1_BREADY        |   9|          2|    1|          2|
+    |m_axi_inout1_WVALID        |   9|          2|    1|          2|
+    |nq_blk_n                   |   9|          2|    1|          2|
+    +---------------------------+----+-----------+-----+-----------+
+    |Total                      |  83|         18|    8|         18|
+    +---------------------------+----+-----------+-----+-----------+
+
+    * Register: 
+    +-------------------------------------------------------------------------+----+----+-----+-----------+
+    |                                   Name                                  | FF | LUT| Bits| Const Bits|
+    +-------------------------------------------------------------------------+----+----+-----+-----------+
+    |ap_CS_fsm                                                                |   3|   0|    3|          0|
+    |ap_done_reg                                                              |   1|   0|    1|          0|
+    |attn_matmul_v_read_reg_111                                               |  64|   0|   64|          0|
+    |bound_reg_116                                                            |  11|   0|   14|          3|
+    |grp_write_attn_matmul_v_Pipeline_ln442_for_block_dim_fu_68_ap_start_reg  |   1|   0|    1|          0|
+    |nq_read_reg_105                                                          |   9|   0|    9|          0|
+    +-------------------------------------------------------------------------+----+----+-----+-----------+
+    |Total                                                                    |  89|   0|   92|          3|
+    +-------------------------------------------------------------------------+----+----+-----+-----------+
+
+
+
+================================================================
+== Interface
+================================================================
+* Summary: 
++-------------------------------------+-----+-----+------------+----------------------+--------------+
+|              RTL Ports              | Dir | Bits|  Protocol  |     Source Object    |    C Type    |
++-------------------------------------+-----+-----+------------+----------------------+--------------+
+|ap_clk                               |   in|    1|  ap_ctrl_hs|   write_attn_matmul_v|  return value|
+|ap_rst                               |   in|    1|  ap_ctrl_hs|   write_attn_matmul_v|  return value|
+|ap_start                             |   in|    1|  ap_ctrl_hs|   write_attn_matmul_v|  return value|
+|ap_done                              |  out|    1|  ap_ctrl_hs|   write_attn_matmul_v|  return value|
+|ap_continue                          |   in|    1|  ap_ctrl_hs|   write_attn_matmul_v|  return value|
+|ap_idle                              |  out|    1|  ap_ctrl_hs|   write_attn_matmul_v|  return value|
+|ap_ready                             |  out|    1|  ap_ctrl_hs|   write_attn_matmul_v|  return value|
+|m_axi_inout1_AWVALID                 |  out|    1|       m_axi|                inout1|       pointer|
+|m_axi_inout1_AWREADY                 |   in|    1|       m_axi|                inout1|       pointer|
+|m_axi_inout1_AWADDR                  |  out|   64|       m_axi|                inout1|       pointer|
+|m_axi_inout1_AWID                    |  out|    1|       m_axi|                inout1|       pointer|
+|m_axi_inout1_AWLEN                   |  out|   32|       m_axi|                inout1|       pointer|
+|m_axi_inout1_AWSIZE                  |  out|    3|       m_axi|                inout1|       pointer|
+|m_axi_inout1_AWBURST                 |  out|    2|       m_axi|                inout1|       pointer|
+|m_axi_inout1_AWLOCK                  |  out|    2|       m_axi|                inout1|       pointer|
+|m_axi_inout1_AWCACHE                 |  out|    4|       m_axi|                inout1|       pointer|
+|m_axi_inout1_AWPROT                  |  out|    3|       m_axi|                inout1|       pointer|
+|m_axi_inout1_AWQOS                   |  out|    4|       m_axi|                inout1|       pointer|
+|m_axi_inout1_AWREGION                |  out|    4|       m_axi|                inout1|       pointer|
+|m_axi_inout1_AWUSER                  |  out|    1|       m_axi|                inout1|       pointer|
+|m_axi_inout1_WVALID                  |  out|    1|       m_axi|                inout1|       pointer|
+|m_axi_inout1_WREADY                  |   in|    1|       m_axi|                inout1|       pointer|
+|m_axi_inout1_WDATA                   |  out|  256|       m_axi|                inout1|       pointer|
+|m_axi_inout1_WSTRB                   |  out|   32|       m_axi|                inout1|       pointer|
+|m_axi_inout1_WLAST                   |  out|    1|       m_axi|                inout1|       pointer|
+|m_axi_inout1_WID                     |  out|    1|       m_axi|                inout1|       pointer|
+|m_axi_inout1_WUSER                   |  out|    1|       m_axi|                inout1|       pointer|
+|m_axi_inout1_ARVALID                 |  out|    1|       m_axi|                inout1|       pointer|
+|m_axi_inout1_ARREADY                 |   in|    1|       m_axi|                inout1|       pointer|
+|m_axi_inout1_ARADDR                  |  out|   64|       m_axi|                inout1|       pointer|
+|m_axi_inout1_ARID                    |  out|    1|       m_axi|                inout1|       pointer|
+|m_axi_inout1_ARLEN                   |  out|   32|       m_axi|                inout1|       pointer|
+|m_axi_inout1_ARSIZE                  |  out|    3|       m_axi|                inout1|       pointer|
+|m_axi_inout1_ARBURST                 |  out|    2|       m_axi|                inout1|       pointer|
+|m_axi_inout1_ARLOCK                  |  out|    2|       m_axi|                inout1|       pointer|
+|m_axi_inout1_ARCACHE                 |  out|    4|       m_axi|                inout1|       pointer|
+|m_axi_inout1_ARPROT                  |  out|    3|       m_axi|                inout1|       pointer|
+|m_axi_inout1_ARQOS                   |  out|    4|       m_axi|                inout1|       pointer|
+|m_axi_inout1_ARREGION                |  out|    4|       m_axi|                inout1|       pointer|
+|m_axi_inout1_ARUSER                  |  out|    1|       m_axi|                inout1|       pointer|
+|m_axi_inout1_RVALID                  |   in|    1|       m_axi|                inout1|       pointer|
+|m_axi_inout1_RREADY                  |  out|    1|       m_axi|                inout1|       pointer|
+|m_axi_inout1_RDATA                   |   in|  256|       m_axi|                inout1|       pointer|
+|m_axi_inout1_RLAST                   |   in|    1|       m_axi|                inout1|       pointer|
+|m_axi_inout1_RID                     |   in|    1|       m_axi|                inout1|       pointer|
+|m_axi_inout1_RFIFONUM                |   in|    9|       m_axi|                inout1|       pointer|
+|m_axi_inout1_RUSER                   |   in|    1|       m_axi|                inout1|       pointer|
+|m_axi_inout1_RRESP                   |   in|    2|       m_axi|                inout1|       pointer|
+|m_axi_inout1_BVALID                  |   in|    1|       m_axi|                inout1|       pointer|
+|m_axi_inout1_BREADY                  |  out|    1|       m_axi|                inout1|       pointer|
+|m_axi_inout1_BRESP                   |   in|    2|       m_axi|                inout1|       pointer|
+|m_axi_inout1_BID                     |   in|    1|       m_axi|                inout1|       pointer|
+|m_axi_inout1_BUSER                   |   in|    1|       m_axi|                inout1|       pointer|
+|attn_matmul_v_dout                   |   in|   64|     ap_fifo|         attn_matmul_v|       pointer|
+|attn_matmul_v_num_data_valid         |   in|    4|     ap_fifo|         attn_matmul_v|       pointer|
+|attn_matmul_v_fifo_cap               |   in|    4|     ap_fifo|         attn_matmul_v|       pointer|
+|attn_matmul_v_empty_n                |   in|    1|     ap_fifo|         attn_matmul_v|       pointer|
+|attn_matmul_v_read                   |  out|    1|     ap_fifo|         attn_matmul_v|       pointer|
+|attn_matmul_v_stream_dout            |   in|  256|     ap_fifo|  attn_matmul_v_stream|       pointer|
+|attn_matmul_v_stream_num_data_valid  |   in|    2|     ap_fifo|  attn_matmul_v_stream|       pointer|
+|attn_matmul_v_stream_fifo_cap        |   in|    2|     ap_fifo|  attn_matmul_v_stream|       pointer|
+|attn_matmul_v_stream_empty_n         |   in|    1|     ap_fifo|  attn_matmul_v_stream|       pointer|
+|attn_matmul_v_stream_read            |  out|    1|     ap_fifo|  attn_matmul_v_stream|       pointer|
+|nq_dout                              |   in|    9|     ap_fifo|                    nq|       pointer|
+|nq_num_data_valid                    |   in|    2|     ap_fifo|                    nq|       pointer|
+|nq_fifo_cap                          |   in|    2|     ap_fifo|                    nq|       pointer|
+|nq_empty_n                           |   in|    1|     ap_fifo|                    nq|       pointer|
+|nq_read                              |  out|    1|     ap_fifo|                    nq|       pointer|
+|expert_queues_1_address0             |  out|    9|   ap_memory|       expert_queues_1|         array|
+|expert_queues_1_ce0                  |  out|    1|   ap_memory|       expert_queues_1|         array|
+|expert_queues_1_q0                   |   in|   32|   ap_memory|       expert_queues_1|         array|
+|expert_queues_1_address1             |  out|    9|   ap_memory|       expert_queues_1|         array|
+|expert_queues_1_ce1                  |  out|    1|   ap_memory|       expert_queues_1|         array|
+|expert_queues_1_q1                   |   in|   32|   ap_memory|       expert_queues_1|         array|
++-------------------------------------+-----+-----+------------+----------------------+--------------+
+

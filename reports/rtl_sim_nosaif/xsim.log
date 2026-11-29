@@ -1,0 +1,303 @@
+#-----------------------------------------------------------
+# xsim v2022.2 (64-bit)
+# SW Build 3671981 on Fri Oct 14 05:00:03 MDT 2022
+# IP Build 3669848 on Fri Oct 14 08:30:02 MDT 2022
+# Start of session at: Fri Nov 20 16:29:23 2026
+# Process ID: 2996
+# Current directory: F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/nosaif/verilog
+# Command line: xsim.exe -log xsim.log -mode tcl -source {xsim.dir/vit_rtl/xsim_script.tcl}
+# Log file: F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/nosaif/verilog/xsim.log
+# Journal file: F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/nosaif/verilog\xsim.jou
+# Running On: Yehia, OS: Windows, CPU Frequency: 2803 MHz, CPU Physical cores: 4, Host memory: 16910 MB
+#-----------------------------------------------------------
+source xsim.dir/vit_rtl/xsim_script.tcl
+# xsim {vit_rtl} -autoloadwcfg -tclbatch {run.tcl}
+Time resolution is 1 ps
+source run.tcl
+## set t0 [clock seconds]
+## for {set i 1} {$i <= 300} {incr i} {
+##     if {[catch {run 200 us} msg]} { puts "== run stopped: $msg"; break }
+##     set now [current_time]
+##     puts "== [clock format [clock seconds] -format %H:%M:%S]  simulated $now  wall [expr {[clock seconds] - $t0}] s"
+##     flush stdout
+##     if {[info exists last] && $now eq $last} { break }
+##     set last $now
+## }
+////////////////////////////////////////////////////////////////////////////////////
+// Inter-Transaction Progress: Completed Transaction / Total Transaction
+// Intra-Transaction Progress: Measured Latency / Latency Estimation * 100%
+//
+// RTL Simulation : "Inter-Transaction Progress" ["Intra-Transaction Progress"] @ "Simulation Time"
+////////////////////////////////////////////////////////////////////////////////////
+// RTL Simulation : 0 / 2 [n/a] @ "122000"
+run: Time (s): cpu = 00:00:01 ; elapsed = 00:02:18 . Memory (MB): peak = 282.469 ; gain = 0.000
+== 16:31:45  simulated 200 us  wall 139 s
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:02:59 . Memory (MB): peak = 282.469 ; gain = 0.000
+== 16:34:45  simulated 400 us  wall 318 s
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:03:00 . Memory (MB): peak = 282.469 ; gain = 0.000
+== 16:37:45  simulated 600 us  wall 498 s
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:02:34 . Memory (MB): peak = 282.469 ; gain = 0.000
+== 16:40:19  simulated 800 us  wall 652 s
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:03:13 . Memory (MB): peak = 282.469 ; gain = 0.000
+== 16:43:32  simulated 1 ms  wall 845 s
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:02:28 . Memory (MB): peak = 282.469 ; gain = 0.000
+== 16:46:00  simulated 1200 us  wall 993 s
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:02:42 . Memory (MB): peak = 282.469 ; gain = 0.000
+== 16:48:42  simulated 1400 us  wall 1155 s
+run: Time (s): cpu = 00:00:01 ; elapsed = 00:03:26 . Memory (MB): peak = 282.469 ; gain = 0.000
+== 16:52:08  simulated 1600 us  wall 1361 s
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:02:40 . Memory (MB): peak = 282.469 ; gain = 0.000
+== 16:54:48  simulated 1800 us  wall 1521 s
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:02:20 . Memory (MB): peak = 282.469 ; gain = 0.000
+== 16:57:07  simulated 2 ms  wall 1660 s
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:01:32 . Memory (MB): peak = 282.469 ; gain = 0.000
+== 16:58:40  simulated 2200 us  wall 1753 s
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:01:58 . Memory (MB): peak = 282.469 ; gain = 0.000
+== 17:00:38  simulated 2400 us  wall 1871 s
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:02:40 . Memory (MB): peak = 282.469 ; gain = 0.000
+== 17:03:18  simulated 2600 us  wall 2031 s
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:02:27 . Memory (MB): peak = 282.469 ; gain = 0.000
+== 17:05:45  simulated 2800 us  wall 2178 s
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:02:15 . Memory (MB): peak = 282.469 ; gain = 0.000
+== 17:08:00  simulated 3 ms  wall 2313 s
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:03:09 . Memory (MB): peak = 282.469 ; gain = 0.000
+== 17:11:09  simulated 3200 us  wall 2502 s
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:02:19 . Memory (MB): peak = 282.469 ; gain = 0.000
+== 17:13:27  simulated 3400 us  wall 2640 s
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:01:41 . Memory (MB): peak = 282.469 ; gain = 0.000
+== 17:15:08  simulated 3600 us  wall 2741 s
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:01:17 . Memory (MB): peak = 282.469 ; gain = 0.000
+== 17:16:26  simulated 3800 us  wall 2819 s
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:01:16 . Memory (MB): peak = 282.469 ; gain = 0.000
+== 17:17:41  simulated 4 ms  wall 2894 s
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:01:16 . Memory (MB): peak = 282.469 ; gain = 0.000
+== 17:18:57  simulated 4200 us  wall 2970 s
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:01:15 . Memory (MB): peak = 282.469 ; gain = 0.000
+== 17:20:12  simulated 4400 us  wall 3045 s
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:01:15 . Memory (MB): peak = 282.469 ; gain = 0.000
+== 17:21:27  simulated 4600 us  wall 3120 s
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:02:01 . Memory (MB): peak = 282.469 ; gain = 0.000
+== 17:23:28  simulated 4800 us  wall 3241 s
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:02:27 . Memory (MB): peak = 282.469 ; gain = 0.000
+== 17:25:55  simulated 5 ms  wall 3388 s
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:02:27 . Memory (MB): peak = 282.469 ; gain = 0.000
+== 17:28:22  simulated 5200 us  wall 3535 s
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:02:21 . Memory (MB): peak = 282.469 ; gain = 0.000
+== 17:30:43  simulated 5400 us  wall 3676 s
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:02:23 . Memory (MB): peak = 282.469 ; gain = 0.000
+== 17:33:06  simulated 5600 us  wall 3819 s
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:02:31 . Memory (MB): peak = 282.469 ; gain = 0.000
+== 17:35:38  simulated 5800 us  wall 3971 s
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:02:40 . Memory (MB): peak = 282.469 ; gain = 0.000
+== 17:38:17  simulated 6 ms  wall 4130 s
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:02:04 . Memory (MB): peak = 282.469 ; gain = 0.000
+== 17:40:21  simulated 6200 us  wall 4254 s
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:02:25 . Memory (MB): peak = 282.469 ; gain = 0.000
+== 17:42:47  simulated 6400 us  wall 4400 s
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:02:13 . Memory (MB): peak = 282.469 ; gain = 0.000
+== 17:45:00  simulated 6600 us  wall 4533 s
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:01:57 . Memory (MB): peak = 282.469 ; gain = 0.000
+== 17:46:57  simulated 6800 us  wall 4650 s
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:01:55 . Memory (MB): peak = 282.469 ; gain = 0.000
+== 17:48:53  simulated 7 ms  wall 4766 s
+run: Time (s): cpu = 00:00:01 ; elapsed = 00:01:56 . Memory (MB): peak = 282.469 ; gain = 0.000
+== 17:50:49  simulated 7200 us  wall 4882 s
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:02:01 . Memory (MB): peak = 282.469 ; gain = 0.000
+== 17:52:50  simulated 7400 us  wall 5003 s
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:01:56 . Memory (MB): peak = 282.469 ; gain = 0.000
+== 17:54:46  simulated 7600 us  wall 5119 s
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:01:57 . Memory (MB): peak = 282.469 ; gain = 0.000
+== 17:56:43  simulated 7800 us  wall 5236 s
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:01:58 . Memory (MB): peak = 282.469 ; gain = 0.000
+== 17:58:41  simulated 8 ms  wall 5354 s
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:02:01 . Memory (MB): peak = 282.469 ; gain = 0.000
+== 18:00:42  simulated 8200 us  wall 5475 s
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:01:58 . Memory (MB): peak = 282.469 ; gain = 0.000
+== 18:02:40  simulated 8400 us  wall 5593 s
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:01:58 . Memory (MB): peak = 282.469 ; gain = 0.000
+== 18:04:38  simulated 8600 us  wall 5711 s
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:03:03 . Memory (MB): peak = 282.469 ; gain = 0.000
+== 18:07:42  simulated 8800 us  wall 5895 s
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:02:40 . Memory (MB): peak = 282.469 ; gain = 0.000
+== 18:10:22  simulated 9 ms  wall 6055 s
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:01:57 . Memory (MB): peak = 282.469 ; gain = 0.000
+== 18:12:19  simulated 9200 us  wall 6172 s
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:01:15 . Memory (MB): peak = 282.469 ; gain = 0.000
+== 18:13:34  simulated 9400 us  wall 6247 s
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:01:15 . Memory (MB): peak = 282.469 ; gain = 0.000
+== 18:14:49  simulated 9600 us  wall 6322 s
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:01:17 . Memory (MB): peak = 282.469 ; gain = 0.000
+== 18:16:05  simulated 9800 us  wall 6398 s
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:01:16 . Memory (MB): peak = 282.469 ; gain = 0.000
+== 18:17:21  simulated 10 ms  wall 6474 s
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:01:16 . Memory (MB): peak = 282.469 ; gain = 0.000
+== 18:18:38  simulated 10200 us  wall 6551 s
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:01:15 . Memory (MB): peak = 282.469 ; gain = 0.000
+== 18:19:53  simulated 10400 us  wall 6626 s
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:01:17 . Memory (MB): peak = 282.469 ; gain = 0.000
+== 18:21:10  simulated 10600 us  wall 6703 s
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:01:15 . Memory (MB): peak = 282.469 ; gain = 0.000
+== 18:22:26  simulated 10800 us  wall 6779 s
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:01:47 . Memory (MB): peak = 282.469 ; gain = 0.000
+== 18:24:13  simulated 11 ms  wall 6886 s
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:01:15 . Memory (MB): peak = 282.469 ; gain = 0.000
+== 18:25:27  simulated 11200 us  wall 6960 s
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:01:50 . Memory (MB): peak = 282.469 ; gain = 0.000
+== 18:27:17  simulated 11400 us  wall 7070 s
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:02:38 . Memory (MB): peak = 282.469 ; gain = 0.000
+== 18:29:55  simulated 11600 us  wall 7228 s
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:02:37 . Memory (MB): peak = 282.469 ; gain = 0.000
+== 18:32:32  simulated 11800 us  wall 7385 s
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:01:25 . Memory (MB): peak = 282.469 ; gain = 0.000
+== 18:33:56  simulated 12 ms  wall 7469 s
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:01:15 . Memory (MB): peak = 282.469 ; gain = 0.000
+== 18:35:11  simulated 12200 us  wall 7544 s
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:01:16 . Memory (MB): peak = 282.469 ; gain = 0.000
+== 18:36:27  simulated 12400 us  wall 7620 s
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:01:16 . Memory (MB): peak = 282.469 ; gain = 0.000
+== 18:37:43  simulated 12600 us  wall 7696 s
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:01:15 . Memory (MB): peak = 282.469 ; gain = 0.000
+== 18:38:58  simulated 12800 us  wall 7771 s
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:01:15 . Memory (MB): peak = 282.469 ; gain = 0.000
+== 18:40:14  simulated 13 ms  wall 7847 s
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:01:15 . Memory (MB): peak = 282.469 ; gain = 0.000
+== 18:41:29  simulated 13200 us  wall 7922 s
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:01:15 . Memory (MB): peak = 282.469 ; gain = 0.000
+== 18:42:44  simulated 13400 us  wall 7997 s
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:01:15 . Memory (MB): peak = 282.469 ; gain = 0.000
+== 18:43:59  simulated 13600 us  wall 8072 s
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:01:15 . Memory (MB): peak = 282.469 ; gain = 0.000
+== 18:45:14  simulated 13800 us  wall 8147 s
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:01:16 . Memory (MB): peak = 282.469 ; gain = 0.000
+== 18:46:30  simulated 14 ms  wall 8223 s
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:01:15 . Memory (MB): peak = 282.469 ; gain = 0.000
+== 18:47:45  simulated 14200 us  wall 8298 s
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:01:15 . Memory (MB): peak = 282.469 ; gain = 0.000
+== 18:49:00  simulated 14400 us  wall 8373 s
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:01:15 . Memory (MB): peak = 282.469 ; gain = 0.000
+== 18:50:15  simulated 14600 us  wall 8448 s
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:01:16 . Memory (MB): peak = 282.469 ; gain = 0.000
+== 18:51:30  simulated 14800 us  wall 8523 s
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:01:15 . Memory (MB): peak = 282.469 ; gain = 0.000
+== 18:52:46  simulated 15 ms  wall 8599 s
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:01:15 . Memory (MB): peak = 282.469 ; gain = 0.000
+== 18:54:01  simulated 15200 us  wall 8674 s
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:01:15 . Memory (MB): peak = 282.469 ; gain = 0.000
+== 18:55:16  simulated 15400 us  wall 8749 s
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:01:14 . Memory (MB): peak = 282.469 ; gain = 0.000
+== 18:56:30  simulated 15600 us  wall 8823 s
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:01:15 . Memory (MB): peak = 282.469 ; gain = 0.000
+== 18:57:45  simulated 15800 us  wall 8898 s
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:01:15 . Memory (MB): peak = 282.469 ; gain = 0.000
+== 18:59:00  simulated 16 ms  wall 8973 s
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:01:15 . Memory (MB): peak = 282.469 ; gain = 0.000
+== 19:00:15  simulated 16200 us  wall 9048 s
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:01:15 . Memory (MB): peak = 282.469 ; gain = 0.000
+== 19:01:30  simulated 16400 us  wall 9123 s
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:01:15 . Memory (MB): peak = 282.469 ; gain = 0.000
+== 19:02:45  simulated 16600 us  wall 9198 s
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:01:15 . Memory (MB): peak = 282.469 ; gain = 0.000
+== 19:04:00  simulated 16800 us  wall 9273 s
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:01:15 . Memory (MB): peak = 282.469 ; gain = 0.000
+== 19:05:15  simulated 17 ms  wall 9348 s
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:01:15 . Memory (MB): peak = 282.469 ; gain = 0.000
+== 19:06:30  simulated 17200 us  wall 9423 s
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:01:16 . Memory (MB): peak = 282.469 ; gain = 0.000
+== 19:07:46  simulated 17400 us  wall 9499 s
+run: Time (s): cpu = 00:00:01 ; elapsed = 00:01:16 . Memory (MB): peak = 282.469 ; gain = 0.000
+== 19:09:02  simulated 17600 us  wall 9575 s
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:01:16 . Memory (MB): peak = 282.469 ; gain = 0.000
+== 19:10:18  simulated 17800 us  wall 9651 s
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:01:15 . Memory (MB): peak = 282.469 ; gain = 0.000
+== 19:11:32  simulated 18 ms  wall 9725 s
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:01:54 . Memory (MB): peak = 282.469 ; gain = 0.000
+== 19:13:27  simulated 18200 us  wall 9840 s
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:02:34 . Memory (MB): peak = 282.469 ; gain = 0.000
+== 19:16:00  simulated 18400 us  wall 9993 s
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:02:30 . Memory (MB): peak = 282.469 ; gain = 0.000
+== 19:18:30  simulated 18600 us  wall 10143 s
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:02:30 . Memory (MB): peak = 282.469 ; gain = 0.000
+== 19:21:01  simulated 18800 us  wall 10294 s
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:02:30 . Memory (MB): peak = 282.469 ; gain = 0.000
+== 19:23:31  simulated 19 ms  wall 10444 s
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:02:30 . Memory (MB): peak = 282.469 ; gain = 0.000
+== 19:26:01  simulated 19200 us  wall 10594 s
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:02:17 . Memory (MB): peak = 282.469 ; gain = 0.000
+== 19:28:18  simulated 19400 us  wall 10731 s
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:02:03 . Memory (MB): peak = 282.469 ; gain = 0.000
+== 19:30:20  simulated 19600 us  wall 10853 s
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:02:36 . Memory (MB): peak = 282.469 ; gain = 0.000
+== 19:32:56  simulated 19800 us  wall 11009 s
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:02:30 . Memory (MB): peak = 282.469 ; gain = 0.000
+== 19:35:26  simulated 20 ms  wall 11159 s
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:02:28 . Memory (MB): peak = 282.469 ; gain = 0.000
+== 19:37:54  simulated 20200 us  wall 11307 s
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:02:22 . Memory (MB): peak = 282.469 ; gain = 0.000
+== 19:40:16  simulated 20400 us  wall 11449 s
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:02:32 . Memory (MB): peak = 282.469 ; gain = 0.000
+== 19:42:47  simulated 20600 us  wall 11600 s
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:02:19 . Memory (MB): peak = 282.469 ; gain = 0.000
+== 19:45:07  simulated 20800 us  wall 11740 s
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:02:25 . Memory (MB): peak = 282.469 ; gain = 0.000
+== 19:47:32  simulated 21 ms  wall 11885 s
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:02:35 . Memory (MB): peak = 282.469 ; gain = 0.000
+== 19:50:06  simulated 21200 us  wall 12039 s
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:02:38 . Memory (MB): peak = 282.469 ; gain = 0.000
+== 19:52:44  simulated 21400 us  wall 12197 s
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:02:35 . Memory (MB): peak = 282.469 ; gain = 0.000
+== 19:55:19  simulated 21600 us  wall 12352 s
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:02:10 . Memory (MB): peak = 282.469 ; gain = 0.000
+== 19:57:29  simulated 21800 us  wall 12482 s
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:02:10 . Memory (MB): peak = 282.469 ; gain = 0.000
+== 19:59:39  simulated 22 ms  wall 12612 s
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:02:06 . Memory (MB): peak = 282.469 ; gain = 0.000
+== 20:01:45  simulated 22200 us  wall 12738 s
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:02:01 . Memory (MB): peak = 282.469 ; gain = 0.000
+== 20:03:46  simulated 22400 us  wall 12859 s
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:02:05 . Memory (MB): peak = 282.469 ; gain = 0.000
+== 20:05:50  simulated 22600 us  wall 12983 s
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:02:07 . Memory (MB): peak = 282.469 ; gain = 0.000
+== 20:07:58  simulated 22800 us  wall 13111 s
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:02:04 . Memory (MB): peak = 282.469 ; gain = 0.000
+== 20:10:02  simulated 23 ms  wall 13235 s
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:01:13 . Memory (MB): peak = 282.469 ; gain = 0.000
+== 20:11:15  simulated 23200 us  wall 13308 s
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:01:16 . Memory (MB): peak = 282.469 ; gain = 0.000
+== 20:12:31  simulated 23400 us  wall 13384 s
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:01:15 . Memory (MB): peak = 282.469 ; gain = 0.000
+== 20:13:46  simulated 23600 us  wall 13459 s
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:01:16 . Memory (MB): peak = 282.469 ; gain = 0.000
+== 20:15:02  simulated 23800 us  wall 13535 s
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:01:39 . Memory (MB): peak = 282.469 ; gain = 0.000
+== 20:16:41  simulated 24 ms  wall 13634 s
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:01:50 . Memory (MB): peak = 282.469 ; gain = 0.000
+== 20:18:31  simulated 24200 us  wall 13744 s
+run: Time (s): cpu = 00:00:01 ; elapsed = 00:02:06 . Memory (MB): peak = 282.469 ; gain = 0.000
+== 20:20:37  simulated 24400 us  wall 13870 s
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:02:10 . Memory (MB): peak = 282.469 ; gain = 0.000
+== 20:22:47  simulated 24600 us  wall 14000 s
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:02:30 . Memory (MB): peak = 282.469 ; gain = 0.000
+== 20:25:17  simulated 24800 us  wall 14150 s
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:02:27 . Memory (MB): peak = 282.469 ; gain = 0.000
+== 20:27:44  simulated 25 ms  wall 14297 s
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:01:58 . Memory (MB): peak = 282.469 ; gain = 0.000
+== 20:29:42  simulated 25200 us  wall 14415 s
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:02:19 . Memory (MB): peak = 282.469 ; gain = 0.000
+== 20:32:00  simulated 25400 us  wall 14553 s
+Command failed: Simulator command interrupted.
+
+Simulation engine not responding
+The simulator has terminated in an unexpected manner.  Please review the simulation log (xsim.log) for details.
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:00:16 . Memory (MB): peak = 282.469 ; gain = 0.000
+ERROR: unexpected exception when evaluating tcl command
+    while executing
+"current_time"
+    ("for" body line 3)
+    invoked from within
+"for {set i 1} {$i <= 300} {incr i} {
+    if {[catch {run 200 us} msg]} { puts "== run stopped: $msg"; break }
+    set now [current_time]
+    puts "== ..."
+    (file "run.tcl" line 2)
+xsim: Time (s): cpu = 00:00:05 ; elapsed = 04:02:51 . Memory (MB): peak = 282.469 ; gain = 104.414
+xsim% 

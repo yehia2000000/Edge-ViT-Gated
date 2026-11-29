@@ -1,0 +1,104 @@
+﻿hall: 40 frames from 0
+  part 1: frame 0 done
+  part 1: frame 20 done
+  part 1: frame 39 done
+
+=== PART 1  controlled shifts (hall, 3 frames; tokens per frame in brackets) ===  (unexplained variance %, 0 = exact, 100 = useless)
+group                      strategy      x0    L1    L2    L3    L4    L6    L8   L10   L12  L1-12
+global 1,0 (378/fr)        stay          34     8     4     3     3     4     4     2     6      4
+                           move          32     8     4     3     3     3     3     2     6      4
+                           move+dx0       0    38    51    45    44    34    18     4     9     27
+                           stay+dx0       0    40    54    47    46    36    19     5    10     29
+global 2,0 (378/fr)        stay          79    16     8     5     6     7     7     3     9      7
+                           move          71    15     7     5     6     6     6     3     9      6
+                           move+dx0       0    83   113    98    96    74    39     9    17     59
+                           stay+dx0       0    92   126   110   107    82    44    10    19     66
+global 4,0 (378/fr)        stay          92    30    16    11    13    14    13     6    16     14
+                           move          75    25    13     9    10    11    10     5    13     11
+                           move+dx0       0    81   119   107   106    83    46    12    22     65
+                           stay+dx0       0   100   146   132   131   102    57    14    26     80
+global 8,0 (378/fr)        stay         105    49    29    21    25    25    24    11    27     25
+                           move          77    33    19    12    14    14    14     7    19     16
+                           move+dx0       0    82   117   110   110    88    50    14    28     69
+                           stay+dx0       0   114   161   153   155   125    73    20    39     96
+global 16,0 (378/fr)       stay         114    68    47    40    46    43    40    18    37     40
+                           move           1     3     5     5     4     5     5     6    11      6
+                           move+dx0       0     1     2     3     4     4     5     6    11      5
+                           stay+dx0       0   136   188   178   184   152    94    28    50    117
+global 32,0 (360/fr)       stay         125    86    62    55    64    64    63    29    56     59
+                           move           4     9    15    14    11    11    10    17    22     13
+                           move+dx0       0     2     6     7     8     9     9    16    21     10
+                           stay+dx0       0   152   211   204   214   182   122    41    71    141
+global 0,16 (374/fr)       stay         103    67    46    38    44    42    39    17    37     39
+                           move           2     4     6     6     6     7     7     5    11      7
+                           move+dx0       0     1     2     3     4     6     7     5    12      5
+                           stay+dx0       0   118   169   162   166   139    88    26    49    107
+global 16,16 (357/fr)      stay         137    89    61    52    61    61    59    27    53     56
+                           move           3     6    11    10    10    11    12    12    21     12
+                           move+dx0       0     1     4     5     6    10    12    11    21     10
+                           stay+dx0       0   162   231   221   230   198   127    40    70    150
+local 4,0 (56/fr)          stay         114    36    18    12    13    12    10     4    15     13
+                           move          93    30    15    10    10     9     8     4    13     11
+                           move+dx0       0   118   176   165   160   128    65    14    29     97
+                           stay+dx0       0   146   217   204   198   158    79    17    35    120
+local 8,0 (56/fr)          stay         139    59    35    25    26    24    22     9    28     26
+                           move          99    40    23    15    15    15    14     7    21     17
+                           move+dx0       0   125   178   173   168   139    74    18    38    105
+                           stay+dx0       0   173   249   245   238   198   106    24    53    148
+local 16,0 (64/fr)         stay         157    86    56    48    52    48    44    17    43     46
+                           move           1     2     4     4     4     4     4     6    11      5
+                           move+dx0       0     0     2     2     3     4     4     6    11      4
+                           stay+dx0       0   202   280   272   276   233   130    33    67    173
+local 32,0 (64/fr)         stay         163    99    70    63    72    71    68    27    62     64
+                           move           3     8    14    13    11    12    12    22    27     15
+                           move+dx0       0     1     5     6     7     9    11    21    27     12
+                           stay+dx0       0   212   298   289   300   264   158    42    86    193
+local 16,16 (64/fr)        stay         152    93    66    59    66    62    54    22    53     57
+                           move           3     6    10     9     9     8     7     8    15      9
+                           move+dx0       0     1     4     4     5     6     6     8    15      6
+                           stay+dx0       0   199   277   272   283   241   136    36    76    177
+  part 2: 10/40 frames
+  part 2: 20/40 frames
+  part 2: 30/40 frames
+  part 2: 40/40 frames
+
+=== PART 2  codec motion vectors (hall, 36 P-frame pairs; tokens per frame in brackets) ===  (unexplained variance %, 0 = exact, 100 = useless)
+group                      strategy      x0    L1    L2    L3    L4    L6    L8   L10   L12  L1-12
+COPIED (194/fr)            stay           1     1     2     2     3     2     2     1     4      2
+                           move           1     1     2     2     3     2     2     1     4      2
+                           move+dx0       0     0     1     2     2     3     3     1     4      2
+                           stay+dx0       0     0     1     2     2     3     3     1     4      2
+ACTIVE (cbp!=0) (98/fr)    stay           7     4     3     3     4     4     4     2     7      4
+                           move           7     4     3     3     4     4     4     2     6      4
+                           move+dx0       0    10    15    14    15    13     9     3     7     10
+                           stay+dx0       0    11    17    16    16    14    10     3     8     11
+MOVED 0-0.25px (61/fr)     stay           2     2     3     3     3     3     3     1     5      3
+                           move           2     2     3     2     3     3     3     1     5      3
+                           move+dx0       0     1     2     3     4     4     3     1     5      3
+                           stay+dx0       0     1     2     3     4     4     3     1     5      3
+MOVED 0.25-0.5px (15/fr)   stay           1     2     3     3     4     4     4     2     6      3
+                           move           1     2     3     3     4     4     4     2     6      3
+                           move+dx0       0     1     2     3     4     4     4     2     6      3
+                           stay+dx0       0     1     2     3     4     4     4     2     6      3
+MOVED 0.5-1px (9/fr)       stay           2     3     4     3     4     4     4     2     6      4
+                           move           2     3     4     3     4     4     4     2     6      4
+                           move+dx0       0     1     3     4     5     4     4     2     6      4
+                           stay+dx0       0     1     3     4     5     5     4     2     6      4
+MOVED 1-2px (5/fr)         stay          13     5     5     4     6     6     6     3     9      5
+                           move          13     5     4     4     5     5     5     3     8      5
+                           move+dx0       0    12    14    13    14    12     8     3     9     10
+                           stay+dx0       0    13    14    13    14    12     9     4     9     10
+MOVED 2-4px (4/fr)         stay          18     7     6     5     6     6     6     3     8      6
+                           move          16     6     6     4     6     6     5     2     8      5
+                           move+dx0       0    14    16    14    15    13     8     3     9     11
+                           stay+dx0       0    15    17    16    17    14     9     3     9     12
+MOVED 4-8px (2/fr)         stay           4     5     7     6     9     9     9     5    15      8
+                           move           5     6     7     6     8     8     8     5    14      8
+                           move+dx0       0     4     5     7     9     9     9     5    14      8
+                           stay+dx0       0     2     5     7    10    10    10     5    15      8
+MOVED >8px (0/fr)          stay           5     7     8     6     9     9    10     5    12      9
+                           move           5     7    11    10    13    14    15     7    16     12
+                           move+dx0       0     3     6     8    12    14    15     7    17     11
+                           stay+dx0       0     4     6     6    10    10    11     5    12      9
+
+wrote move_probe_hall.csv

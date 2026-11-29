@@ -1,0 +1,467 @@
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/AESL_axi_master_inout1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module AESL_axi_master_inout1
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/AESL_axi_master_inout2.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module AESL_axi_master_inout2
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/AESL_axi_master_inout3.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module AESL_axi_master_inout3
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/AESL_axi_master_inout4.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module AESL_axi_master_inout4
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/AESL_axi_master_weights.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module AESL_axi_master_weights
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/AESL_axi_slave_control.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module AESL_axi_slave_control
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute.autotb.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module apatb_ViT_compute_top
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_apply_reuse.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_apply_reuse
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_apply_reuse_Pipeline_ln63_for_each_dim_block.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_apply_reuse_Pipeline_ln63_for_each_dim_block
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_compute_add.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_compute_add
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_compute_add_Pipeline_ln11_for_each_i.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_compute_add_Pipeline_ln11_for_each_i
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_compute_attn_matmul_v.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_compute_attn_matmul_v
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_compute_attn_matmul_v_7.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_compute_attn_matmul_v_7
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_compute_attn_matmul_v_7_Pipeline_ln478_for_each_v_patch_ln480_for_block_dim.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_compute_attn_matmul_v_7_Pipeline_ln478_for_each_v_patch_ln480_for_block_dim
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_compute_attn_matmul_v_7_Pipeline_ln478_for_each_v_patch_ln480_for_block_dim_ae5X.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_compute_attn_matmul_v_7_Pipeline_ln478_for_each_v_patch_ln480_for_block_dim_ae5X
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_compute_linear.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_compute_linear
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_compute_linear_Block_entry4_proc.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_compute_linear_Block_entry4_proc
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_compute_linear_on_stream.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_compute_linear_on_stream
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_compute_linear_on_stream_Pipeline_ln461_for_each_i.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_compute_linear_on_stream_Pipeline_ln461_for_each_i
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_compute_linear_on_stream_Pipeline_ln461_for_each_i_in_blocks_data_M_elems_V_0ejP.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_compute_linear_on_stream_Pipeline_ln461_for_each_i_in_blocks_data_M_elems_V_0ejP
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_compute_norm.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_compute_norm
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_compute_patch_embed.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_compute_patch_embed
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_compute_patch_embed_Pipeline_ln160_for_block_dim.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_compute_patch_embed_Pipeline_ln160_for_block_dim
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_compute_patch_embed_Pipeline_ln169_for_each_det_ln171_for_block_dim.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_compute_patch_embed_Pipeline_ln169_for_each_det_ln171_for_block_dim
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_compute_q_matmul_k.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_compute_q_matmul_k
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_compute_q_matmul_k_5.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_compute_q_matmul_k_5
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_compute_q_matmul_k_5_Pipeline_ln101_for_each_k_patch_ln103_for_block_dim.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_compute_q_matmul_k_5_Pipeline_ln101_for_each_k_patch_ln103_for_block_dim
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_compute_q_matmul_k_5_Pipeline_ln101_for_each_k_patch_ln103_for_block_dim_q_blezS.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_compute_q_matmul_k_5_Pipeline_ln101_for_each_k_patch_ln103_for_block_dim_q_blezS
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_control_s_axi.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_control_s_axi
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_copy_patches.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_copy_patches
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_copy_patches_Pipeline_ln93_for_each_i.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_copy_patches_Pipeline_ln93_for_each_i
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_dataflow_in_loop_ln147_for_each_patch.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_dataflow_in_loop_ln147_for_each_patch
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_dataflow_in_loop_ln147_for_each_patch_x_patch_data_M_elems_V_RAM_AUTO_1R1W.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_dataflow_in_loop_ln147_for_each_patch_x_patch_data_M_elems_V_RAM_AUTO_1R1W
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_dataflow_in_loop_ln147_for_each_patch_x_patch_data_M_elems_V_RAM_AUTO_1R1W_memcore.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_dataflow_in_loop_ln147_for_each_patch_x_patch_data_M_elems_V_RAM_AUTO_1R1W_memcore
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_dataflow_in_loop_ln150_for_block_y.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_dataflow_in_loop_ln150_for_block_y
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_dataflow_in_loop_ln150_for_block_y_patches31_RAM_AUTO_1R1W.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_dataflow_in_loop_ln150_for_block_y_patches31_RAM_AUTO_1R1W
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_dataflow_in_loop_ln150_for_block_y_patches31_RAM_AUTO_1R1W_memcore.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_dataflow_in_loop_ln150_for_block_y_patches31_RAM_AUTO_1R1W_memcore
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_dataflow_parent_loop_proc.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_dataflow_parent_loop_proc
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_entry_proc.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_entry_proc
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_entry_proc24.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_entry_proc24
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_entry_proc25.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_entry_proc25
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_expert_queues_1_RAM_AUTO_1R1W.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_expert_queues_1_RAM_AUTO_1R1W
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_expert_queue_lens_1_RAM_AUTO_1R1W.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_expert_queue_lens_1_RAM_AUTO_1R1W
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_exp_32_10_s.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_exp_32_10_s
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_exp_32_10_s_exp_x_msb_1_table_V_ROM_AUTO_1R.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_exp_32_10_s_exp_x_msb_1_table_V_ROM_AUTO_1R
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_exp_32_10_s_f_x_lsb_table_V_ROM_AUTO_1R.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_exp_32_10_s_f_x_lsb_table_V_ROM_AUTO_1R
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_exp_32_10_s_f_x_msb_2_table_V_ROM_AUTO_1R.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_exp_32_10_s_f_x_msb_2_table_V_ROM_AUTO_1R
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_exp_32_10_s_f_x_msb_3_table_V_ROM_AUTO_1R.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_exp_32_10_s_f_x_msb_3_table_V_ROM_AUTO_1R
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_exp_32_10_s_f_x_msb_4_h_table_V_ROM_AUTO_1R.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_exp_32_10_s_f_x_msb_4_h_table_V_ROM_AUTO_1R
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_exp_32_10_s_f_x_msb_4_l_table_V_ROM_AUTO_1R.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_exp_32_10_s_f_x_msb_4_l_table_V_ROM_AUTO_1R
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_fifo_w10_d2_S.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_fifo_w10_d2_S
+INFO: [VRFC 10-311] analyzing module ViT_compute_fifo_w10_d2_S_ShiftReg
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_fifo_w10_d3_S.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_fifo_w10_d3_S
+INFO: [VRFC 10-311] analyzing module ViT_compute_fifo_w10_d3_S_ShiftReg
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_fifo_w128_d2_S.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_fifo_w128_d2_S
+INFO: [VRFC 10-311] analyzing module ViT_compute_fifo_w128_d2_S_ShiftReg
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_fifo_w128_d2_S_x.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_fifo_w128_d2_S_x
+INFO: [VRFC 10-311] analyzing module ViT_compute_fifo_w128_d2_S_x_ShiftReg
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_fifo_w256_d2_S.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_fifo_w256_d2_S
+INFO: [VRFC 10-311] analyzing module ViT_compute_fifo_w256_d2_S_ShiftReg
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_fifo_w256_d2_S_x.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_fifo_w256_d2_S_x
+INFO: [VRFC 10-311] analyzing module ViT_compute_fifo_w256_d2_S_x_ShiftReg
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_fifo_w256_d2_S_x0.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_fifo_w256_d2_S_x0
+INFO: [VRFC 10-311] analyzing module ViT_compute_fifo_w256_d2_S_x0_ShiftReg
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_fifo_w32_d2_S.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_fifo_w32_d2_S
+INFO: [VRFC 10-311] analyzing module ViT_compute_fifo_w32_d2_S_ShiftReg
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_fifo_w32_d8_S.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_fifo_w32_d8_S
+INFO: [VRFC 10-311] analyzing module ViT_compute_fifo_w32_d8_S_ShiftReg
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_fifo_w512_d2_S.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_fifo_w512_d2_S
+INFO: [VRFC 10-311] analyzing module ViT_compute_fifo_w512_d2_S_ShiftReg
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_fifo_w512_d2_S_x.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_fifo_w512_d2_S_x
+INFO: [VRFC 10-311] analyzing module ViT_compute_fifo_w512_d2_S_x_ShiftReg
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_fifo_w512_d2_S_x0.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_fifo_w512_d2_S_x0
+INFO: [VRFC 10-311] analyzing module ViT_compute_fifo_w512_d2_S_x0_ShiftReg
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_fifo_w512_d48_A.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_fifo_w512_d48_A
+INFO: [VRFC 10-311] analyzing module ViT_compute_fifo_w512_d48_A_ram
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_fifo_w64_d5_S.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_fifo_w64_d5_S
+INFO: [VRFC 10-311] analyzing module ViT_compute_fifo_w64_d5_S_ShiftReg
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_fifo_w64_d5_S_x.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_fifo_w64_d5_S_x
+INFO: [VRFC 10-311] analyzing module ViT_compute_fifo_w64_d5_S_x_ShiftReg
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_fifo_w64_d5_S_x0.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_fifo_w64_d5_S_x0
+INFO: [VRFC 10-311] analyzing module ViT_compute_fifo_w64_d5_S_x0_ShiftReg
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_fifo_w9_d2_S.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_fifo_w9_d2_S
+INFO: [VRFC 10-311] analyzing module ViT_compute_fifo_w9_d2_S_ShiftReg
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_fifo_w9_d2_S_x.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_fifo_w9_d2_S_x
+INFO: [VRFC 10-311] analyzing module ViT_compute_fifo_w9_d2_S_x_ShiftReg
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_fifo_w9_d2_S_x0.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_fifo_w9_d2_S_x0
+INFO: [VRFC 10-311] analyzing module ViT_compute_fifo_w9_d2_S_x0_ShiftReg
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_fifo_w9_d2_S_x1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_fifo_w9_d2_S_x1
+INFO: [VRFC 10-311] analyzing module ViT_compute_fifo_w9_d2_S_x1_ShiftReg
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_finalize_attn.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_finalize_attn
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_finalize_attn_Pipeline_ln193_for_each_k_patch_ln195_for_offset_q_patch_unadjus.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_finalize_attn_Pipeline_ln193_for_each_k_patch_ln195_for_offset_q_patch_unadjus
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_flow_control_loop_delay_pipe.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_flow_control_loop_delay_pipe
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_flow_control_loop_pipe_sequential_init.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_flow_control_loop_pipe_sequential_init
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_gelu.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_gelu
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_gelu_GELU_DELTA_TABLE_V_ROM_NP_BRAM_1R.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_gelu_GELU_DELTA_TABLE_V_ROM_NP_BRAM_1R
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_inout1_m_axi.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_inout1_m_axi
+INFO: [VRFC 10-311] analyzing module ViT_compute_inout1_m_axi_load
+INFO: [VRFC 10-311] analyzing module ViT_compute_inout1_m_axi_store
+INFO: [VRFC 10-311] analyzing module ViT_compute_inout1_m_axi_read
+INFO: [VRFC 10-311] analyzing module ViT_compute_inout1_m_axi_write
+INFO: [VRFC 10-311] analyzing module ViT_compute_inout1_m_axi_throttle
+INFO: [VRFC 10-311] analyzing module ViT_compute_inout1_m_axi_reg_slice
+INFO: [VRFC 10-311] analyzing module ViT_compute_inout1_m_axi_fifo
+INFO: [VRFC 10-311] analyzing module ViT_compute_inout1_m_axi_srl
+INFO: [VRFC 10-311] analyzing module ViT_compute_inout1_m_axi_mem
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_inout2_m_axi.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_inout2_m_axi
+INFO: [VRFC 10-311] analyzing module ViT_compute_inout2_m_axi_load
+INFO: [VRFC 10-311] analyzing module ViT_compute_inout2_m_axi_store
+INFO: [VRFC 10-311] analyzing module ViT_compute_inout2_m_axi_read
+INFO: [VRFC 10-311] analyzing module ViT_compute_inout2_m_axi_write
+INFO: [VRFC 10-311] analyzing module ViT_compute_inout2_m_axi_throttle
+INFO: [VRFC 10-311] analyzing module ViT_compute_inout2_m_axi_reg_slice
+INFO: [VRFC 10-311] analyzing module ViT_compute_inout2_m_axi_fifo
+INFO: [VRFC 10-311] analyzing module ViT_compute_inout2_m_axi_srl
+INFO: [VRFC 10-311] analyzing module ViT_compute_inout2_m_axi_mem
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_inout3_m_axi.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_inout3_m_axi
+INFO: [VRFC 10-311] analyzing module ViT_compute_inout3_m_axi_load
+INFO: [VRFC 10-311] analyzing module ViT_compute_inout3_m_axi_store
+INFO: [VRFC 10-311] analyzing module ViT_compute_inout3_m_axi_read
+INFO: [VRFC 10-311] analyzing module ViT_compute_inout3_m_axi_write
+INFO: [VRFC 10-311] analyzing module ViT_compute_inout3_m_axi_throttle
+INFO: [VRFC 10-311] analyzing module ViT_compute_inout3_m_axi_reg_slice
+INFO: [VRFC 10-311] analyzing module ViT_compute_inout3_m_axi_fifo
+INFO: [VRFC 10-311] analyzing module ViT_compute_inout3_m_axi_srl
+INFO: [VRFC 10-311] analyzing module ViT_compute_inout3_m_axi_mem
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_inout4_m_axi.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_inout4_m_axi
+INFO: [VRFC 10-311] analyzing module ViT_compute_inout4_m_axi_load
+INFO: [VRFC 10-311] analyzing module ViT_compute_inout4_m_axi_store
+INFO: [VRFC 10-311] analyzing module ViT_compute_inout4_m_axi_read
+INFO: [VRFC 10-311] analyzing module ViT_compute_inout4_m_axi_write
+INFO: [VRFC 10-311] analyzing module ViT_compute_inout4_m_axi_throttle
+INFO: [VRFC 10-311] analyzing module ViT_compute_inout4_m_axi_reg_slice
+INFO: [VRFC 10-311] analyzing module ViT_compute_inout4_m_axi_fifo
+INFO: [VRFC 10-311] analyzing module ViT_compute_inout4_m_axi_srl
+INFO: [VRFC 10-311] analyzing module ViT_compute_inout4_m_axi_mem
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_layernorm_accumulate.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_layernorm_accumulate
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_layernorm_output.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_layernorm_output
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_linear_bias_ping_data_RAM_AUTO_1R1W.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_linear_bias_ping_data_RAM_AUTO_1R1W
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_linear_weights_ping_data_RAM_AUTO_1R1W.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_linear_weights_ping_data_RAM_AUTO_1R1W
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_load_linear_bias_ap_fixed_16_4_5_3_0_Pipeline_ln127_for_each_src_block.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_load_linear_bias_ap_fixed_16_4_5_3_0_Pipeline_ln127_for_each_src_block
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_load_linear_bias_ap_fixed_16_4_5_3_0_s.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_load_linear_bias_ap_fixed_16_4_5_3_0_s
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_load_linear_bias_ap_fixed_16_5_5_3_0_Pipeline_ln127_for_each_src_block.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_load_linear_bias_ap_fixed_16_5_5_3_0_Pipeline_ln127_for_each_src_block
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_load_linear_bias_ap_fixed_16_5_5_3_0_s.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_load_linear_bias_ap_fixed_16_5_5_3_0_s
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_load_linear_weights.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_load_linear_weights
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_load_linear_weights_Pipeline_ln44_for_each_src_block.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_load_linear_weights_Pipeline_ln44_for_each_src_block
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_load_linear_weights_Pipeline_ln44_for_each_src_block_weights_cache_data_M_elebkb.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_load_linear_weights_Pipeline_ln44_for_each_src_block_weights_cache_data_M_elebkb
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_load_norms.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_load_norms
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_load_norms_Pipeline_ln19_for_block_dim_out.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_load_norms_Pipeline_ln19_for_block_dim_out
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_load_norms_Pipeline_ln33_for_block_dim_out.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_load_norms_Pipeline_ln33_for_block_dim_out
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_load_norms_Pipeline_ln47_for_block_dim_out.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_load_norms_Pipeline_ln47_for_block_dim_out
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_load_norms_Pipeline_ln61_for_block_dim_out.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_load_norms_Pipeline_ln61_for_block_dim_out
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_load_one_time_weights.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_load_one_time_weights
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_load_one_time_weights_Pipeline_ln14_for_block_dim_out.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_load_one_time_weights_Pipeline_ln14_for_block_dim_out
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_load_one_time_weights_Pipeline_ln32_for_each_channel_ln36_for_block_dim_out_l.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_load_one_time_weights_Pipeline_ln32_for_each_channel_ln36_for_block_dim_out_l
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_mac_muladd_16s_8ns_24s_25_4_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_mac_muladd_16s_8ns_24s_25_4_1_DSP48_2
+INFO: [VRFC 10-311] analyzing module ViT_compute_mac_muladd_16s_8ns_24s_25_4_1
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_mac_muladd_3ns_4ns_9ns_10_4_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_mac_muladd_3ns_4ns_9ns_10_4_1_DSP48_10
+INFO: [VRFC 10-311] analyzing module ViT_compute_mac_muladd_3ns_4ns_9ns_10_4_1
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_mac_muladd_8ns_16s_24s_25_4_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_mac_muladd_8ns_16s_24s_25_4_1_DSP48_3
+INFO: [VRFC 10-311] analyzing module ViT_compute_mac_muladd_8ns_16s_24s_25_4_1
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_mac_muladd_8ns_16s_25s_26_4_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_mac_muladd_8ns_16s_25s_26_4_1_DSP48_4
+INFO: [VRFC 10-311] analyzing module ViT_compute_mac_muladd_8ns_16s_25s_26_4_1
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_mac_muladd_8ns_16s_25s_28_4_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_mac_muladd_8ns_16s_25s_28_4_1_DSP48_5
+INFO: [VRFC 10-311] analyzing module ViT_compute_mac_muladd_8ns_16s_25s_28_4_1
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_mac_muladd_8ns_16s_26s_27_4_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_mac_muladd_8ns_16s_26s_27_4_1_DSP48_6
+INFO: [VRFC 10-311] analyzing module ViT_compute_mac_muladd_8ns_16s_26s_27_4_1
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_mac_muladd_8ns_16s_27s_28_4_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_mac_muladd_8ns_16s_27s_28_4_1_DSP48_7
+INFO: [VRFC 10-311] analyzing module ViT_compute_mac_muladd_8ns_16s_27s_28_4_1
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_mul_22ns_21s_43_4_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_mul_22ns_21s_43_4_1
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_mul_31ns_32s_54_2_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_mul_31ns_32s_54_2_1
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_mul_32s_16ns_48_2_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_mul_32s_16ns_48_2_1
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_mul_32s_16s_44_2_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_mul_32s_16s_44_2_1
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_mul_32s_16s_46_2_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_mul_32s_16s_46_2_1
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_mul_32s_20ns_52_2_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_mul_32s_20ns_52_2_1
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_mul_32s_23ns_54_2_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_mul_32s_23ns_54_2_1
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_mul_32s_26s_54_2_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_mul_32s_26s_54_2_1
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_mul_32s_32s_54_2_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_mul_32s_32s_54_2_1
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_mul_32s_54s_54_5_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_mul_32s_54s_54_5_1
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_mul_32s_8ns_32_2_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_mul_32s_8ns_32_2_1
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_mul_44ns_42ns_86_2_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_mul_44ns_42ns_86_2_1
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_mul_50ns_48ns_98_5_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_mul_50ns_48ns_98_5_1
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_mul_50ns_50ns_100_5_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_mul_50ns_50ns_100_5_1
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_mul_5ns_6ns_10_1_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_mul_5ns_6ns_10_1_1
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_mul_7ns_7ns_14_1_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_mul_7ns_7ns_14_1_1
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_mul_8ns_10ns_17_1_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_mul_8ns_10ns_17_1_1
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_mul_8ns_9ns_16_1_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_mul_8ns_9ns_16_1_1
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_mul_9ns_10ns_18_1_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_mul_9ns_10ns_18_1_1
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_mul_mul_14ns_9ns_21_4_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_mul_mul_14ns_9ns_21_4_1_DSP48_9
+INFO: [VRFC 10-311] analyzing module ViT_compute_mul_mul_14ns_9ns_21_4_1
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_mul_mul_16s_8ns_24_4_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_mul_mul_16s_8ns_24_4_1_DSP48_0
+INFO: [VRFC 10-311] analyzing module ViT_compute_mul_mul_16s_8ns_24_4_1
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_mul_mul_6ns_10ns_16_4_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_mul_mul_6ns_10ns_16_4_1_DSP48_8
+INFO: [VRFC 10-311] analyzing module ViT_compute_mul_mul_6ns_10ns_16_4_1
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_mul_mul_8ns_11ns_18_4_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_mul_mul_8ns_11ns_18_4_1_DSP48_12
+INFO: [VRFC 10-311] analyzing module ViT_compute_mul_mul_8ns_11ns_18_4_1
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_mul_mul_8ns_11ns_19_4_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_mul_mul_8ns_11ns_19_4_1_DSP48_13
+INFO: [VRFC 10-311] analyzing module ViT_compute_mul_mul_8ns_11ns_19_4_1
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_mul_mul_8ns_15ns_23_4_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_mul_mul_8ns_15ns_23_4_1_DSP48_11
+INFO: [VRFC 10-311] analyzing module ViT_compute_mul_mul_8ns_15ns_23_4_1
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_mul_mul_8ns_16s_24_4_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_mul_mul_8ns_16s_24_4_1_DSP48_1
+INFO: [VRFC 10-311] analyzing module ViT_compute_mul_mul_8ns_16s_24_4_1
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_mux_21_32_1_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_mux_21_32_1_1
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_mux_32_32_1_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_mux_32_32_1_1
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_mux_42_32_1_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_mux_42_32_1_1
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_patch_embed_accumulate_16u_288u_18u_Block_entry2_proc.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_patch_embed_accumulate_16u_288u_18u_Block_entry2_proc
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_patch_embed_accumulate_16u_288u_18u_s.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_patch_embed_accumulate_16u_288u_18u_s
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_patch_embed_accumulate_compute_16u_288u_18u_s.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_patch_embed_accumulate_compute_16u_288u_18u_s
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_patch_embed_accumulate_read_16u_288u_18u_s.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_patch_embed_accumulate_read_16u_288u_18u_s
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_patch_embed_bias_r_RAM_AUTO_1R1W.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_patch_embed_bias_r_RAM_AUTO_1R1W
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_patch_embed_output.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_patch_embed_output
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_patch_embed_output_Pipeline_ln130_for_each_patch_x_ln132_for_block_dim.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_patch_embed_output_Pipeline_ln130_for_each_patch_x_ln132_for_block_dim
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_patch_embed_weights_r_RAM_AUTO_1R1W.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_patch_embed_weights_r_RAM_AUTO_1R1W
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_prepare_attn.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_prepare_attn
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_prepare_attn_Pipeline_ln391_for_each_k_patch_ln393_for_offset_q_patch.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_prepare_attn_Pipeline_ln391_for_each_k_patch_ln393_for_offset_q_patch
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_p_ZL13reuse_weights_0_RAM_AUTO_1R1W.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_p_ZL13reuse_weights_0_RAM_AUTO_1R1W
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_read_attn.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_read_attn
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_read_attn_Pipeline_ln350_for_each_q_patch_block_ln353_for_each_k_patch_ln355_s.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_read_attn_Pipeline_ln350_for_each_q_patch_block_ln353_for_each_k_patch_ln355_s
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_read_attn_Pipeline_ln362_for_each_k_patch_ln365_for_each_q_patch_offset.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_read_attn_Pipeline_ln362_for_each_k_patch_ln365_for_each_q_patch_offset
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_read_attn_softmax_info.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_read_attn_softmax_info
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_read_attn_softmax_info_Pipeline_ln422_for_each_q_patch.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_read_attn_softmax_info_Pipeline_ln422_for_each_q_patch
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_read_in_stream.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_read_in_stream
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_read_in_stream_direct.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_read_in_stream_direct
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_read_in_stream_direct_Pipeline_ln173_for_each_i.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_read_in_stream_direct_Pipeline_ln173_for_each_i
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_read_in_stream_indirect.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_read_in_stream_indirect
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_read_in_stream_indirect_Pipeline_ln273_for_each_i.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_read_in_stream_indirect_Pipeline_ln273_for_each_i
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_read_kv.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_read_kv
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_read_kv_6.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_read_kv_6
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_read_kv_6_Pipeline_ln55_for_each_k_patch_ln57_for_block_dim.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_read_kv_6_Pipeline_ln55_for_each_k_patch_ln57_for_block_dim
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_read_kv_Pipeline_ln55_for_each_k_patch_ln57_for_block_dim.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_read_kv_Pipeline_ln55_for_each_k_patch_ln57_for_block_dim
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_read_q.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_read_q
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_read_q_Pipeline_ln35_for_block_in_dim.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_read_q_Pipeline_ln35_for_block_in_dim
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_recip_fixed_32_10_s.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_recip_fixed_32_10_s
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_sdiv_46ns_32s_32_50_0.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_sdiv_46ns_32s_32_50_0_divider
+INFO: [VRFC 10-311] analyzing module ViT_compute_sdiv_46ns_32s_32_50_0
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_set_active_tokens.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_set_active_tokens
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_set_active_tokens_Pipeline_ln18_for_each_i.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_set_active_tokens_Pipeline_ln18_for_each_i
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_set_reuse_table.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_set_reuse_table
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_sqrt_fixed_32_10_s.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_sqrt_fixed_32_10_s
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_start_for_compute_attn_matmul_v_7_U0.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_start_for_compute_attn_matmul_v_7_U0
+INFO: [VRFC 10-311] analyzing module ViT_compute_start_for_compute_attn_matmul_v_7_U0_ShiftReg
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_start_for_finalize_attn_U0.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_start_for_finalize_attn_U0
+INFO: [VRFC 10-311] analyzing module ViT_compute_start_for_finalize_attn_U0_ShiftReg
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_start_for_prepare_attn_U0.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_start_for_prepare_attn_U0
+INFO: [VRFC 10-311] analyzing module ViT_compute_start_for_prepare_attn_U0_ShiftReg
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_start_for_write_attn_softmax_info_U0.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_start_for_write_attn_softmax_info_U0
+INFO: [VRFC 10-311] analyzing module ViT_compute_start_for_write_attn_softmax_info_U0_ShiftReg
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_start_for_write_attn_U0.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_start_for_write_attn_U0
+INFO: [VRFC 10-311] analyzing module ViT_compute_start_for_write_attn_U0_ShiftReg
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_start_for_write_out_stream_U0.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_start_for_write_out_stream_U0
+INFO: [VRFC 10-311] analyzing module ViT_compute_start_for_write_out_stream_U0_ShiftReg
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_udiv_45s_27ns_32_49_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_udiv_45s_27ns_32_49_1_divider
+INFO: [VRFC 10-311] analyzing module ViT_compute_udiv_45s_27ns_32_49_1
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_weights_m_axi.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_weights_m_axi
+INFO: [VRFC 10-311] analyzing module ViT_compute_weights_m_axi_load
+INFO: [VRFC 10-311] analyzing module ViT_compute_weights_m_axi_store
+INFO: [VRFC 10-311] analyzing module ViT_compute_weights_m_axi_read
+INFO: [VRFC 10-311] analyzing module ViT_compute_weights_m_axi_write
+INFO: [VRFC 10-311] analyzing module ViT_compute_weights_m_axi_throttle
+INFO: [VRFC 10-311] analyzing module ViT_compute_weights_m_axi_reg_slice
+INFO: [VRFC 10-311] analyzing module ViT_compute_weights_m_axi_fifo
+INFO: [VRFC 10-311] analyzing module ViT_compute_weights_m_axi_srl
+INFO: [VRFC 10-311] analyzing module ViT_compute_weights_m_axi_mem
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_write_attn.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_write_attn
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_write_attn_matmul_v.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_write_attn_matmul_v
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_write_attn_matmul_v_Pipeline_ln442_for_block_dim.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_write_attn_matmul_v_Pipeline_ln442_for_block_dim
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_write_attn_Pipeline_ln273_for_each_q_patch_block_ln276_for_each_k_patch_ln278.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_write_attn_Pipeline_ln273_for_each_q_patch_block_ln276_for_each_k_patch_ln278
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_write_attn_Pipeline_ln285_for_each_k_patch_ln288_for_each_q_patch_offset.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_write_attn_Pipeline_ln285_for_each_k_patch_ln288_for_each_q_patch_offset
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_write_attn_softmax_info.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_write_attn_softmax_info
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_write_attn_softmax_info_Pipeline_ln304_for_each_q_patch.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_write_attn_softmax_info_Pipeline_ln304_for_each_q_patch
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_write_out_stream.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_write_out_stream
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_write_out_stream_direct.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_write_out_stream_direct
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_write_out_stream_direct_Pipeline_ln218_for_each_i.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_write_out_stream_direct_Pipeline_ln218_for_each_i
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_write_out_stream_indirect.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_write_out_stream_indirect
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute_write_out_stream_indirect_Pipeline_ln339_for_each_i.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ViT_compute_write_out_stream_indirect_Pipeline_ln339_for_each_i
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/Xilinx/Vivado/2022.2/data/verilog/src/glbl.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module glbl

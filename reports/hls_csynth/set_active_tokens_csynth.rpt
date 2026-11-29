@@ -1,0 +1,197 @@
+
+
+================================================================
+== Vitis HLS Report for 'set_active_tokens'
+================================================================
+* Date:           Fri Nov 20 01:52:15 2026
+
+* Version:        2022.2 (Build 3670227 on Oct 13 2022)
+* Project:        vitis_hls_project
+* Solution:       solution1 (Vitis Kernel Flow Target)
+* Product family: zynquplus
+* Target device:  xczu9eg-ffvb1156-2-e
+
+
+================================================================
+== Performance Estimates
+================================================================
++ Timing: 
+    * Summary: 
+    +--------+---------+----------+------------+
+    |  Clock |  Target | Estimated| Uncertainty|
+    +--------+---------+----------+------------+
+    |ap_clk  |  3.33 ns|  2.433 ns|     0.90 ns|
+    +--------+---------+----------+------------+
+
++ Latency: 
+    * Summary: 
+    +---------+---------+----------+----------+-----+-----+---------+
+    |  Latency (cycles) |  Latency (absolute) |  Interval | Pipeline|
+    |   min   |   max   |    min   |    max   | min | max |   Type  |
+    +---------+---------+----------+----------+-----+-----+---------+
+    |       77|      573|  0.257 us|  1.910 us|   77|  573|       no|
+    +---------+---------+----------+----------+-----+-----+---------+
+
+    + Detail: 
+        * Instance: 
+        +------------------------------------------------------+--------------------------------------------+---------+---------+----------+----------+-----+-----+---------+
+        |                                                      |                                            |  Latency (cycles) |  Latency (absolute) |  Interval | Pipeline|
+        |                       Instance                       |                   Module                   |   min   |   max   |    min   |    max   | min | max |   Type  |
+        +------------------------------------------------------+--------------------------------------------+---------+---------+----------+----------+-----+-----+---------+
+        |grp_set_active_tokens_Pipeline_ln18_for_each_i_fu_60  |set_active_tokens_Pipeline_ln18_for_each_i  |       75|      571|  0.250 us|  1.903 us|   75|  571|       no|
+        +------------------------------------------------------+--------------------------------------------+---------+---------+----------+----------+-----+-----+---------+
+
+        * Loop: 
+        N/A
+
+
+
+================================================================
+== Utilization Estimates
+================================================================
+* Summary: 
++-----------------+---------+------+--------+--------+-----+
+|       Name      | BRAM_18K|  DSP |   FF   |   LUT  | URAM|
++-----------------+---------+------+--------+--------+-----+
+|DSP              |        -|     -|       -|       -|    -|
+|Expression       |        -|     -|       0|      58|    -|
+|FIFO             |        -|     -|       -|       -|    -|
+|Instance         |        -|     -|     576|    1150|    -|
+|Memory           |        -|     -|       -|       -|    -|
+|Multiplexer      |        -|     -|       -|      38|    -|
+|Register         |        -|     -|      18|       -|    -|
++-----------------+---------+------+--------+--------+-----+
+|Total            |        0|     0|     594|    1246|    0|
++-----------------+---------+------+--------+--------+-----+
+|Available        |     1824|  2520|  548160|  274080|    0|
++-----------------+---------+------+--------+--------+-----+
+|Utilization (%)  |        0|     0|      ~0|      ~0|    0|
++-----------------+---------+------+--------+--------+-----+
+
++ Detail: 
+    * Instance: 
+    +------------------------------------------------------+--------------------------------------------+---------+----+-----+------+-----+
+    |                       Instance                       |                   Module                   | BRAM_18K| DSP|  FF |  LUT | URAM|
+    +------------------------------------------------------+--------------------------------------------+---------+----+-----+------+-----+
+    |grp_set_active_tokens_Pipeline_ln18_for_each_i_fu_60  |set_active_tokens_Pipeline_ln18_for_each_i  |        0|   0|  576|  1150|    0|
+    +------------------------------------------------------+--------------------------------------------+---------+----+-----+------+-----+
+    |Total                                                 |                                            |        0|   0|  576|  1150|    0|
+    +------------------------------------------------------+--------------------------------------------+---------+----+-----+------+-----+
+
+    * DSP: 
+    N/A
+
+    * Memory: 
+    N/A
+
+    * FIFO: 
+    N/A
+
+    * Expression: 
+    +------------------------+----------+----+---+----+------------+------------+
+    |      Variable Name     | Operation| DSP| FF| LUT| Bitwidth P0| Bitwidth P1|
+    +------------------------+----------+----+---+----+------------+------------+
+    |empty_210_fu_91_p2      |      icmp|   0|  0|  20|          32|           9|
+    |icmp_ln16_fu_76_p2      |      icmp|   0|  0|  20|          32|           9|
+    |expert_queue_lens_1_d0  |    select|   0|  0|   9|           1|           5|
+    |select_ln18_fu_97_p3    |    select|   0|  0|   9|           1|           9|
+    +------------------------+----------+----+---+----+------------+------------+
+    |Total                   |          |   0|  0|  58|          66|          32|
+    +------------------------+----------+----+---+----+------------+------------+
+
+    * Multiplexer: 
+    +----------------------+----+-----------+-----+-----------+
+    |         Name         | LUT| Input Size| Bits| Total Bits|
+    +----------------------+----+-----------+-----+-----------+
+    |ap_NS_fsm             |  20|          4|    1|          4|
+    |m_axi_inout1_ARVALID  |   9|          2|    1|          2|
+    |m_axi_inout1_RREADY   |   9|          2|    1|          2|
+    +----------------------+----+-----------+-----+-----------+
+    |Total                 |  38|          8|    3|          8|
+    +----------------------+----+-----------+-----+-----------+
+
+    * Register: 
+    +-------------------------------------------------------------------+---+----+-----+-----------+
+    |                                Name                               | FF| LUT| Bits| Const Bits|
+    +-------------------------------------------------------------------+---+----+-----+-----------+
+    |ap_CS_fsm                                                          |  3|   0|    3|          0|
+    |grp_set_active_tokens_Pipeline_ln18_for_each_i_fu_60_ap_start_reg  |  1|   0|    1|          0|
+    |select_ln18_reg_110                                                |  9|   0|    9|          0|
+    |trunc_ln22_reg_120                                                 |  5|   0|    5|          0|
+    +-------------------------------------------------------------------+---+----+-----+-----------+
+    |Total                                                              | 18|   0|   18|          0|
+    +-------------------------------------------------------------------+---+----+-----+-----------+
+
+
+
+================================================================
+== Interface
+================================================================
+* Summary: 
++------------------------------+-----+-----+------------+---------------------+--------------+
+|           RTL Ports          | Dir | Bits|  Protocol  |    Source Object    |    C Type    |
++------------------------------+-----+-----+------------+---------------------+--------------+
+|ap_clk                        |   in|    1|  ap_ctrl_hs|    set_active_tokens|  return value|
+|ap_rst                        |   in|    1|  ap_ctrl_hs|    set_active_tokens|  return value|
+|ap_start                      |   in|    1|  ap_ctrl_hs|    set_active_tokens|  return value|
+|ap_done                       |  out|    1|  ap_ctrl_hs|    set_active_tokens|  return value|
+|ap_idle                       |  out|    1|  ap_ctrl_hs|    set_active_tokens|  return value|
+|ap_ready                      |  out|    1|  ap_ctrl_hs|    set_active_tokens|  return value|
+|m_axi_inout1_AWVALID          |  out|    1|       m_axi|               inout1|       pointer|
+|m_axi_inout1_AWREADY          |   in|    1|       m_axi|               inout1|       pointer|
+|m_axi_inout1_AWADDR           |  out|   64|       m_axi|               inout1|       pointer|
+|m_axi_inout1_AWID             |  out|    1|       m_axi|               inout1|       pointer|
+|m_axi_inout1_AWLEN            |  out|   32|       m_axi|               inout1|       pointer|
+|m_axi_inout1_AWSIZE           |  out|    3|       m_axi|               inout1|       pointer|
+|m_axi_inout1_AWBURST          |  out|    2|       m_axi|               inout1|       pointer|
+|m_axi_inout1_AWLOCK           |  out|    2|       m_axi|               inout1|       pointer|
+|m_axi_inout1_AWCACHE          |  out|    4|       m_axi|               inout1|       pointer|
+|m_axi_inout1_AWPROT           |  out|    3|       m_axi|               inout1|       pointer|
+|m_axi_inout1_AWQOS            |  out|    4|       m_axi|               inout1|       pointer|
+|m_axi_inout1_AWREGION         |  out|    4|       m_axi|               inout1|       pointer|
+|m_axi_inout1_AWUSER           |  out|    1|       m_axi|               inout1|       pointer|
+|m_axi_inout1_WVALID           |  out|    1|       m_axi|               inout1|       pointer|
+|m_axi_inout1_WREADY           |   in|    1|       m_axi|               inout1|       pointer|
+|m_axi_inout1_WDATA            |  out|  256|       m_axi|               inout1|       pointer|
+|m_axi_inout1_WSTRB            |  out|   32|       m_axi|               inout1|       pointer|
+|m_axi_inout1_WLAST            |  out|    1|       m_axi|               inout1|       pointer|
+|m_axi_inout1_WID              |  out|    1|       m_axi|               inout1|       pointer|
+|m_axi_inout1_WUSER            |  out|    1|       m_axi|               inout1|       pointer|
+|m_axi_inout1_ARVALID          |  out|    1|       m_axi|               inout1|       pointer|
+|m_axi_inout1_ARREADY          |   in|    1|       m_axi|               inout1|       pointer|
+|m_axi_inout1_ARADDR           |  out|   64|       m_axi|               inout1|       pointer|
+|m_axi_inout1_ARID             |  out|    1|       m_axi|               inout1|       pointer|
+|m_axi_inout1_ARLEN            |  out|   32|       m_axi|               inout1|       pointer|
+|m_axi_inout1_ARSIZE           |  out|    3|       m_axi|               inout1|       pointer|
+|m_axi_inout1_ARBURST          |  out|    2|       m_axi|               inout1|       pointer|
+|m_axi_inout1_ARLOCK           |  out|    2|       m_axi|               inout1|       pointer|
+|m_axi_inout1_ARCACHE          |  out|    4|       m_axi|               inout1|       pointer|
+|m_axi_inout1_ARPROT           |  out|    3|       m_axi|               inout1|       pointer|
+|m_axi_inout1_ARQOS            |  out|    4|       m_axi|               inout1|       pointer|
+|m_axi_inout1_ARREGION         |  out|    4|       m_axi|               inout1|       pointer|
+|m_axi_inout1_ARUSER           |  out|    1|       m_axi|               inout1|       pointer|
+|m_axi_inout1_RVALID           |   in|    1|       m_axi|               inout1|       pointer|
+|m_axi_inout1_RREADY           |  out|    1|       m_axi|               inout1|       pointer|
+|m_axi_inout1_RDATA            |   in|  256|       m_axi|               inout1|       pointer|
+|m_axi_inout1_RLAST            |   in|    1|       m_axi|               inout1|       pointer|
+|m_axi_inout1_RID              |   in|    1|       m_axi|               inout1|       pointer|
+|m_axi_inout1_RFIFONUM         |   in|    9|       m_axi|               inout1|       pointer|
+|m_axi_inout1_RUSER            |   in|    1|       m_axi|               inout1|       pointer|
+|m_axi_inout1_RRESP            |   in|    2|       m_axi|               inout1|       pointer|
+|m_axi_inout1_BVALID           |   in|    1|       m_axi|               inout1|       pointer|
+|m_axi_inout1_BREADY           |  out|    1|       m_axi|               inout1|       pointer|
+|m_axi_inout1_BRESP            |   in|    2|       m_axi|               inout1|       pointer|
+|m_axi_inout1_BID              |   in|    1|       m_axi|               inout1|       pointer|
+|m_axi_inout1_BUSER            |   in|    1|       m_axi|               inout1|       pointer|
+|active_list                   |   in|   64|     ap_none|          active_list|        scalar|
+|num_active                    |   in|   32|     ap_none|           num_active|        scalar|
+|expert_queues_1_address0      |  out|    9|   ap_memory|      expert_queues_1|         array|
+|expert_queues_1_ce0           |  out|    1|   ap_memory|      expert_queues_1|         array|
+|expert_queues_1_we0           |  out|    1|   ap_memory|      expert_queues_1|         array|
+|expert_queues_1_d0            |  out|   32|   ap_memory|      expert_queues_1|         array|
+|expert_queue_lens_1_address0  |  out|    1|   ap_memory|  expert_queue_lens_1|         array|
+|expert_queue_lens_1_ce0       |  out|    1|   ap_memory|  expert_queue_lens_1|         array|
+|expert_queue_lens_1_we0       |  out|    1|   ap_memory|  expert_queue_lens_1|         array|
+|expert_queue_lens_1_d0        |  out|    9|   ap_memory|  expert_queue_lens_1|         array|
++------------------------------+-----+-----+------------+---------------------+--------------+
+

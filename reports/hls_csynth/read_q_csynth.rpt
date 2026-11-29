@@ -1,0 +1,207 @@
+
+
+================================================================
+== Vitis HLS Report for 'read_q'
+================================================================
+* Date:           Fri Nov 20 01:55:05 2026
+
+* Version:        2022.2 (Build 3670227 on Oct 13 2022)
+* Project:        vitis_hls_project
+* Solution:       solution1 (Vitis Kernel Flow Target)
+* Product family: zynquplus
+* Target device:  xczu9eg-ffvb1156-2-e
+
+
+================================================================
+== Performance Estimates
+================================================================
++ Timing: 
+    * Summary: 
+    +--------+---------+----------+------------+
+    |  Clock |  Target | Estimated| Uncertainty|
+    +--------+---------+----------+------------+
+    |ap_clk  |  3.33 ns|  2.433 ns|     0.90 ns|
+    +--------+---------+----------+------------+
+
++ Latency: 
+    * Summary: 
+    +---------+---------+----------+-----------+-----+-------+---------+
+    |  Latency (cycles) |  Latency (absolute)  |   Interval  | Pipeline|
+    |   min   |   max   |    min   |    max    | min |  max  |   Type  |
+    +---------+---------+----------+-----------+-----+-------+---------+
+    |      101|    12005|  0.337 us|  40.013 us|  101|  12005|       no|
+    +---------+---------+----------+-----------+-----+-------+---------+
+
+    + Detail: 
+        * Instance: 
+        +-------------------------------------------------+---------------------------------------+---------+---------+----------+-----------+-----+-------+---------+
+        |                                                 |                                       |  Latency (cycles) |  Latency (absolute)  |   Interval  | Pipeline|
+        |                     Instance                    |                 Module                |   min   |   max   |    min   |    max    | min |  max  |   Type  |
+        +-------------------------------------------------+---------------------------------------+---------+---------+----------+-----------+-----+-------+---------+
+        |grp_read_q_Pipeline_ln35_for_block_in_dim_fu_80  |read_q_Pipeline_ln35_for_block_in_dim  |       99|    12003|  0.330 us|  40.006 us|   99|  12003|       no|
+        +-------------------------------------------------+---------------------------------------+---------+---------+----------+-----------+-----+-------+---------+
+
+        * Loop: 
+        N/A
+
+
+
+================================================================
+== Utilization Estimates
+================================================================
+* Summary: 
++-----------------+---------+------+--------+--------+-----+
+|       Name      | BRAM_18K|  DSP |   FF   |   LUT  | URAM|
++-----------------+---------+------+--------+--------+-----+
+|DSP              |        -|     -|       -|       -|    -|
+|Expression       |        -|     -|       0|      23|    -|
+|FIFO             |        -|     -|       -|       -|    -|
+|Instance         |        -|     -|     688|     473|    -|
+|Memory           |        -|     -|       -|       -|    -|
+|Multiplexer      |        -|     -|       -|      65|    -|
+|Register         |        -|     -|      16|       -|    -|
++-----------------+---------+------+--------+--------+-----+
+|Total            |        0|     0|     704|     561|    0|
++-----------------+---------+------+--------+--------+-----+
+|Available        |     1824|  2520|  548160|  274080|    0|
++-----------------+---------+------+--------+--------+-----+
+|Utilization (%)  |        0|     0|      ~0|      ~0|    0|
++-----------------+---------+------+--------+--------+-----+
+
++ Detail: 
+    * Instance: 
+    +-------------------------------------------------+---------------------------------------+---------+----+-----+-----+-----+
+    |                     Instance                    |                 Module                | BRAM_18K| DSP|  FF | LUT | URAM|
+    +-------------------------------------------------+---------------------------------------+---------+----+-----+-----+-----+
+    |grp_read_q_Pipeline_ln35_for_block_in_dim_fu_80  |read_q_Pipeline_ln35_for_block_in_dim  |        0|   0|  688|  473|    0|
+    +-------------------------------------------------+---------------------------------------+---------+----+-----+-----+-----+
+    |Total                                            |                                       |        0|   0|  688|  473|    0|
+    +-------------------------------------------------+---------------------------------------+---------+----+-----+-----+-----+
+
+    * DSP: 
+    N/A
+
+    * Memory: 
+    N/A
+
+    * FIFO: 
+    N/A
+
+    * Expression: 
+    +-----------------+----------+----+---+----+------------+------------+
+    |  Variable Name  | Operation| DSP| FF| LUT| Bitwidth P0| Bitwidth P1|
+    +-----------------+----------+----+---+----+------------+------------+
+    |bound_fu_110_p2  |         -|   0|  0|  21|          14|          14|
+    |ap_block_state1  |        or|   0|  0|   2|           1|           1|
+    +-----------------+----------+----+---+----+------------+------------+
+    |Total            |          |   0|  0|  23|          15|          15|
+    +-----------------+----------+----+---+----+------------+------------+
+
+    * Multiplexer: 
+    +----------------------+----+-----------+-----+-----------+
+    |         Name         | LUT| Input Size| Bits| Total Bits|
+    +----------------------+----+-----------+-----+-----------+
+    |ap_NS_fsm             |  20|          4|    1|          4|
+    |ap_done               |   9|          2|    1|          2|
+    |m_axi_inout2_ARVALID  |   9|          2|    1|          2|
+    |m_axi_inout2_RREADY   |   9|          2|    1|          2|
+    |nq_c17_blk_n          |   9|          2|    1|          2|
+    |q_stream_write        |   9|          2|    1|          2|
+    +----------------------+----+-----------+-----+-----------+
+    |Total                 |  65|         14|    6|         14|
+    +----------------------+----+-----------+-----+-----------+
+
+    * Register: 
+    +--------------------------------------------------------------+----+----+-----+-----------+
+    |                             Name                             | FF | LUT| Bits| Const Bits|
+    +--------------------------------------------------------------+----+----+-----+-----------+
+    |ap_CS_fsm                                                     |   3|   0|    3|          0|
+    |ap_done_reg                                                   |   1|   0|    1|          0|
+    |bound_reg_128                                                 |  11|   0|   14|          3|
+    |grp_read_q_Pipeline_ln35_for_block_in_dim_fu_80_ap_start_reg  |   1|   0|    1|          0|
+    +--------------------------------------------------------------+----+----+-----+-----------+
+    |Total                                                         |  16|   0|   19|          3|
+    +--------------------------------------------------------------+----+----+-----+-----------+
+
+
+
+================================================================
+== Interface
+================================================================
+* Summary: 
++--------------------------+-----+-----+------------+-----------------+--------------+
+|         RTL Ports        | Dir | Bits|  Protocol  |  Source Object  |    C Type    |
++--------------------------+-----+-----+------------+-----------------+--------------+
+|ap_clk                    |   in|    1|  ap_ctrl_hs|           read_q|  return value|
+|ap_rst                    |   in|    1|  ap_ctrl_hs|           read_q|  return value|
+|ap_start                  |   in|    1|  ap_ctrl_hs|           read_q|  return value|
+|ap_done                   |  out|    1|  ap_ctrl_hs|           read_q|  return value|
+|ap_continue               |   in|    1|  ap_ctrl_hs|           read_q|  return value|
+|ap_idle                   |  out|    1|  ap_ctrl_hs|           read_q|  return value|
+|ap_ready                  |  out|    1|  ap_ctrl_hs|           read_q|  return value|
+|q_stream_din              |  out|  256|     ap_fifo|         q_stream|       pointer|
+|q_stream_num_data_valid   |   in|    2|     ap_fifo|         q_stream|       pointer|
+|q_stream_fifo_cap         |   in|    2|     ap_fifo|         q_stream|       pointer|
+|q_stream_full_n           |   in|    1|     ap_fifo|         q_stream|       pointer|
+|q_stream_write            |  out|    1|     ap_fifo|         q_stream|       pointer|
+|m_axi_inout2_AWVALID      |  out|    1|       m_axi|           inout2|       pointer|
+|m_axi_inout2_AWREADY      |   in|    1|       m_axi|           inout2|       pointer|
+|m_axi_inout2_AWADDR       |  out|   64|       m_axi|           inout2|       pointer|
+|m_axi_inout2_AWID         |  out|    1|       m_axi|           inout2|       pointer|
+|m_axi_inout2_AWLEN        |  out|   32|       m_axi|           inout2|       pointer|
+|m_axi_inout2_AWSIZE       |  out|    3|       m_axi|           inout2|       pointer|
+|m_axi_inout2_AWBURST      |  out|    2|       m_axi|           inout2|       pointer|
+|m_axi_inout2_AWLOCK       |  out|    2|       m_axi|           inout2|       pointer|
+|m_axi_inout2_AWCACHE      |  out|    4|       m_axi|           inout2|       pointer|
+|m_axi_inout2_AWPROT       |  out|    3|       m_axi|           inout2|       pointer|
+|m_axi_inout2_AWQOS        |  out|    4|       m_axi|           inout2|       pointer|
+|m_axi_inout2_AWREGION     |  out|    4|       m_axi|           inout2|       pointer|
+|m_axi_inout2_AWUSER       |  out|    1|       m_axi|           inout2|       pointer|
+|m_axi_inout2_WVALID       |  out|    1|       m_axi|           inout2|       pointer|
+|m_axi_inout2_WREADY       |   in|    1|       m_axi|           inout2|       pointer|
+|m_axi_inout2_WDATA        |  out|  256|       m_axi|           inout2|       pointer|
+|m_axi_inout2_WSTRB        |  out|   32|       m_axi|           inout2|       pointer|
+|m_axi_inout2_WLAST        |  out|    1|       m_axi|           inout2|       pointer|
+|m_axi_inout2_WID          |  out|    1|       m_axi|           inout2|       pointer|
+|m_axi_inout2_WUSER        |  out|    1|       m_axi|           inout2|       pointer|
+|m_axi_inout2_ARVALID      |  out|    1|       m_axi|           inout2|       pointer|
+|m_axi_inout2_ARREADY      |   in|    1|       m_axi|           inout2|       pointer|
+|m_axi_inout2_ARADDR       |  out|   64|       m_axi|           inout2|       pointer|
+|m_axi_inout2_ARID         |  out|    1|       m_axi|           inout2|       pointer|
+|m_axi_inout2_ARLEN        |  out|   32|       m_axi|           inout2|       pointer|
+|m_axi_inout2_ARSIZE       |  out|    3|       m_axi|           inout2|       pointer|
+|m_axi_inout2_ARBURST      |  out|    2|       m_axi|           inout2|       pointer|
+|m_axi_inout2_ARLOCK       |  out|    2|       m_axi|           inout2|       pointer|
+|m_axi_inout2_ARCACHE      |  out|    4|       m_axi|           inout2|       pointer|
+|m_axi_inout2_ARPROT       |  out|    3|       m_axi|           inout2|       pointer|
+|m_axi_inout2_ARQOS        |  out|    4|       m_axi|           inout2|       pointer|
+|m_axi_inout2_ARREGION     |  out|    4|       m_axi|           inout2|       pointer|
+|m_axi_inout2_ARUSER       |  out|    1|       m_axi|           inout2|       pointer|
+|m_axi_inout2_RVALID       |   in|    1|       m_axi|           inout2|       pointer|
+|m_axi_inout2_RREADY       |  out|    1|       m_axi|           inout2|       pointer|
+|m_axi_inout2_RDATA        |   in|  256|       m_axi|           inout2|       pointer|
+|m_axi_inout2_RLAST        |   in|    1|       m_axi|           inout2|       pointer|
+|m_axi_inout2_RID          |   in|    1|       m_axi|           inout2|       pointer|
+|m_axi_inout2_RFIFONUM     |   in|    9|       m_axi|           inout2|       pointer|
+|m_axi_inout2_RUSER        |   in|    1|       m_axi|           inout2|       pointer|
+|m_axi_inout2_RRESP        |   in|    2|       m_axi|           inout2|       pointer|
+|m_axi_inout2_BVALID       |   in|    1|       m_axi|           inout2|       pointer|
+|m_axi_inout2_BREADY       |  out|    1|       m_axi|           inout2|       pointer|
+|m_axi_inout2_BRESP        |   in|    2|       m_axi|           inout2|       pointer|
+|m_axi_inout2_BID          |   in|    1|       m_axi|           inout2|       pointer|
+|m_axi_inout2_BUSER        |   in|    1|       m_axi|           inout2|       pointer|
+|q                         |   in|   64|     ap_none|                q|        scalar|
+|nq                        |   in|    9|     ap_none|               nq|        scalar|
+|nq_c17_din                |  out|    9|     ap_fifo|           nq_c17|       pointer|
+|nq_c17_num_data_valid     |   in|    2|     ap_fifo|           nq_c17|       pointer|
+|nq_c17_fifo_cap           |   in|    2|     ap_fifo|           nq_c17|       pointer|
+|nq_c17_full_n             |   in|    1|     ap_fifo|           nq_c17|       pointer|
+|nq_c17_write              |  out|    1|     ap_fifo|           nq_c17|       pointer|
+|expert_queues_1_address0  |  out|    9|   ap_memory|  expert_queues_1|         array|
+|expert_queues_1_ce0       |  out|    1|   ap_memory|  expert_queues_1|         array|
+|expert_queues_1_q0        |   in|   32|   ap_memory|  expert_queues_1|         array|
+|expert_queues_1_address1  |  out|    9|   ap_memory|  expert_queues_1|         array|
+|expert_queues_1_ce1       |  out|    1|   ap_memory|  expert_queues_1|         array|
+|expert_queues_1_q1        |   in|   32|   ap_memory|  expert_queues_1|         array|
++--------------------------+-----+-----+------------+-----------------+--------------+
+

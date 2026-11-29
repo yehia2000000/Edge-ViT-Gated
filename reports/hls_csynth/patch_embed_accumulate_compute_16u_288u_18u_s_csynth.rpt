@@ -1,0 +1,1189 @@
+
+
+================================================================
+== Vitis HLS Report for 'patch_embed_accumulate_compute_16u_288u_18u_s'
+================================================================
+* Date:           Fri Nov 20 01:52:22 2026
+
+* Version:        2022.2 (Build 3670227 on Oct 13 2022)
+* Project:        vitis_hls_project
+* Solution:       solution1 (Vitis Kernel Flow Target)
+* Product family: zynquplus
+* Target device:  xczu9eg-ffvb1156-2-e
+
+
+================================================================
+== Performance Estimates
+================================================================
++ Timing: 
+    * Summary: 
+    +--------+---------+----------+------------+
+    |  Clock |  Target | Estimated| Uncertainty|
+    +--------+---------+----------+------------+
+    |ap_clk  |  3.33 ns|  2.431 ns|     0.90 ns|
+    +--------+---------+----------+------------+
+
++ Latency: 
+    * Summary: 
+    +---------+---------+----------+----------+-------+-------+---------+
+    |  Latency (cycles) |  Latency (absolute) |    Interval   | Pipeline|
+    |   min   |   max   |    min   |    max   |  min  |  max  |   Type  |
+    +---------+---------+----------+----------+-------+-------+---------+
+    |    38040|    38040|  0.127 ms|  0.127 ms|  38040|  38040|       no|
+    +---------+---------+----------+----------+-------+-------+---------+
+
+    + Detail: 
+        * Instance: 
+        N/A
+
+        * Loop: 
+        +----------------------------------------------------------------------+---------+---------+----------+-----------+-----------+-------+----------+
+        |                                                                      |  Latency (cycles) | Iteration|  Initiation Interval  |  Trip |          |
+        |                               Loop Name                              |   min   |   max   |  Latency |  achieved |   target  | Count | Pipelined|
+        +----------------------------------------------------------------------+---------+---------+----------+-----------+-----------+-------+----------+
+        |- _ln48_for_each_channel__ln52_for_block_patch_x__ln54_for_block_dim  |    38038|    38038|        26|          3|          1|  12672|       yes|
+        +----------------------------------------------------------------------+---------+---------+----------+-----------+-----------+-------+----------+
+
+
+
+================================================================
+== Utilization Estimates
+================================================================
+* Summary: 
++-----------------+---------+------+--------+--------+-----+
+|       Name      | BRAM_18K|  DSP |   FF   |   LUT  | URAM|
++-----------------+---------+------+--------+--------+-----+
+|DSP              |        -|   256|       -|       -|    -|
+|Expression       |        -|     -|       0|    6610|    -|
+|FIFO             |        -|     -|       -|       -|    -|
+|Instance         |        -|     -|       -|       -|    -|
+|Memory           |        -|     -|       -|       -|    -|
+|Multiplexer      |        -|     -|       -|     380|    -|
+|Register         |        -|     -|   17034|     384|    -|
++-----------------+---------+------+--------+--------+-----+
+|Total            |        0|   256|   17034|    7374|    0|
++-----------------+---------+------+--------+--------+-----+
+|Available        |     1824|  2520|  548160|  274080|    0|
++-----------------+---------+------+--------+--------+-----+
+|Utilization (%)  |        0|    10|       3|       2|    0|
++-----------------+---------+------+--------+--------+-----+
+
++ Detail: 
+    * Instance: 
+    N/A
+
+    * DSP: 
+    +------------------------------------+-------------------------------+--------------+
+    |              Instance              |             Module            |  Expression  |
+    +------------------------------------+-------------------------------+--------------+
+    |mac_muladd_16s_8ns_24s_25_4_1_U105  |mac_muladd_16s_8ns_24s_25_4_1  |  i0 + i1 * i2|
+    |mac_muladd_16s_8ns_24s_25_4_1_U111  |mac_muladd_16s_8ns_24s_25_4_1  |  i0 + i1 * i2|
+    |mac_muladd_16s_8ns_24s_25_4_1_U117  |mac_muladd_16s_8ns_24s_25_4_1  |  i0 + i1 * i2|
+    |mac_muladd_16s_8ns_24s_25_4_1_U123  |mac_muladd_16s_8ns_24s_25_4_1  |  i0 + i1 * i2|
+    |mac_muladd_16s_8ns_24s_25_4_1_U128  |mac_muladd_16s_8ns_24s_25_4_1  |  i0 + i1 * i2|
+    |mac_muladd_16s_8ns_24s_25_4_1_U178  |mac_muladd_16s_8ns_24s_25_4_1  |  i0 + i1 * i2|
+    |mac_muladd_16s_8ns_24s_25_4_1_U184  |mac_muladd_16s_8ns_24s_25_4_1  |  i0 + i1 * i2|
+    |mac_muladd_16s_8ns_24s_25_4_1_U190  |mac_muladd_16s_8ns_24s_25_4_1  |  i0 + i1 * i2|
+    |mac_muladd_16s_8ns_24s_25_4_1_U201  |mac_muladd_16s_8ns_24s_25_4_1  |  i0 + i1 * i2|
+    |mac_muladd_16s_8ns_24s_25_4_1_U207  |mac_muladd_16s_8ns_24s_25_4_1  |  i0 + i1 * i2|
+    |mac_muladd_16s_8ns_24s_25_4_1_U212  |mac_muladd_16s_8ns_24s_25_4_1  |  i0 + i1 * i2|
+    |mac_muladd_16s_8ns_24s_25_4_1_U252  |mac_muladd_16s_8ns_24s_25_4_1  |  i0 + i1 * i2|
+    |mac_muladd_16s_8ns_24s_25_4_1_U258  |mac_muladd_16s_8ns_24s_25_4_1  |  i0 + i1 * i2|
+    |mac_muladd_16s_8ns_24s_25_4_1_U264  |mac_muladd_16s_8ns_24s_25_4_1  |  i0 + i1 * i2|
+    |mac_muladd_16s_8ns_24s_25_4_1_U270  |mac_muladd_16s_8ns_24s_25_4_1  |  i0 + i1 * i2|
+    |mac_muladd_16s_8ns_24s_25_4_1_U276  |mac_muladd_16s_8ns_24s_25_4_1  |  i0 + i1 * i2|
+    |mac_muladd_8ns_16s_24s_25_4_1_U106  |mac_muladd_8ns_16s_24s_25_4_1  |  i0 + i1 * i2|
+    |mac_muladd_8ns_16s_24s_25_4_1_U107  |mac_muladd_8ns_16s_24s_25_4_1  |  i0 + i1 * i2|
+    |mac_muladd_8ns_16s_24s_25_4_1_U108  |mac_muladd_8ns_16s_24s_25_4_1  |  i0 + i1 * i2|
+    |mac_muladd_8ns_16s_24s_25_4_1_U109  |mac_muladd_8ns_16s_24s_25_4_1  |  i0 + i1 * i2|
+    |mac_muladd_8ns_16s_24s_25_4_1_U110  |mac_muladd_8ns_16s_24s_25_4_1  |  i0 + i1 * i2|
+    |mac_muladd_8ns_16s_24s_25_4_1_U112  |mac_muladd_8ns_16s_24s_25_4_1  |  i0 + i1 * i2|
+    |mac_muladd_8ns_16s_24s_25_4_1_U113  |mac_muladd_8ns_16s_24s_25_4_1  |  i0 + i1 * i2|
+    |mac_muladd_8ns_16s_24s_25_4_1_U114  |mac_muladd_8ns_16s_24s_25_4_1  |  i0 + i1 * i2|
+    |mac_muladd_8ns_16s_24s_25_4_1_U115  |mac_muladd_8ns_16s_24s_25_4_1  |  i0 + i1 * i2|
+    |mac_muladd_8ns_16s_24s_25_4_1_U116  |mac_muladd_8ns_16s_24s_25_4_1  |  i0 + i1 * i2|
+    |mac_muladd_8ns_16s_24s_25_4_1_U118  |mac_muladd_8ns_16s_24s_25_4_1  |  i0 + i1 * i2|
+    |mac_muladd_8ns_16s_24s_25_4_1_U119  |mac_muladd_8ns_16s_24s_25_4_1  |  i0 + i1 * i2|
+    |mac_muladd_8ns_16s_24s_25_4_1_U120  |mac_muladd_8ns_16s_24s_25_4_1  |  i0 + i1 * i2|
+    |mac_muladd_8ns_16s_24s_25_4_1_U121  |mac_muladd_8ns_16s_24s_25_4_1  |  i0 + i1 * i2|
+    |mac_muladd_8ns_16s_24s_25_4_1_U122  |mac_muladd_8ns_16s_24s_25_4_1  |  i0 + i1 * i2|
+    |mac_muladd_8ns_16s_24s_25_4_1_U124  |mac_muladd_8ns_16s_24s_25_4_1  |  i0 + i1 * i2|
+    |mac_muladd_8ns_16s_24s_25_4_1_U125  |mac_muladd_8ns_16s_24s_25_4_1  |  i0 + i1 * i2|
+    |mac_muladd_8ns_16s_24s_25_4_1_U126  |mac_muladd_8ns_16s_24s_25_4_1  |  i0 + i1 * i2|
+    |mac_muladd_8ns_16s_24s_25_4_1_U127  |mac_muladd_8ns_16s_24s_25_4_1  |  i0 + i1 * i2|
+    |mac_muladd_8ns_16s_24s_25_4_1_U129  |mac_muladd_8ns_16s_24s_25_4_1  |  i0 + i1 * i2|
+    |mac_muladd_8ns_16s_24s_25_4_1_U130  |mac_muladd_8ns_16s_24s_25_4_1  |  i0 + i1 * i2|
+    |mac_muladd_8ns_16s_24s_25_4_1_U131  |mac_muladd_8ns_16s_24s_25_4_1  |  i0 + i1 * i2|
+    |mac_muladd_8ns_16s_24s_25_4_1_U172  |mac_muladd_8ns_16s_24s_25_4_1  |  i0 + i1 * i2|
+    |mac_muladd_8ns_16s_24s_25_4_1_U175  |mac_muladd_8ns_16s_24s_25_4_1  |  i0 + i1 * i2|
+    |mac_muladd_8ns_16s_24s_25_4_1_U177  |mac_muladd_8ns_16s_24s_25_4_1  |  i0 + i1 * i2|
+    |mac_muladd_8ns_16s_24s_25_4_1_U179  |mac_muladd_8ns_16s_24s_25_4_1  |  i0 + i1 * i2|
+    |mac_muladd_8ns_16s_24s_25_4_1_U180  |mac_muladd_8ns_16s_24s_25_4_1  |  i0 + i1 * i2|
+    |mac_muladd_8ns_16s_24s_25_4_1_U181  |mac_muladd_8ns_16s_24s_25_4_1  |  i0 + i1 * i2|
+    |mac_muladd_8ns_16s_24s_25_4_1_U182  |mac_muladd_8ns_16s_24s_25_4_1  |  i0 + i1 * i2|
+    |mac_muladd_8ns_16s_24s_25_4_1_U183  |mac_muladd_8ns_16s_24s_25_4_1  |  i0 + i1 * i2|
+    |mac_muladd_8ns_16s_24s_25_4_1_U185  |mac_muladd_8ns_16s_24s_25_4_1  |  i0 + i1 * i2|
+    |mac_muladd_8ns_16s_24s_25_4_1_U186  |mac_muladd_8ns_16s_24s_25_4_1  |  i0 + i1 * i2|
+    |mac_muladd_8ns_16s_24s_25_4_1_U187  |mac_muladd_8ns_16s_24s_25_4_1  |  i0 + i1 * i2|
+    |mac_muladd_8ns_16s_24s_25_4_1_U188  |mac_muladd_8ns_16s_24s_25_4_1  |  i0 + i1 * i2|
+    |mac_muladd_8ns_16s_24s_25_4_1_U189  |mac_muladd_8ns_16s_24s_25_4_1  |  i0 + i1 * i2|
+    |mac_muladd_8ns_16s_24s_25_4_1_U191  |mac_muladd_8ns_16s_24s_25_4_1  |  i0 + i1 * i2|
+    |mac_muladd_8ns_16s_24s_25_4_1_U192  |mac_muladd_8ns_16s_24s_25_4_1  |  i0 + i1 * i2|
+    |mac_muladd_8ns_16s_24s_25_4_1_U193  |mac_muladd_8ns_16s_24s_25_4_1  |  i0 + i1 * i2|
+    |mac_muladd_8ns_16s_24s_25_4_1_U194  |mac_muladd_8ns_16s_24s_25_4_1  |  i0 + i1 * i2|
+    |mac_muladd_8ns_16s_24s_25_4_1_U195  |mac_muladd_8ns_16s_24s_25_4_1  |  i0 + i1 * i2|
+    |mac_muladd_8ns_16s_24s_25_4_1_U196  |mac_muladd_8ns_16s_24s_25_4_1  |  i0 + i1 * i2|
+    |mac_muladd_8ns_16s_24s_25_4_1_U197  |mac_muladd_8ns_16s_24s_25_4_1  |  i0 + i1 * i2|
+    |mac_muladd_8ns_16s_24s_25_4_1_U198  |mac_muladd_8ns_16s_24s_25_4_1  |  i0 + i1 * i2|
+    |mac_muladd_8ns_16s_24s_25_4_1_U199  |mac_muladd_8ns_16s_24s_25_4_1  |  i0 + i1 * i2|
+    |mac_muladd_8ns_16s_24s_25_4_1_U200  |mac_muladd_8ns_16s_24s_25_4_1  |  i0 + i1 * i2|
+    |mac_muladd_8ns_16s_24s_25_4_1_U202  |mac_muladd_8ns_16s_24s_25_4_1  |  i0 + i1 * i2|
+    |mac_muladd_8ns_16s_24s_25_4_1_U203  |mac_muladd_8ns_16s_24s_25_4_1  |  i0 + i1 * i2|
+    |mac_muladd_8ns_16s_24s_25_4_1_U204  |mac_muladd_8ns_16s_24s_25_4_1  |  i0 + i1 * i2|
+    |mac_muladd_8ns_16s_24s_25_4_1_U205  |mac_muladd_8ns_16s_24s_25_4_1  |  i0 + i1 * i2|
+    |mac_muladd_8ns_16s_24s_25_4_1_U206  |mac_muladd_8ns_16s_24s_25_4_1  |  i0 + i1 * i2|
+    |mac_muladd_8ns_16s_24s_25_4_1_U208  |mac_muladd_8ns_16s_24s_25_4_1  |  i0 + i1 * i2|
+    |mac_muladd_8ns_16s_24s_25_4_1_U209  |mac_muladd_8ns_16s_24s_25_4_1  |  i0 + i1 * i2|
+    |mac_muladd_8ns_16s_24s_25_4_1_U210  |mac_muladd_8ns_16s_24s_25_4_1  |  i0 + i1 * i2|
+    |mac_muladd_8ns_16s_24s_25_4_1_U211  |mac_muladd_8ns_16s_24s_25_4_1  |  i0 + i1 * i2|
+    |mac_muladd_8ns_16s_24s_25_4_1_U213  |mac_muladd_8ns_16s_24s_25_4_1  |  i0 + i1 * i2|
+    |mac_muladd_8ns_16s_24s_25_4_1_U214  |mac_muladd_8ns_16s_24s_25_4_1  |  i0 + i1 * i2|
+    |mac_muladd_8ns_16s_24s_25_4_1_U247  |mac_muladd_8ns_16s_24s_25_4_1  |  i0 + i1 * i2|
+    |mac_muladd_8ns_16s_24s_25_4_1_U249  |mac_muladd_8ns_16s_24s_25_4_1  |  i0 + i1 * i2|
+    |mac_muladd_8ns_16s_24s_25_4_1_U250  |mac_muladd_8ns_16s_24s_25_4_1  |  i0 + i1 * i2|
+    |mac_muladd_8ns_16s_24s_25_4_1_U251  |mac_muladd_8ns_16s_24s_25_4_1  |  i0 + i1 * i2|
+    |mac_muladd_8ns_16s_24s_25_4_1_U253  |mac_muladd_8ns_16s_24s_25_4_1  |  i0 + i1 * i2|
+    |mac_muladd_8ns_16s_24s_25_4_1_U254  |mac_muladd_8ns_16s_24s_25_4_1  |  i0 + i1 * i2|
+    |mac_muladd_8ns_16s_24s_25_4_1_U255  |mac_muladd_8ns_16s_24s_25_4_1  |  i0 + i1 * i2|
+    |mac_muladd_8ns_16s_24s_25_4_1_U256  |mac_muladd_8ns_16s_24s_25_4_1  |  i0 + i1 * i2|
+    |mac_muladd_8ns_16s_24s_25_4_1_U257  |mac_muladd_8ns_16s_24s_25_4_1  |  i0 + i1 * i2|
+    |mac_muladd_8ns_16s_24s_25_4_1_U259  |mac_muladd_8ns_16s_24s_25_4_1  |  i0 + i1 * i2|
+    |mac_muladd_8ns_16s_24s_25_4_1_U260  |mac_muladd_8ns_16s_24s_25_4_1  |  i0 + i1 * i2|
+    |mac_muladd_8ns_16s_24s_25_4_1_U261  |mac_muladd_8ns_16s_24s_25_4_1  |  i0 + i1 * i2|
+    |mac_muladd_8ns_16s_24s_25_4_1_U262  |mac_muladd_8ns_16s_24s_25_4_1  |  i0 + i1 * i2|
+    |mac_muladd_8ns_16s_24s_25_4_1_U263  |mac_muladd_8ns_16s_24s_25_4_1  |  i0 + i1 * i2|
+    |mac_muladd_8ns_16s_24s_25_4_1_U265  |mac_muladd_8ns_16s_24s_25_4_1  |  i0 + i1 * i2|
+    |mac_muladd_8ns_16s_24s_25_4_1_U266  |mac_muladd_8ns_16s_24s_25_4_1  |  i0 + i1 * i2|
+    |mac_muladd_8ns_16s_24s_25_4_1_U267  |mac_muladd_8ns_16s_24s_25_4_1  |  i0 + i1 * i2|
+    |mac_muladd_8ns_16s_24s_25_4_1_U268  |mac_muladd_8ns_16s_24s_25_4_1  |  i0 + i1 * i2|
+    |mac_muladd_8ns_16s_24s_25_4_1_U269  |mac_muladd_8ns_16s_24s_25_4_1  |  i0 + i1 * i2|
+    |mac_muladd_8ns_16s_24s_25_4_1_U271  |mac_muladd_8ns_16s_24s_25_4_1  |  i0 + i1 * i2|
+    |mac_muladd_8ns_16s_24s_25_4_1_U272  |mac_muladd_8ns_16s_24s_25_4_1  |  i0 + i1 * i2|
+    |mac_muladd_8ns_16s_24s_25_4_1_U273  |mac_muladd_8ns_16s_24s_25_4_1  |  i0 + i1 * i2|
+    |mac_muladd_8ns_16s_24s_25_4_1_U274  |mac_muladd_8ns_16s_24s_25_4_1  |  i0 + i1 * i2|
+    |mac_muladd_8ns_16s_24s_25_4_1_U275  |mac_muladd_8ns_16s_24s_25_4_1  |  i0 + i1 * i2|
+    |mac_muladd_8ns_16s_25s_26_4_1_U160  |mac_muladd_8ns_16s_25s_26_4_1  |  i0 + i1 * i2|
+    |mac_muladd_8ns_16s_25s_26_4_1_U161  |mac_muladd_8ns_16s_25s_26_4_1  |  i0 + i1 * i2|
+    |mac_muladd_8ns_16s_25s_26_4_1_U164  |mac_muladd_8ns_16s_25s_26_4_1  |  i0 + i1 * i2|
+    |mac_muladd_8ns_16s_25s_26_4_1_U165  |mac_muladd_8ns_16s_25s_26_4_1  |  i0 + i1 * i2|
+    |mac_muladd_8ns_16s_25s_26_4_1_U167  |mac_muladd_8ns_16s_25s_26_4_1  |  i0 + i1 * i2|
+    |mac_muladd_8ns_16s_25s_26_4_1_U168  |mac_muladd_8ns_16s_25s_26_4_1  |  i0 + i1 * i2|
+    |mac_muladd_8ns_16s_25s_26_4_1_U170  |mac_muladd_8ns_16s_25s_26_4_1  |  i0 + i1 * i2|
+    |mac_muladd_8ns_16s_25s_26_4_1_U171  |mac_muladd_8ns_16s_25s_26_4_1  |  i0 + i1 * i2|
+    |mac_muladd_8ns_16s_25s_26_4_1_U174  |mac_muladd_8ns_16s_25s_26_4_1  |  i0 + i1 * i2|
+    |mac_muladd_8ns_16s_25s_26_4_1_U176  |mac_muladd_8ns_16s_25s_26_4_1  |  i0 + i1 * i2|
+    |mac_muladd_8ns_16s_25s_26_4_1_U230  |mac_muladd_8ns_16s_25s_26_4_1  |  i0 + i1 * i2|
+    |mac_muladd_8ns_16s_25s_26_4_1_U231  |mac_muladd_8ns_16s_25s_26_4_1  |  i0 + i1 * i2|
+    |mac_muladd_8ns_16s_25s_26_4_1_U233  |mac_muladd_8ns_16s_25s_26_4_1  |  i0 + i1 * i2|
+    |mac_muladd_8ns_16s_25s_26_4_1_U234  |mac_muladd_8ns_16s_25s_26_4_1  |  i0 + i1 * i2|
+    |mac_muladd_8ns_16s_25s_26_4_1_U236  |mac_muladd_8ns_16s_25s_26_4_1  |  i0 + i1 * i2|
+    |mac_muladd_8ns_16s_25s_26_4_1_U237  |mac_muladd_8ns_16s_25s_26_4_1  |  i0 + i1 * i2|
+    |mac_muladd_8ns_16s_25s_26_4_1_U239  |mac_muladd_8ns_16s_25s_26_4_1  |  i0 + i1 * i2|
+    |mac_muladd_8ns_16s_25s_26_4_1_U240  |mac_muladd_8ns_16s_25s_26_4_1  |  i0 + i1 * i2|
+    |mac_muladd_8ns_16s_25s_26_4_1_U242  |mac_muladd_8ns_16s_25s_26_4_1  |  i0 + i1 * i2|
+    |mac_muladd_8ns_16s_25s_26_4_1_U243  |mac_muladd_8ns_16s_25s_26_4_1  |  i0 + i1 * i2|
+    |mac_muladd_8ns_16s_25s_26_4_1_U245  |mac_muladd_8ns_16s_25s_26_4_1  |  i0 + i1 * i2|
+    |mac_muladd_8ns_16s_25s_26_4_1_U246  |mac_muladd_8ns_16s_25s_26_4_1  |  i0 + i1 * i2|
+    |mac_muladd_8ns_16s_25s_26_4_1_U283  |mac_muladd_8ns_16s_25s_26_4_1  |  i0 + i1 * i2|
+    |mac_muladd_8ns_16s_25s_26_4_1_U284  |mac_muladd_8ns_16s_25s_26_4_1  |  i0 + i1 * i2|
+    |mac_muladd_8ns_16s_25s_26_4_1_U286  |mac_muladd_8ns_16s_25s_26_4_1  |  i0 + i1 * i2|
+    |mac_muladd_8ns_16s_25s_26_4_1_U287  |mac_muladd_8ns_16s_25s_26_4_1  |  i0 + i1 * i2|
+    |mac_muladd_8ns_16s_25s_26_4_1_U289  |mac_muladd_8ns_16s_25s_26_4_1  |  i0 + i1 * i2|
+    |mac_muladd_8ns_16s_25s_26_4_1_U290  |mac_muladd_8ns_16s_25s_26_4_1  |  i0 + i1 * i2|
+    |mac_muladd_8ns_16s_25s_26_4_1_U292  |mac_muladd_8ns_16s_25s_26_4_1  |  i0 + i1 * i2|
+    |mac_muladd_8ns_16s_25s_26_4_1_U293  |mac_muladd_8ns_16s_25s_26_4_1  |  i0 + i1 * i2|
+    |mac_muladd_8ns_16s_25s_26_4_1_U295  |mac_muladd_8ns_16s_25s_26_4_1  |  i0 + i1 * i2|
+    |mac_muladd_8ns_16s_25s_26_4_1_U296  |mac_muladd_8ns_16s_25s_26_4_1  |  i0 + i1 * i2|
+    |mac_muladd_8ns_16s_25s_28_4_1_U162  |mac_muladd_8ns_16s_25s_28_4_1  |  i0 + i1 * i2|
+    |mac_muladd_8ns_16s_26s_27_4_1_U163  |mac_muladd_8ns_16s_26s_27_4_1  |  i0 + i1 * i2|
+    |mac_muladd_8ns_16s_26s_27_4_1_U166  |mac_muladd_8ns_16s_26s_27_4_1  |  i0 + i1 * i2|
+    |mac_muladd_8ns_16s_26s_27_4_1_U169  |mac_muladd_8ns_16s_26s_27_4_1  |  i0 + i1 * i2|
+    |mac_muladd_8ns_16s_26s_27_4_1_U173  |mac_muladd_8ns_16s_26s_27_4_1  |  i0 + i1 * i2|
+    |mac_muladd_8ns_16s_26s_27_4_1_U224  |mac_muladd_8ns_16s_26s_27_4_1  |  i0 + i1 * i2|
+    |mac_muladd_8ns_16s_26s_27_4_1_U229  |mac_muladd_8ns_16s_26s_27_4_1  |  i0 + i1 * i2|
+    |mac_muladd_8ns_16s_26s_27_4_1_U232  |mac_muladd_8ns_16s_26s_27_4_1  |  i0 + i1 * i2|
+    |mac_muladd_8ns_16s_26s_27_4_1_U235  |mac_muladd_8ns_16s_26s_27_4_1  |  i0 + i1 * i2|
+    |mac_muladd_8ns_16s_26s_27_4_1_U238  |mac_muladd_8ns_16s_26s_27_4_1  |  i0 + i1 * i2|
+    |mac_muladd_8ns_16s_26s_27_4_1_U241  |mac_muladd_8ns_16s_26s_27_4_1  |  i0 + i1 * i2|
+    |mac_muladd_8ns_16s_26s_27_4_1_U244  |mac_muladd_8ns_16s_26s_27_4_1  |  i0 + i1 * i2|
+    |mac_muladd_8ns_16s_26s_27_4_1_U248  |mac_muladd_8ns_16s_26s_27_4_1  |  i0 + i1 * i2|
+    |mac_muladd_8ns_16s_26s_27_4_1_U285  |mac_muladd_8ns_16s_26s_27_4_1  |  i0 + i1 * i2|
+    |mac_muladd_8ns_16s_26s_27_4_1_U288  |mac_muladd_8ns_16s_26s_27_4_1  |  i0 + i1 * i2|
+    |mac_muladd_8ns_16s_26s_27_4_1_U291  |mac_muladd_8ns_16s_26s_27_4_1  |  i0 + i1 * i2|
+    |mac_muladd_8ns_16s_26s_27_4_1_U294  |mac_muladd_8ns_16s_26s_27_4_1  |  i0 + i1 * i2|
+    |mac_muladd_8ns_16s_27s_28_4_1_U225  |mac_muladd_8ns_16s_27s_28_4_1  |  i0 + i1 * i2|
+    |mac_muladd_8ns_16s_27s_28_4_1_U226  |mac_muladd_8ns_16s_27s_28_4_1  |  i0 + i1 * i2|
+    |mac_muladd_8ns_16s_27s_28_4_1_U227  |mac_muladd_8ns_16s_27s_28_4_1  |  i0 + i1 * i2|
+    |mac_muladd_8ns_16s_27s_28_4_1_U228  |mac_muladd_8ns_16s_27s_28_4_1  |  i0 + i1 * i2|
+    |mac_muladd_8ns_16s_27s_28_4_1_U277  |mac_muladd_8ns_16s_27s_28_4_1  |  i0 + i1 * i2|
+    |mac_muladd_8ns_16s_27s_28_4_1_U278  |mac_muladd_8ns_16s_27s_28_4_1  |  i0 + i1 * i2|
+    |mac_muladd_8ns_16s_27s_28_4_1_U279  |mac_muladd_8ns_16s_27s_28_4_1  |  i0 + i1 * i2|
+    |mac_muladd_8ns_16s_27s_28_4_1_U280  |mac_muladd_8ns_16s_27s_28_4_1  |  i0 + i1 * i2|
+    |mac_muladd_8ns_16s_27s_28_4_1_U281  |mac_muladd_8ns_16s_27s_28_4_1  |  i0 + i1 * i2|
+    |mac_muladd_8ns_16s_27s_28_4_1_U282  |mac_muladd_8ns_16s_27s_28_4_1  |  i0 + i1 * i2|
+    |mac_muladd_8ns_16s_27s_28_4_1_U297  |mac_muladd_8ns_16s_27s_28_4_1  |  i0 + i1 * i2|
+    |mac_muladd_8ns_16s_27s_28_4_1_U298  |mac_muladd_8ns_16s_27s_28_4_1  |  i0 + i1 * i2|
+    |mac_muladd_8ns_16s_27s_28_4_1_U299  |mac_muladd_8ns_16s_27s_28_4_1  |  i0 + i1 * i2|
+    |mac_muladd_8ns_16s_27s_28_4_1_U300  |mac_muladd_8ns_16s_27s_28_4_1  |  i0 + i1 * i2|
+    |mac_muladd_8ns_16s_27s_28_4_1_U301  |mac_muladd_8ns_16s_27s_28_4_1  |  i0 + i1 * i2|
+    |mul_mul_16s_8ns_24_4_1_U46          |mul_mul_16s_8ns_24_4_1         |       i0 * i1|
+    |mul_mul_16s_8ns_24_4_1_U52          |mul_mul_16s_8ns_24_4_1         |       i0 * i1|
+    |mul_mul_16s_8ns_24_4_1_U58          |mul_mul_16s_8ns_24_4_1         |       i0 * i1|
+    |mul_mul_16s_8ns_24_4_1_U64          |mul_mul_16s_8ns_24_4_1         |       i0 * i1|
+    |mul_mul_16s_8ns_24_4_1_U70          |mul_mul_16s_8ns_24_4_1         |       i0 * i1|
+    |mul_mul_16s_8ns_24_4_1_U76          |mul_mul_16s_8ns_24_4_1         |       i0 * i1|
+    |mul_mul_16s_8ns_24_4_1_U82          |mul_mul_16s_8ns_24_4_1         |       i0 * i1|
+    |mul_mul_16s_8ns_24_4_1_U88          |mul_mul_16s_8ns_24_4_1         |       i0 * i1|
+    |mul_mul_8ns_16s_24_4_1_U47          |mul_mul_8ns_16s_24_4_1         |       i0 * i1|
+    |mul_mul_8ns_16s_24_4_1_U48          |mul_mul_8ns_16s_24_4_1         |       i0 * i1|
+    |mul_mul_8ns_16s_24_4_1_U49          |mul_mul_8ns_16s_24_4_1         |       i0 * i1|
+    |mul_mul_8ns_16s_24_4_1_U50          |mul_mul_8ns_16s_24_4_1         |       i0 * i1|
+    |mul_mul_8ns_16s_24_4_1_U51          |mul_mul_8ns_16s_24_4_1         |       i0 * i1|
+    |mul_mul_8ns_16s_24_4_1_U53          |mul_mul_8ns_16s_24_4_1         |       i0 * i1|
+    |mul_mul_8ns_16s_24_4_1_U54          |mul_mul_8ns_16s_24_4_1         |       i0 * i1|
+    |mul_mul_8ns_16s_24_4_1_U55          |mul_mul_8ns_16s_24_4_1         |       i0 * i1|
+    |mul_mul_8ns_16s_24_4_1_U56          |mul_mul_8ns_16s_24_4_1         |       i0 * i1|
+    |mul_mul_8ns_16s_24_4_1_U57          |mul_mul_8ns_16s_24_4_1         |       i0 * i1|
+    |mul_mul_8ns_16s_24_4_1_U59          |mul_mul_8ns_16s_24_4_1         |       i0 * i1|
+    |mul_mul_8ns_16s_24_4_1_U60          |mul_mul_8ns_16s_24_4_1         |       i0 * i1|
+    |mul_mul_8ns_16s_24_4_1_U61          |mul_mul_8ns_16s_24_4_1         |       i0 * i1|
+    |mul_mul_8ns_16s_24_4_1_U62          |mul_mul_8ns_16s_24_4_1         |       i0 * i1|
+    |mul_mul_8ns_16s_24_4_1_U63          |mul_mul_8ns_16s_24_4_1         |       i0 * i1|
+    |mul_mul_8ns_16s_24_4_1_U65          |mul_mul_8ns_16s_24_4_1         |       i0 * i1|
+    |mul_mul_8ns_16s_24_4_1_U66          |mul_mul_8ns_16s_24_4_1         |       i0 * i1|
+    |mul_mul_8ns_16s_24_4_1_U67          |mul_mul_8ns_16s_24_4_1         |       i0 * i1|
+    |mul_mul_8ns_16s_24_4_1_U68          |mul_mul_8ns_16s_24_4_1         |       i0 * i1|
+    |mul_mul_8ns_16s_24_4_1_U69          |mul_mul_8ns_16s_24_4_1         |       i0 * i1|
+    |mul_mul_8ns_16s_24_4_1_U71          |mul_mul_8ns_16s_24_4_1         |       i0 * i1|
+    |mul_mul_8ns_16s_24_4_1_U72          |mul_mul_8ns_16s_24_4_1         |       i0 * i1|
+    |mul_mul_8ns_16s_24_4_1_U73          |mul_mul_8ns_16s_24_4_1         |       i0 * i1|
+    |mul_mul_8ns_16s_24_4_1_U74          |mul_mul_8ns_16s_24_4_1         |       i0 * i1|
+    |mul_mul_8ns_16s_24_4_1_U75          |mul_mul_8ns_16s_24_4_1         |       i0 * i1|
+    |mul_mul_8ns_16s_24_4_1_U77          |mul_mul_8ns_16s_24_4_1         |       i0 * i1|
+    |mul_mul_8ns_16s_24_4_1_U78          |mul_mul_8ns_16s_24_4_1         |       i0 * i1|
+    |mul_mul_8ns_16s_24_4_1_U79          |mul_mul_8ns_16s_24_4_1         |       i0 * i1|
+    |mul_mul_8ns_16s_24_4_1_U80          |mul_mul_8ns_16s_24_4_1         |       i0 * i1|
+    |mul_mul_8ns_16s_24_4_1_U81          |mul_mul_8ns_16s_24_4_1         |       i0 * i1|
+    |mul_mul_8ns_16s_24_4_1_U83          |mul_mul_8ns_16s_24_4_1         |       i0 * i1|
+    |mul_mul_8ns_16s_24_4_1_U84          |mul_mul_8ns_16s_24_4_1         |       i0 * i1|
+    |mul_mul_8ns_16s_24_4_1_U85          |mul_mul_8ns_16s_24_4_1         |       i0 * i1|
+    |mul_mul_8ns_16s_24_4_1_U86          |mul_mul_8ns_16s_24_4_1         |       i0 * i1|
+    |mul_mul_8ns_16s_24_4_1_U87          |mul_mul_8ns_16s_24_4_1         |       i0 * i1|
+    |mul_mul_8ns_16s_24_4_1_U89          |mul_mul_8ns_16s_24_4_1         |       i0 * i1|
+    |mul_mul_8ns_16s_24_4_1_U90          |mul_mul_8ns_16s_24_4_1         |       i0 * i1|
+    |mul_mul_8ns_16s_24_4_1_U91          |mul_mul_8ns_16s_24_4_1         |       i0 * i1|
+    |mul_mul_8ns_16s_24_4_1_U92          |mul_mul_8ns_16s_24_4_1         |       i0 * i1|
+    |mul_mul_8ns_16s_24_4_1_U93          |mul_mul_8ns_16s_24_4_1         |       i0 * i1|
+    |mul_mul_8ns_16s_24_4_1_U94          |mul_mul_8ns_16s_24_4_1         |       i0 * i1|
+    |mul_mul_8ns_16s_24_4_1_U95          |mul_mul_8ns_16s_24_4_1         |       i0 * i1|
+    |mul_mul_8ns_16s_24_4_1_U96          |mul_mul_8ns_16s_24_4_1         |       i0 * i1|
+    |mul_mul_8ns_16s_24_4_1_U97          |mul_mul_8ns_16s_24_4_1         |       i0 * i1|
+    |mul_mul_8ns_16s_24_4_1_U98          |mul_mul_8ns_16s_24_4_1         |       i0 * i1|
+    |mul_mul_8ns_16s_24_4_1_U99          |mul_mul_8ns_16s_24_4_1         |       i0 * i1|
+    |mul_mul_8ns_16s_24_4_1_U100         |mul_mul_8ns_16s_24_4_1         |       i0 * i1|
+    |mul_mul_8ns_16s_24_4_1_U101         |mul_mul_8ns_16s_24_4_1         |       i0 * i1|
+    |mul_mul_8ns_16s_24_4_1_U102         |mul_mul_8ns_16s_24_4_1         |       i0 * i1|
+    |mul_mul_8ns_16s_24_4_1_U103         |mul_mul_8ns_16s_24_4_1         |       i0 * i1|
+    |mul_mul_8ns_16s_24_4_1_U104         |mul_mul_8ns_16s_24_4_1         |       i0 * i1|
+    |mul_mul_8ns_16s_24_4_1_U132         |mul_mul_8ns_16s_24_4_1         |       i0 * i1|
+    |mul_mul_8ns_16s_24_4_1_U133         |mul_mul_8ns_16s_24_4_1         |       i0 * i1|
+    |mul_mul_8ns_16s_24_4_1_U134         |mul_mul_8ns_16s_24_4_1         |       i0 * i1|
+    |mul_mul_8ns_16s_24_4_1_U135         |mul_mul_8ns_16s_24_4_1         |       i0 * i1|
+    |mul_mul_8ns_16s_24_4_1_U136         |mul_mul_8ns_16s_24_4_1         |       i0 * i1|
+    |mul_mul_8ns_16s_24_4_1_U137         |mul_mul_8ns_16s_24_4_1         |       i0 * i1|
+    |mul_mul_8ns_16s_24_4_1_U138         |mul_mul_8ns_16s_24_4_1         |       i0 * i1|
+    |mul_mul_8ns_16s_24_4_1_U139         |mul_mul_8ns_16s_24_4_1         |       i0 * i1|
+    |mul_mul_8ns_16s_24_4_1_U140         |mul_mul_8ns_16s_24_4_1         |       i0 * i1|
+    |mul_mul_8ns_16s_24_4_1_U141         |mul_mul_8ns_16s_24_4_1         |       i0 * i1|
+    |mul_mul_8ns_16s_24_4_1_U142         |mul_mul_8ns_16s_24_4_1         |       i0 * i1|
+    |mul_mul_8ns_16s_24_4_1_U143         |mul_mul_8ns_16s_24_4_1         |       i0 * i1|
+    |mul_mul_8ns_16s_24_4_1_U144         |mul_mul_8ns_16s_24_4_1         |       i0 * i1|
+    |mul_mul_8ns_16s_24_4_1_U145         |mul_mul_8ns_16s_24_4_1         |       i0 * i1|
+    |mul_mul_8ns_16s_24_4_1_U146         |mul_mul_8ns_16s_24_4_1         |       i0 * i1|
+    |mul_mul_8ns_16s_24_4_1_U147         |mul_mul_8ns_16s_24_4_1         |       i0 * i1|
+    |mul_mul_8ns_16s_24_4_1_U148         |mul_mul_8ns_16s_24_4_1         |       i0 * i1|
+    |mul_mul_8ns_16s_24_4_1_U149         |mul_mul_8ns_16s_24_4_1         |       i0 * i1|
+    |mul_mul_8ns_16s_24_4_1_U150         |mul_mul_8ns_16s_24_4_1         |       i0 * i1|
+    |mul_mul_8ns_16s_24_4_1_U151         |mul_mul_8ns_16s_24_4_1         |       i0 * i1|
+    |mul_mul_8ns_16s_24_4_1_U152         |mul_mul_8ns_16s_24_4_1         |       i0 * i1|
+    |mul_mul_8ns_16s_24_4_1_U153         |mul_mul_8ns_16s_24_4_1         |       i0 * i1|
+    |mul_mul_8ns_16s_24_4_1_U154         |mul_mul_8ns_16s_24_4_1         |       i0 * i1|
+    |mul_mul_8ns_16s_24_4_1_U155         |mul_mul_8ns_16s_24_4_1         |       i0 * i1|
+    |mul_mul_8ns_16s_24_4_1_U156         |mul_mul_8ns_16s_24_4_1         |       i0 * i1|
+    |mul_mul_8ns_16s_24_4_1_U157         |mul_mul_8ns_16s_24_4_1         |       i0 * i1|
+    |mul_mul_8ns_16s_24_4_1_U158         |mul_mul_8ns_16s_24_4_1         |       i0 * i1|
+    |mul_mul_8ns_16s_24_4_1_U159         |mul_mul_8ns_16s_24_4_1         |       i0 * i1|
+    |mul_mul_8ns_16s_24_4_1_U215         |mul_mul_8ns_16s_24_4_1         |       i0 * i1|
+    |mul_mul_8ns_16s_24_4_1_U216         |mul_mul_8ns_16s_24_4_1         |       i0 * i1|
+    |mul_mul_8ns_16s_24_4_1_U217         |mul_mul_8ns_16s_24_4_1         |       i0 * i1|
+    |mul_mul_8ns_16s_24_4_1_U218         |mul_mul_8ns_16s_24_4_1         |       i0 * i1|
+    |mul_mul_8ns_16s_24_4_1_U219         |mul_mul_8ns_16s_24_4_1         |       i0 * i1|
+    |mul_mul_8ns_16s_24_4_1_U220         |mul_mul_8ns_16s_24_4_1         |       i0 * i1|
+    |mul_mul_8ns_16s_24_4_1_U221         |mul_mul_8ns_16s_24_4_1         |       i0 * i1|
+    |mul_mul_8ns_16s_24_4_1_U222         |mul_mul_8ns_16s_24_4_1         |       i0 * i1|
+    |mul_mul_8ns_16s_24_4_1_U223         |mul_mul_8ns_16s_24_4_1         |       i0 * i1|
+    +------------------------------------+-------------------------------+--------------+
+
+    * Memory: 
+    N/A
+
+    * FIFO: 
+    N/A
+
+    * Expression: 
+    +----------------------------------+----------+----+---+-----+------------+------------+
+    |           Variable Name          | Operation| DSP| FF| LUT | Bitwidth P0| Bitwidth P1|
+    +----------------------------------+----------+----+---+-----+------------+------------+
+    |add_ln1273_1_fu_1200_p2           |         +|   0|  0|   18|          11|          11|
+    |add_ln1273_fu_1186_p2             |         +|   0|  0|   16|           7|           7|
+    |add_ln48_2_fu_889_p2              |         +|   0|  0|   21|          14|           1|
+    |add_ln48_fu_1008_p2               |         +|   0|  0|    9|           2|           1|
+    |add_ln50_1_fu_1385_p2             |         +|   0|  0|   21|          14|           1|
+    |add_ln50_fu_1053_p2               |         +|   0|  0|   12|           5|           1|
+    |add_ln52_1_fu_1373_p2             |         +|   0|  0|   16|           9|           1|
+    |add_ln52_fu_1212_p2               |         +|   0|  0|   12|           5|           2|
+    |add_ln54_1_fu_1368_p2             |         +|   0|  0|   12|           5|           1|
+    |add_ln54_fu_1363_p2               |         +|   0|  0|   15|           8|           4|
+    |add_ln76_fu_1269_p2               |         +|   0|  0|   18|           9|           9|
+    |add_ln813_100_fu_4092_p2          |         +|   0|  0|   34|          27|          27|
+    |add_ln813_103_fu_4445_p2          |         +|   0|  0|   34|          27|          27|
+    |add_ln813_109_fu_4631_p2          |         +|   0|  0|   28|          28|          28|
+    |add_ln813_114_fu_4154_p2          |         +|   0|  0|   33|          26|          26|
+    |add_ln813_115_fu_4436_p2          |         +|   0|  0|   34|          27|          27|
+    |add_ln813_118_fu_4468_p2          |         +|   0|  0|   34|          27|          27|
+    |add_ln813_124_fu_4648_p2          |         +|   0|  0|   28|          28|          28|
+    |add_ln813_129_fu_4183_p2          |         +|   0|  0|   33|          26|          26|
+    |add_ln813_130_fu_4456_p2          |         +|   0|  0|   34|          27|          27|
+    |add_ln813_133_fu_4488_p2          |         +|   0|  0|   34|          27|          27|
+    |add_ln813_139_fu_4775_p2          |         +|   0|  0|   28|          28|          28|
+    |add_ln813_13_fu_4349_p2           |         +|   0|  0|   34|          27|          27|
+    |add_ln813_144_fu_4205_p2          |         +|   0|  0|   33|          26|          26|
+    |add_ln813_145_fu_4479_p2          |         +|   0|  0|   34|          27|          27|
+    |add_ln813_147_fu_4702_p2          |         +|   0|  0|   39|          32|          32|
+    |add_ln813_148_fu_4508_p2          |         +|   0|  0|   34|          27|          27|
+    |add_ln813_149_fu_4981_p2          |         +|   0|  0|   39|          32|          32|
+    |add_ln813_150_fu_5199_p2          |         +|   0|  0|   39|          32|          32|
+    |add_ln813_151_fu_5274_p2          |         +|   0|  0|   39|          32|          32|
+    |add_ln813_152_fu_5418_p2          |         +|   0|  0|   39|          32|          32|
+    |add_ln813_153_fu_5477_p2          |         +|   0|  0|   39|          32|          32|
+    |add_ln813_154_fu_5536_p2          |         +|   0|  0|   39|          32|          32|
+    |add_ln813_155_fu_5558_p2          |         +|   0|  0|   39|          32|          32|
+    |add_ln813_159_fu_4230_p2          |         +|   0|  0|   33|          26|          26|
+    |add_ln813_163_fu_4528_p2          |         +|   0|  0|   34|          27|          27|
+    |add_ln813_165_fu_4710_p2          |         +|   0|  0|   28|          28|          28|
+    |add_ln813_169_fu_4499_p2          |         +|   0|  0|   34|          27|          27|
+    |add_ln813_174_fu_4264_p2          |         +|   0|  0|   33|          26|          26|
+    |add_ln813_178_fu_4826_p2          |         +|   0|  0|   34|          27|          27|
+    |add_ln813_180_fu_4792_p2          |         +|   0|  0|   28|          28|          28|
+    |add_ln813_184_fu_4519_p2          |         +|   0|  0|   34|          27|          27|
+    |add_ln813_189_fu_4551_p2          |         +|   0|  0|   33|          26|          26|
+    |add_ln813_193_fu_4846_p2          |         +|   0|  0|   34|          27|          27|
+    |add_ln813_195_fu_4809_p2          |         +|   0|  0|   28|          28|          28|
+    |add_ln813_199_fu_4539_p2          |         +|   0|  0|   34|          27|          27|
+    |add_ln813_204_fu_4563_p2          |         +|   0|  0|   33|          26|          26|
+    |add_ln813_208_fu_4866_p2          |         +|   0|  0|   34|          27|          27|
+    |add_ln813_210_fu_5301_p2          |         +|   0|  0|   28|          28|          28|
+    |add_ln813_214_fu_4837_p2          |         +|   0|  0|   34|          27|          27|
+    |add_ln813_219_fu_4575_p2          |         +|   0|  0|   33|          26|          26|
+    |add_ln813_223_fu_4886_p2          |         +|   0|  0|   34|          27|          27|
+    |add_ln813_225_fu_5318_p2          |         +|   0|  0|   28|          28|          28|
+    |add_ln813_229_fu_4857_p2          |         +|   0|  0|   34|          27|          27|
+    |add_ln813_234_fu_4587_p2          |         +|   0|  0|   33|          26|          26|
+    |add_ln813_238_fu_4906_p2          |         +|   0|  0|   34|          27|          27|
+    |add_ln813_240_fu_5335_p2          |         +|   0|  0|   28|          28|          28|
+    |add_ln813_244_fu_4877_p2          |         +|   0|  0|   34|          27|          27|
+    |add_ln813_24_fu_3785_p2           |         +|   0|  0|   33|          26|          26|
+    |add_ln813_252_fu_5352_p2          |         +|   0|  0|   28|          28|          28|
+    |add_ln813_255_fu_5120_p2          |         +|   0|  0|   39|          32|          32|
+    |add_ln813_256_fu_5771_p2          |         +|   0|  0|   39|          32|          32|
+    |add_ln813_257_fu_5805_p2          |         +|   0|  0|   39|          32|          32|
+    |add_ln813_258_fu_5891_p2          |         +|   0|  0|   39|          32|          32|
+    |add_ln813_259_fu_5951_p2          |         +|   0|  0|   39|          32|          32|
+    |add_ln813_260_fu_6010_p2          |         +|   0|  0|   39|          32|          32|
+    |add_ln813_261_fu_6069_p2          |         +|   0|  0|   39|          32|          32|
+    |add_ln813_262_fu_6091_p2          |         +|   0|  0|   39|          32|          32|
+    |add_ln813_264_fu_4897_p2          |         +|   0|  0|   34|          27|          27|
+    |add_ln813_272_fu_5369_p2          |         +|   0|  0|   28|          28|          28|
+    |add_ln813_276_fu_4917_p2          |         +|   0|  0|   34|          27|          27|
+    |add_ln813_28_fu_4005_p2           |         +|   0|  0|   34|          27|          27|
+    |add_ln813_34_fu_4599_p2           |         +|   0|  0|   28|          28|          28|
+    |add_ln813_39_fu_3807_p2           |         +|   0|  0|   33|          26|          26|
+    |add_ln813_40_fu_3996_p2           |         +|   0|  0|   34|          27|          27|
+    |add_ln813_43_fu_4029_p2           |         +|   0|  0|   34|          27|          27|
+    |add_ln813_49_fu_4357_p2           |         +|   0|  0|   28|          28|          28|
+    |add_ln813_54_fu_3832_p2           |         +|   0|  0|   33|          26|          26|
+    |add_ln813_55_fu_4020_p2           |         +|   0|  0|   34|          27|          27|
+    |add_ln813_58_fu_4053_p2           |         +|   0|  0|   34|          27|          27|
+    |add_ln813_64_fu_4374_p2           |         +|   0|  0|   28|          28|          28|
+    |add_ln813_69_fu_3860_p2           |         +|   0|  0|   33|          26|          26|
+    |add_ln813_70_fu_4044_p2           |         +|   0|  0|   34|          27|          27|
+    |add_ln813_73_fu_4077_p2           |         +|   0|  0|   34|          27|          27|
+    |add_ln813_79_fu_4391_p2           |         +|   0|  0|   28|          28|          28|
+    |add_ln813_84_fu_4107_p2           |         +|   0|  0|   33|          26|          26|
+    |add_ln813_85_fu_4068_p2           |         +|   0|  0|   34|          27|          27|
+    |add_ln813_88_fu_4425_p2           |         +|   0|  0|   34|          27|          27|
+    |add_ln813_94_fu_4408_p2           |         +|   0|  0|   28|          28|          28|
+    |add_ln813_99_fu_4132_p2           |         +|   0|  0|   33|          26|          26|
+    |add_ln813_9_fu_3764_p2            |         +|   0|  0|   33|          26|          26|
+    |rhs_10_fu_4817_p2                 |         +|   0|  0|   28|          28|          28|
+    |rhs_11_fu_5309_p2                 |         +|   0|  0|   28|          28|          28|
+    |rhs_12_fu_5326_p2                 |         +|   0|  0|   28|          28|          28|
+    |rhs_13_fu_5343_p2                 |         +|   0|  0|   28|          28|          28|
+    |rhs_14_fu_5360_p2                 |         +|   0|  0|   28|          28|          28|
+    |rhs_15_fu_5377_p2                 |         +|   0|  0|   28|          28|          28|
+    |rhs_1_fu_4365_p2                  |         +|   0|  0|   28|          28|          28|
+    |rhs_2_fu_4382_p2                  |         +|   0|  0|   28|          28|          28|
+    |rhs_3_fu_4399_p2                  |         +|   0|  0|   28|          28|          28|
+    |rhs_4_fu_4416_p2                  |         +|   0|  0|   28|          28|          28|
+    |rhs_5_fu_4639_p2                  |         +|   0|  0|   28|          28|          28|
+    |rhs_6_fu_4656_p2                  |         +|   0|  0|   28|          28|          28|
+    |rhs_7_fu_4783_p2                  |         +|   0|  0|   28|          28|          28|
+    |rhs_8_fu_4718_p2                  |         +|   0|  0|   28|          28|          28|
+    |rhs_9_fu_4800_p2                  |         +|   0|  0|   28|          28|          28|
+    |rhs_fu_4604_p2                    |         +|   0|  0|   28|          28|          28|
+    |sub_ln1273_fu_1180_p2             |         -|   0|  0|   16|           7|           7|
+    |sub_ln1420_10_fu_5811_p2          |         -|   0|  0|   35|           1|          28|
+    |sub_ln1420_11_fu_5911_p2          |         -|   0|  0|   35|           1|          28|
+    |sub_ln1420_12_fu_5970_p2          |         -|   0|  0|   35|           1|          28|
+    |sub_ln1420_13_fu_6029_p2          |         -|   0|  0|   35|           1|          28|
+    |sub_ln1420_1_fu_4946_p2           |         -|   0|  0|   35|           1|          28|
+    |sub_ln1420_2_fu_4987_p2           |         -|   0|  0|   35|           1|          28|
+    |sub_ln1420_3_fu_5219_p2           |         -|   0|  0|   35|           1|          28|
+    |sub_ln1420_4_fu_5293_p2           |         -|   0|  0|   35|           1|          28|
+    |sub_ln1420_5_fu_5437_p2           |         -|   0|  0|   35|           1|          28|
+    |sub_ln1420_6_fu_5496_p2           |         -|   0|  0|   35|           1|          28|
+    |sub_ln1420_7_fu_5095_p2           |         -|   0|  0|   35|           1|          28|
+    |sub_ln1420_8_fu_5620_p2           |         -|   0|  0|   35|           1|          28|
+    |sub_ln1420_9_fu_5790_p2           |         -|   0|  0|   35|           1|          28|
+    |sub_ln1420_fu_4616_p2             |         -|   0|  0|   35|           1|          28|
+    |sub_ln76_fu_1254_p2               |         -|   0|  0|   18|           9|           9|
+    |and_ln48_1_fu_922_p2              |       and|   0|  0|    2|           1|           1|
+    |and_ln48_fu_940_p2                |       and|   0|  0|    2|           1|           1|
+    |and_ln50_fu_946_p2                |       and|   0|  0|    2|           1|           1|
+    |ap_block_pp0_stage0_11001         |       and|   0|  0|    2|           1|           1|
+    |ap_block_state3_pp0_stage2_iter0  |       and|   0|  0|    2|           1|           1|
+    |ap_condition_241                  |       and|   0|  0|    2|           1|           1|
+    |ap_condition_6562                 |       and|   0|  0|    2|           1|           1|
+    |ap_condition_6565                 |       and|   0|  0|    2|           1|           1|
+    |ap_predicate_op129_read_state3    |       and|   0|  0|    2|           1|           1|
+    |empty_226_fu_989_p2               |      icmp|   0|  0|    9|           4|           1|
+    |icmp_ln1420_10_fu_5867_p2         |      icmp|   0|  0|   20|          32|          32|
+    |icmp_ln1420_11_fu_5929_p2         |      icmp|   0|  0|   20|          32|          32|
+    |icmp_ln1420_12_fu_5988_p2         |      icmp|   0|  0|   20|          32|          32|
+    |icmp_ln1420_13_fu_6047_p2         |      icmp|   0|  0|   20|          32|          32|
+    |icmp_ln1420_1_fu_4955_p2          |      icmp|   0|  0|   20|          32|          32|
+    |icmp_ln1420_2_fu_5175_p2          |      icmp|   0|  0|   20|          32|          32|
+    |icmp_ln1420_3_fu_5252_p2          |      icmp|   0|  0|   20|          32|          32|
+    |icmp_ln1420_4_fu_5396_p2          |      icmp|   0|  0|   20|          32|          32|
+    |icmp_ln1420_5_fu_5455_p2          |      icmp|   0|  0|   20|          32|          32|
+    |icmp_ln1420_6_fu_5514_p2          |      icmp|   0|  0|   20|          32|          32|
+    |icmp_ln1420_7_fu_5104_p2          |      icmp|   0|  0|   20|          32|          32|
+    |icmp_ln1420_8_fu_5750_p2          |      icmp|   0|  0|   20|          32|          32|
+    |icmp_ln1420_9_fu_5799_p2          |      icmp|   0|  0|   20|          32|          32|
+    |icmp_ln1420_fu_4668_p2            |      icmp|   0|  0|   20|          32|          32|
+    |icmp_ln48_fu_883_p2               |      icmp|   0|  0|   12|          14|          13|
+    |icmp_ln50_fu_898_p2               |      icmp|   0|  0|   12|          14|          13|
+    |icmp_ln52_fu_916_p2               |      icmp|   0|  0|   11|           9|           9|
+    |icmp_ln54_fu_910_p2               |      icmp|   0|  0|    9|           5|           5|
+    |icmp_ln58_fu_1147_p2              |      icmp|   0|  0|    9|           5|           1|
+    |p_mid116_fu_1110_p2               |      icmp|   0|  0|    9|           4|           1|
+    |p_mid150_fu_1040_p2               |      icmp|   0|  0|    8|           3|           1|
+    |ap_block_pp0_stage2_11001         |        or|   0|  0|    2|           1|           1|
+    |empty_225_fu_965_p2               |        or|   0|  0|    2|           2|           2|
+    |or_ln50_1_fu_934_p2               |        or|   0|  0|    2|           1|           1|
+    |or_ln50_fu_1059_p2                |        or|   0|  0|    2|           1|           1|
+    |or_ln52_1_fu_1127_p2              |        or|   0|  0|    2|           1|           1|
+    |or_ln52_fu_1123_p2                |        or|   0|  0|    2|           1|           1|
+    |p_mid114_fu_1086_p2               |        or|   0|  0|    2|           2|           2|
+    |select_ln1420_10_fu_5943_p3       |    select|   0|  0|  170|           1|         192|
+    |select_ln1420_11_fu_6002_p3       |    select|   0|  0|  192|           1|         224|
+    |select_ln1420_12_fu_6061_p3       |    select|   0|  0|  208|           1|         256|
+    |select_ln1420_1_fu_5191_p3        |    select|   0|  0|  107|           1|         128|
+    |select_ln1420_2_fu_5266_p3        |    select|   0|  0|  136|           1|         160|
+    |select_ln1420_3_fu_5410_p3        |    select|   0|  0|  170|           1|         192|
+    |select_ln1420_4_fu_5469_p3        |    select|   0|  0|  192|           1|         224|
+    |select_ln1420_5_fu_5528_p3        |    select|   0|  0|  208|           1|         256|
+    |select_ln1420_6_fu_5593_p3        |    select|   0|  0|  505|           1|         512|
+    |select_ln1420_7_fu_5763_p3        |    select|   0|  0|   91|           1|          96|
+    |select_ln1420_8_fu_5835_p3        |    select|   0|  0|  107|           1|         128|
+    |select_ln1420_9_fu_5883_p3        |    select|   0|  0|  136|           1|         160|
+    |select_ln1420_fu_5143_p3          |    select|   0|  0|   91|           1|          96|
+    |select_ln48_1_fu_1021_p3          |    select|   0|  0|    2|           1|           2|
+    |select_ln48_2_fu_1046_p3          |    select|   0|  0|    2|           1|           1|
+    |select_ln48_fu_1014_p3            |    select|   0|  0|    5|           1|           1|
+    |select_ln50_1_fu_1071_p3          |    select|   0|  0|    5|           1|           5|
+    |select_ln50_2_fu_1116_p3          |    select|   0|  0|    2|           1|           1|
+    |select_ln50_3_fu_1206_p3          |    select|   0|  0|    4|           1|           1|
+    |select_ln50_4_fu_1390_p3          |    select|   0|  0|   14|           1|           1|
+    |select_ln50_fu_1063_p3            |    select|   0|  0|    5|           1|           1|
+    |select_ln52_1_fu_1139_p3          |    select|   0|  0|    8|           1|           1|
+    |select_ln52_2_fu_1227_p3          |    select|   0|  0|    4|           1|           4|
+    |select_ln52_3_fu_1260_p3          |    select|   0|  0|    5|           1|           5|
+    |select_ln52_4_fu_1378_p3          |    select|   0|  0|    9|           1|           1|
+    |select_ln52_fu_1132_p3            |    select|   0|  0|    5|           1|           1|
+    |ap_enable_pp0                     |       xor|   0|  0|    2|           1|           2|
+    |xor_ln48_fu_904_p2                |       xor|   0|  0|    2|           1|           2|
+    |xor_ln50_fu_928_p2                |       xor|   0|  0|    2|           1|           2|
+    +----------------------------------+----------+----+---+-----+------------+------------+
+    |Total                             |          |   0|  0| 6610|        3360|        6300|
+    +----------------------------------+----------+----+---+-----+------------+------------+
+
+    * Multiplexer: 
+    +--------------------------------------------------+----+-----------+-----+-----------+
+    |                       Name                       | LUT| Input Size| Bits| Total Bits|
+    +--------------------------------------------------+----+-----------+-----+-----------+
+    |ap_NS_fsm                                         |  20|          4|    1|          4|
+    |ap_condition_exit_pp0_iter0_stage2_pp0_iter1_reg  |   9|          2|    1|          2|
+    |ap_condition_exit_pp0_iter0_stage2_pp0_iter2_reg  |   9|          2|    1|          2|
+    |ap_condition_exit_pp0_iter0_stage2_pp0_iter3_reg  |   9|          2|    1|          2|
+    |ap_condition_exit_pp0_iter0_stage2_pp0_iter4_reg  |   9|          2|    1|          2|
+    |ap_condition_exit_pp0_iter0_stage2_pp0_iter5_reg  |   9|          2|    1|          2|
+    |ap_condition_exit_pp0_iter0_stage2_pp0_iter6_reg  |   9|          2|    1|          2|
+    |ap_done_int                                       |   9|          2|    1|          2|
+    |ap_enable_reg_pp0_iter0                           |   9|          2|    1|          2|
+    |ap_enable_reg_pp0_iter1                           |   9|          2|    1|          2|
+    |ap_enable_reg_pp0_iter8                           |   9|          2|    1|          2|
+    |ap_loop_exit_ready_pp0_iter1_reg                  |   9|          2|    1|          2|
+    |ap_loop_exit_ready_pp0_iter2_reg                  |   9|          2|    1|          2|
+    |ap_loop_exit_ready_pp0_iter3_reg                  |   9|          2|    1|          2|
+    |ap_loop_exit_ready_pp0_iter4_reg                  |   9|          2|    1|          2|
+    |ap_loop_exit_ready_pp0_iter5_reg                  |   9|          2|    1|          2|
+    |ap_loop_exit_ready_pp0_iter6_reg                  |   9|          2|    1|          2|
+    |ap_loop_exit_ready_pp0_iter7_reg                  |   9|          2|    1|          2|
+    |ap_sig_allocacmp_channel_2                        |   9|          2|    2|          4|
+    |ap_sig_allocacmp_dim_block_load                   |   9|          2|    5|         10|
+    |ap_sig_allocacmp_dim_load                         |   9|          2|    8|         16|
+    |ap_sig_allocacmp_indvar_flatten24_load            |   9|          2|   14|         28|
+    |ap_sig_allocacmp_indvar_flatten64_load            |   9|          2|   14|         28|
+    |ap_sig_allocacmp_indvar_flatten_load              |   9|          2|    9|         18|
+    |ap_sig_allocacmp_patch_x_base_2                   |   9|          2|    5|         10|
+    |ap_sig_allocacmp_y_offset_2                       |   9|          2|    5|         10|
+    |channel_fu_774                                    |   9|          2|    2|          4|
+    |dim_block_fu_754                                  |   9|          2|    5|         10|
+    |dim_fu_750                                        |   9|          2|    8|         16|
+    |image_stream_blk_n                                |   9|          2|    1|          2|
+    |indvar_flatten24_fu_770                           |   9|          2|   14|         28|
+    |indvar_flatten64_fu_778                           |   9|          2|   14|         28|
+    |indvar_flatten_fu_762                             |   9|          2|    9|         18|
+    |patch_x_base_fu_758                               |   9|          2|    5|         10|
+    |patches_address0                                  |  20|          4|    9|         36|
+    |patches_address1                                  |  14|          3|    9|         27|
+    |patches_d0                                        |  20|          4|  512|       2048|
+    |y_offset_fu_766                                   |   9|          2|    5|         10|
+    +--------------------------------------------------+----+-----------+-----+-----------+
+    |Total                                             | 380|         83|  673|       2399|
+    +--------------------------------------------------+----+-----------+-----+-----------+
+
+    * Register: 
+    +--------------------------------------------------+-----+----+-----+-----------+
+    |                       Name                       |  FF | LUT| Bits| Const Bits|
+    +--------------------------------------------------+-----+----+-----+-----------+
+    |add_ln1273_1_reg_8052                             |   11|   0|   11|          0|
+    |add_ln48_2_reg_7971                               |   14|   0|   14|          0|
+    |add_ln813_100_reg_10455                           |   27|   0|   27|          0|
+    |add_ln813_103_reg_10830                           |   27|   0|   27|          0|
+    |add_ln813_108_reg_10476                           |   25|   0|   25|          0|
+    |add_ln813_110_reg_10481                           |   25|   0|   25|          0|
+    |add_ln813_115_reg_10825                           |   27|   0|   27|          0|
+    |add_ln813_118_reg_10846                           |   27|   0|   27|          0|
+    |add_ln813_123_reg_10507                           |   25|   0|   25|          0|
+    |add_ln813_125_reg_10512                           |   25|   0|   25|          0|
+    |add_ln813_130_reg_10835                           |   27|   0|   27|          0|
+    |add_ln813_133_reg_10856                           |   27|   0|   27|          0|
+    |add_ln813_138_reg_10532                           |   25|   0|   25|          0|
+    |add_ln813_138_reg_10532_pp0_iter3_reg             |   25|   0|   25|          0|
+    |add_ln813_13_reg_10791                            |   27|   0|   27|          0|
+    |add_ln813_140_reg_10537                           |   25|   0|   25|          0|
+    |add_ln813_145_reg_10851                           |   27|   0|   27|          0|
+    |add_ln813_147_reg_11061                           |   32|   0|   32|          0|
+    |add_ln813_148_reg_10866                           |   27|   0|   27|          0|
+    |add_ln813_149_reg_11245                           |   32|   0|   32|          0|
+    |add_ln813_150_reg_11317                           |   32|   0|   32|          0|
+    |add_ln813_151_reg_11365                           |   32|   0|   32|          0|
+    |add_ln813_152_reg_11417                           |   32|   0|   32|          0|
+    |add_ln813_153_reg_11440                           |   32|   0|   32|          0|
+    |add_ln813_154_reg_11463                           |   32|   0|   32|          0|
+    |add_ln813_163_reg_10876                           |   27|   0|   27|          0|
+    |add_ln813_164_reg_10581                           |   25|   0|   25|          0|
+    |add_ln813_166_reg_10586                           |   25|   0|   25|          0|
+    |add_ln813_169_reg_10861                           |   27|   0|   27|          0|
+    |add_ln813_178_reg_11170                           |   27|   0|   27|          0|
+    |add_ln813_179_reg_10606                           |   25|   0|   25|          0|
+    |add_ln813_179_reg_10606_pp0_iter3_reg             |   25|   0|   25|          0|
+    |add_ln813_181_reg_10611                           |   25|   0|   25|          0|
+    |add_ln813_184_reg_10871                           |   27|   0|   27|          0|
+    |add_ln813_189_reg_10916                           |   26|   0|   26|          0|
+    |add_ln813_193_reg_11180                           |   27|   0|   27|          0|
+    |add_ln813_194_reg_10881                           |   25|   0|   25|          0|
+    |add_ln813_196_reg_10636                           |   25|   0|   25|          0|
+    |add_ln813_199_reg_10886                           |   27|   0|   27|          0|
+    |add_ln813_203_reg_10891                           |   27|   0|   27|          0|
+    |add_ln813_204_reg_10941                           |   26|   0|   26|          0|
+    |add_ln813_205_reg_10896                           |   25|   0|   25|          0|
+    |add_ln813_208_reg_11190                           |   27|   0|   27|          0|
+    |add_ln813_209_reg_10901                           |   25|   0|   25|          0|
+    |add_ln813_209_reg_10901_pp0_iter4_reg             |   25|   0|   25|          0|
+    |add_ln813_211_reg_10906                           |   25|   0|   25|          0|
+    |add_ln813_212_reg_10911                           |   25|   0|   25|          0|
+    |add_ln813_214_reg_11175                           |   27|   0|   27|          0|
+    |add_ln813_219_reg_10966                           |   26|   0|   26|          0|
+    |add_ln813_220_reg_10921                           |   25|   0|   25|          0|
+    |add_ln813_223_reg_11200                           |   27|   0|   27|          0|
+    |add_ln813_224_reg_10926                           |   25|   0|   25|          0|
+    |add_ln813_224_reg_10926_pp0_iter4_reg             |   25|   0|   25|          0|
+    |add_ln813_226_reg_10931                           |   25|   0|   25|          0|
+    |add_ln813_227_reg_10936                           |   25|   0|   25|          0|
+    |add_ln813_229_reg_11185                           |   27|   0|   27|          0|
+    |add_ln813_234_reg_10991                           |   26|   0|   26|          0|
+    |add_ln813_235_reg_10946                           |   25|   0|   25|          0|
+    |add_ln813_238_reg_11210                           |   27|   0|   27|          0|
+    |add_ln813_239_reg_10951                           |   25|   0|   25|          0|
+    |add_ln813_239_reg_10951_pp0_iter4_reg             |   25|   0|   25|          0|
+    |add_ln813_241_reg_10956                           |   25|   0|   25|          0|
+    |add_ln813_242_reg_10961                           |   25|   0|   25|          0|
+    |add_ln813_244_reg_11195                           |   27|   0|   27|          0|
+    |add_ln813_248_reg_10971                           |   25|   0|   25|          0|
+    |add_ln813_251_reg_10976                           |   25|   0|   25|          0|
+    |add_ln813_251_reg_10976_pp0_iter4_reg             |   25|   0|   25|          0|
+    |add_ln813_253_reg_10981                           |   25|   0|   25|          0|
+    |add_ln813_254_reg_10986                           |   25|   0|   25|          0|
+    |add_ln813_255_reg_11311                           |   32|   0|   32|          0|
+    |add_ln813_256_reg_11556                           |   32|   0|   32|          0|
+    |add_ln813_257_reg_11573                           |   32|   0|   32|          0|
+    |add_ln813_258_reg_11584                           |   32|   0|   32|          0|
+    |add_ln813_259_reg_11607                           |   32|   0|   32|          0|
+    |add_ln813_260_reg_11630                           |   32|   0|   32|          0|
+    |add_ln813_261_reg_11653                           |   32|   0|   32|          0|
+    |add_ln813_264_reg_11205                           |   27|   0|   27|          0|
+    |add_ln813_268_reg_10996                           |   25|   0|   25|          0|
+    |add_ln813_271_reg_11001                           |   25|   0|   25|          0|
+    |add_ln813_271_reg_11001_pp0_iter4_reg             |   25|   0|   25|          0|
+    |add_ln813_273_reg_11006                           |   25|   0|   25|          0|
+    |add_ln813_274_reg_11011                           |   25|   0|   25|          0|
+    |add_ln813_276_reg_11215                           |   27|   0|   27|          0|
+    |add_ln813_32_reg_10400                            |   28|   0|   28|          0|
+    |add_ln813_35_reg_10000                            |   25|   0|   25|          0|
+    |add_ln813_40_reg_10405                            |   27|   0|   27|          0|
+    |add_ln813_48_reg_10020                            |   25|   0|   25|          0|
+    |add_ln813_50_reg_10025                            |   25|   0|   25|          0|
+    |add_ln813_55_reg_10415                            |   27|   0|   27|          0|
+    |add_ln813_63_reg_10045                            |   25|   0|   25|          0|
+    |add_ln813_65_reg_10050                            |   25|   0|   25|          0|
+    |add_ln813_70_reg_10425                            |   27|   0|   27|          0|
+    |add_ln813_78_reg_10435                            |   25|   0|   25|          0|
+    |add_ln813_80_reg_10075                            |   25|   0|   25|          0|
+    |add_ln813_85_reg_10440                            |   27|   0|   27|          0|
+    |add_ln813_88_reg_10820                            |   27|   0|   27|          0|
+    |add_ln813_93_reg_10450                            |   25|   0|   25|          0|
+    |add_ln813_9_reg_9985                              |   26|   0|   26|          0|
+    |and_ln48_1_reg_7991                               |    1|   0|    1|          0|
+    |and_ln50_reg_7999                                 |    1|   0|    1|          0|
+    |ap_CS_fsm                                         |    3|   0|    3|          0|
+    |ap_condition_exit_pp0_iter0_stage2_pp0_iter1_reg  |    1|   0|    1|          0|
+    |ap_condition_exit_pp0_iter0_stage2_pp0_iter2_reg  |    1|   0|    1|          0|
+    |ap_condition_exit_pp0_iter0_stage2_pp0_iter3_reg  |    1|   0|    1|          0|
+    |ap_condition_exit_pp0_iter0_stage2_pp0_iter4_reg  |    1|   0|    1|          0|
+    |ap_condition_exit_pp0_iter0_stage2_pp0_iter5_reg  |    1|   0|    1|          0|
+    |ap_condition_exit_pp0_iter0_stage2_pp0_iter6_reg  |    1|   0|    1|          0|
+    |ap_done_reg                                       |    1|   0|    1|          0|
+    |ap_enable_reg_pp0_iter0_reg                       |    1|   0|    1|          0|
+    |ap_enable_reg_pp0_iter1                           |    1|   0|    1|          0|
+    |ap_enable_reg_pp0_iter2                           |    1|   0|    1|          0|
+    |ap_enable_reg_pp0_iter3                           |    1|   0|    1|          0|
+    |ap_enable_reg_pp0_iter4                           |    1|   0|    1|          0|
+    |ap_enable_reg_pp0_iter5                           |    1|   0|    1|          0|
+    |ap_enable_reg_pp0_iter6                           |    1|   0|    1|          0|
+    |ap_enable_reg_pp0_iter7                           |    1|   0|    1|          0|
+    |ap_enable_reg_pp0_iter8                           |    1|   0|    1|          0|
+    |ap_loop_exit_ready_pp0_iter1_reg                  |    1|   0|    1|          0|
+    |ap_loop_exit_ready_pp0_iter2_reg                  |    1|   0|    1|          0|
+    |ap_loop_exit_ready_pp0_iter3_reg                  |    1|   0|    1|          0|
+    |ap_loop_exit_ready_pp0_iter4_reg                  |    1|   0|    1|          0|
+    |ap_loop_exit_ready_pp0_iter5_reg                  |    1|   0|    1|          0|
+    |ap_loop_exit_ready_pp0_iter6_reg                  |    1|   0|    1|          0|
+    |ap_loop_exit_ready_pp0_iter7_reg                  |    1|   0|    1|          0|
+    |channel_fu_774                                    |    2|   0|    2|          0|
+    |dim_block_fu_754                                  |    5|   0|    5|          0|
+    |dim_block_load_reg_7976                           |    5|   0|    5|          0|
+    |dim_fu_750                                        |    8|   0|    8|          0|
+    |icmp_ln1420_1_reg_11230                           |    1|   0|    1|          0|
+    |icmp_ln1420_7_reg_11301                           |    1|   0|    1|          0|
+    |icmp_ln1420_7_reg_11301_pp0_iter5_reg             |    1|   0|    1|          0|
+    |icmp_ln1420_9_reg_11568                           |    1|   0|    1|          0|
+    |icmp_ln48_reg_7967                                |    1|   0|    1|          0|
+    |icmp_ln50_reg_7981                                |    1|   0|    1|          0|
+    |icmp_ln58_reg_8048                                |    1|   0|    1|          0|
+    |image_block_3_fu_782                              |  256|   0|  256|          0|
+    |image_block_3_load_reg_8114                       |  256|   0|  256|          0|
+    |indvar_flatten24_fu_770                           |   14|   0|   14|          0|
+    |indvar_flatten24_load_reg_7962                    |   14|   0|   14|          0|
+    |indvar_flatten64_fu_778                           |   14|   0|   14|          0|
+    |indvar_flatten_fu_762                             |    9|   0|    9|          0|
+    |indvar_flatten_load_reg_7957                      |    9|   0|    9|          0|
+    |lhs_12_reg_11596                                  |   32|   0|   32|          0|
+    |lhs_13_reg_11619                                  |   32|   0|   32|          0|
+    |lhs_14_reg_11642                                  |   32|   0|   32|          0|
+    |lhs_15_reg_11663                                  |   32|   0|   32|          0|
+    |lhs_3_reg_11329                                   |   32|   0|   32|          0|
+    |lhs_4_reg_11377                                   |   32|   0|   32|          0|
+    |lhs_5_reg_11429                                   |   32|   0|   32|          0|
+    |lhs_6_reg_11452                                   |   32|   0|   32|          0|
+    |lhs_7_reg_11475                                   |   32|   0|   32|          0|
+    |lhs_9_reg_11490                                   |   32|   0|   32|          0|
+    |lhs_reg_10553                                     |   32|   0|   32|          0|
+    |or_ln50_reg_8016                                  |    1|   0|    1|          0|
+    |patch_x_base_fu_758                               |    5|   0|    5|          0|
+    |patches_addr_reg_8062                             |    9|   0|    9|          0|
+    |patches_load_1_reg_11220                          |  512|   0|  512|          0|
+    |patches_load_1_reg_11220_pp0_iter5_reg            |  512|   0|  512|          0|
+    |patches_load_reg_10547                            |  512|   0|  512|          0|
+    |r_V_102_reg_9820                                  |   24|   0|   24|          0|
+    |r_V_105_reg_9825                                  |   24|   0|   24|          0|
+    |r_V_107_reg_9836                                  |   24|   0|   24|          0|
+    |r_V_110_reg_9841                                  |   24|   0|   24|          0|
+    |r_V_113_reg_9846                                  |   24|   0|   24|          0|
+    |r_V_114_reg_9851                                  |   24|   0|   24|          0|
+    |r_V_118_reg_9868                                  |   24|   0|   24|          0|
+    |r_V_121_reg_9873                                  |   24|   0|   24|          0|
+    |r_V_129_reg_9884                                  |   24|   0|   24|          0|
+    |r_V_130_reg_9889                                  |   24|   0|   24|          0|
+    |r_V_134_reg_9918                                  |   24|   0|   24|          0|
+    |r_V_137_reg_9923                                  |   24|   0|   24|          0|
+    |r_V_139_reg_9940                                  |   24|   0|   24|          0|
+    |r_V_142_reg_9945                                  |   24|   0|   24|          0|
+    |r_V_145_reg_9950                                  |   24|   0|   24|          0|
+    |r_V_146_reg_9955                                  |   24|   0|   24|          0|
+    |r_V_150_reg_9960                                  |   24|   0|   24|          0|
+    |r_V_153_reg_9965                                  |   24|   0|   24|          0|
+    |r_V_161_reg_9970                                  |   24|   0|   24|          0|
+    |r_V_162_reg_9975                                  |   24|   0|   24|          0|
+    |r_V_166_reg_9980                                  |   24|   0|   24|          0|
+    |r_V_174_reg_10285                                 |   24|   0|   24|          0|
+    |r_V_182_reg_10300                                 |   24|   0|   24|          0|
+    |r_V_185_reg_10305                                 |   24|   0|   24|          0|
+    |r_V_187_reg_10310                                 |   24|   0|   24|          0|
+    |r_V_190_reg_10315                                 |   24|   0|   24|          0|
+    |r_V_193_reg_10320                                 |   24|   0|   24|          0|
+    |r_V_194_reg_10325                                 |   24|   0|   24|          0|
+    |r_V_198_reg_10330                                 |   24|   0|   24|          0|
+    |r_V_201_reg_10335                                 |   24|   0|   24|          0|
+    |r_V_203_reg_10340                                 |   24|   0|   24|          0|
+    |r_V_206_reg_10345                                 |   24|   0|   24|          0|
+    |r_V_209_reg_10350                                 |   24|   0|   24|          0|
+    |r_V_210_reg_10355                                 |   24|   0|   24|          0|
+    |r_V_214_reg_10360                                 |   24|   0|   24|          0|
+    |r_V_217_reg_10365                                 |   24|   0|   24|          0|
+    |r_V_219_reg_10370                                 |   24|   0|   24|          0|
+    |r_V_225_reg_10375                                 |   24|   0|   24|          0|
+    |r_V_226_reg_10380                                 |   24|   0|   24|          0|
+    |r_V_230_reg_10385                                 |   24|   0|   24|          0|
+    |r_V_233_reg_10390                                 |   24|   0|   24|          0|
+    |r_V_62_reg_9709                                   |   24|   0|   24|          0|
+    |r_V_75_reg_9734                                   |   24|   0|   24|          0|
+    |r_V_78_reg_9745                                   |   24|   0|   24|          0|
+    |r_V_81_reg_9750                                   |   24|   0|   24|          0|
+    |r_V_82_reg_9755                                   |   24|   0|   24|          0|
+    |r_V_86_reg_9772                                   |   24|   0|   24|          0|
+    |r_V_89_reg_9777                                   |   24|   0|   24|          0|
+    |r_V_91_reg_9788                                   |   24|   0|   24|          0|
+    |r_V_94_reg_9793                                   |   24|   0|   24|          0|
+    |r_V_97_reg_9798                                   |   24|   0|   24|          0|
+    |r_V_98_reg_9803                                   |   24|   0|   24|          0|
+    |rhs_10_reg_11164                                  |   28|   0|   28|          0|
+    |rhs_11_reg_11388                                  |   28|   0|   28|          0|
+    |rhs_11_reg_11388_pp0_iter6_reg                    |   28|   0|   28|          0|
+    |rhs_12_reg_11394                                  |   28|   0|   28|          0|
+    |rhs_13_reg_11400                                  |   28|   0|   28|          0|
+    |rhs_14_reg_11406                                  |   28|   0|   28|          0|
+    |rhs_15_reg_11412                                  |   28|   0|   28|          0|
+    |rhs_1_reg_10796                                   |   28|   0|   28|          0|
+    |rhs_1_reg_10796_pp0_iter4_reg                     |   28|   0|   28|          0|
+    |rhs_2_reg_10802                                   |   28|   0|   28|          0|
+    |rhs_2_reg_10802_pp0_iter4_reg                     |   28|   0|   28|          0|
+    |rhs_3_reg_10808                                   |   28|   0|   28|          0|
+    |rhs_3_reg_10808_pp0_iter4_reg                     |   28|   0|   28|          0|
+    |rhs_4_reg_10814                                   |   28|   0|   28|          0|
+    |rhs_5_reg_11041                                   |   28|   0|   28|          0|
+    |rhs_5_reg_11041_pp0_iter4_reg                     |   28|   0|   28|          0|
+    |rhs_6_reg_11047                                   |   28|   0|   28|          0|
+    |rhs_7_reg_11153                                   |   28|   0|   28|          0|
+    |rhs_8_reg_11067                                   |   28|   0|   28|          0|
+    |rhs_9_reg_11158                                   |   28|   0|   28|          0|
+    |rhs_reg_11016                                     |   28|   0|   28|          0|
+    |select_ln1420_6_reg_11480                         |  512|   0|  512|          0|
+    |select_ln1420_6_reg_11480_pp0_iter7_reg           |  512|   0|  512|          0|
+    |select_ln48_1_reg_8011                            |    2|   0|    2|          0|
+    |select_ln50_1_reg_8028                            |    5|   0|    5|          0|
+    |select_ln50_2_reg_8033                            |    1|   0|    1|          0|
+    |select_ln50_reg_8022                              |    5|   0|    5|          0|
+    |select_ln52_1_reg_8043                            |    8|   0|    8|          0|
+    |select_ln52_reg_8037                              |    5|   0|    5|          0|
+    |sext_ln1273_100_reg_9808                          |   24|   0|   24|          0|
+    |sext_ln1273_101_reg_9814                          |   24|   0|   24|          0|
+    |sext_ln1273_102_reg_8758                          |   24|   0|   24|          0|
+    |sext_ln1273_103_reg_9418                          |   24|   0|   24|          0|
+    |sext_ln1273_104_reg_9424                          |   24|   0|   24|          0|
+    |sext_ln1273_105_reg_8774                          |   24|   0|   24|          0|
+    |sext_ln1273_106_reg_9830                          |   24|   0|   24|          0|
+    |sext_ln1273_107_reg_8785                          |   24|   0|   24|          0|
+    |sext_ln1273_108_reg_9430                          |   24|   0|   24|          0|
+    |sext_ln1273_109_reg_10491                         |   24|   0|   24|          0|
+    |sext_ln1273_109_reg_10491_pp0_iter3_reg           |   24|   0|   24|          0|
+    |sext_ln1273_10_reg_9256                           |   24|   0|   24|          0|
+    |sext_ln1273_110_reg_8801                          |   24|   0|   24|          0|
+    |sext_ln1273_111_reg_9436                          |   24|   0|   24|          0|
+    |sext_ln1273_112_reg_9442                          |   24|   0|   24|          0|
+    |sext_ln1273_113_reg_8817                          |   24|   0|   24|          0|
+    |sext_ln1273_114_reg_8823                          |   24|   0|   24|          0|
+    |sext_ln1273_115_reg_9448                          |   24|   0|   24|          0|
+    |sext_ln1273_116_reg_9856                          |   24|   0|   24|          0|
+    |sext_ln1273_117_reg_9862                          |   24|   0|   24|          0|
+    |sext_ln1273_118_reg_8844                          |   24|   0|   24|          0|
+    |sext_ln1273_119_reg_9454                          |   24|   0|   24|          0|
+    |sext_ln1273_120_reg_9460                          |   24|   0|   24|          0|
+    |sext_ln1273_121_reg_8860                          |   24|   0|   24|          0|
+    |sext_ln1273_122_reg_9878                          |   24|   0|   24|          0|
+    |sext_ln1273_123_reg_9202                          |   24|   0|   24|          0|
+    |sext_ln1273_124_reg_9466                          |   24|   0|   24|          0|
+    |sext_ln1273_125_reg_10840                         |   24|   0|   24|          0|
+    |sext_ln1273_126_reg_9208                          |   24|   0|   24|          0|
+    |sext_ln1273_127_reg_9472                          |   24|   0|   24|          0|
+    |sext_ln1273_12_reg_9052                           |   24|   0|   24|          0|
+    |sext_ln1273_13_reg_9274                           |   24|   0|   24|          0|
+    |sext_ln1273_15_reg_9070                           |   24|   0|   24|          0|
+    |sext_ln1273_16_reg_9076                           |   24|   0|   24|          0|
+    |sext_ln1273_19_reg_9082                           |   24|   0|   24|          0|
+    |sext_ln1273_20_reg_9280                           |   24|   0|   24|          0|
+    |sext_ln1273_21_reg_9286                           |   24|   0|   24|          0|
+    |sext_ln1273_23_reg_9088                           |   24|   0|   24|          0|
+    |sext_ln1273_24_reg_9094                           |   24|   0|   24|          0|
+    |sext_ln1273_26_reg_9292                           |   24|   0|   24|          0|
+    |sext_ln1273_27_reg_8355                           |   24|   0|   24|          0|
+    |sext_ln1273_28_reg_9100                           |   24|   0|   24|          0|
+    |sext_ln1273_29_reg_9631                           |   24|   0|   24|          0|
+    |sext_ln1273_30_reg_8371                           |   24|   0|   24|          0|
+    |sext_ln1273_31_reg_9106                           |   24|   0|   24|          0|
+    |sext_ln1273_32_reg_9112                           |   24|   0|   24|          0|
+    |sext_ln1273_35_reg_9118                           |   24|   0|   24|          0|
+    |sext_ln1273_36_reg_9298                           |   24|   0|   24|          0|
+    |sext_ln1273_37_reg_9304                           |   24|   0|   24|          0|
+    |sext_ln1273_39_reg_9124                           |   24|   0|   24|          0|
+    |sext_ln1273_3_reg_8998                            |   24|   0|   24|          0|
+    |sext_ln1273_40_reg_9130                           |   24|   0|   24|          0|
+    |sext_ln1273_41_reg_8430                           |   24|   0|   24|          0|
+    |sext_ln1273_42_reg_9310                           |   24|   0|   24|          0|
+    |sext_ln1273_43_reg_8441                           |   24|   0|   24|          0|
+    |sext_ln1273_44_reg_9136                           |   24|   0|   24|          0|
+    |sext_ln1273_45_reg_9667                           |   24|   0|   24|          0|
+    |sext_ln1273_46_reg_8457                           |   24|   0|   24|          0|
+    |sext_ln1273_47_reg_9142                           |   24|   0|   24|          0|
+    |sext_ln1273_48_reg_9148                           |   24|   0|   24|          0|
+    |sext_ln1273_49_reg_8473                           |   24|   0|   24|          0|
+    |sext_ln1273_50_reg_8479                           |   24|   0|   24|          0|
+    |sext_ln1273_51_reg_9154                           |   24|   0|   24|          0|
+    |sext_ln1273_52_reg_9316                           |   24|   0|   24|          0|
+    |sext_ln1273_53_reg_9322                           |   24|   0|   24|          0|
+    |sext_ln1273_53_reg_9322_pp0_iter2_reg             |   24|   0|   24|          0|
+    |sext_ln1273_54_reg_8500                           |   24|   0|   24|          0|
+    |sext_ln1273_55_reg_9160                           |   24|   0|   24|          0|
+    |sext_ln1273_56_reg_9166                           |   24|   0|   24|          0|
+    |sext_ln1273_57_reg_8516                           |   24|   0|   24|          0|
+    |sext_ln1273_58_reg_9328                           |   24|   0|   24|          0|
+    |sext_ln1273_58_reg_9328_pp0_iter2_reg             |   24|   0|   24|          0|
+    |sext_ln1273_59_reg_8527                           |   24|   0|   24|          0|
+    |sext_ln1273_5_reg_9238                            |   24|   0|   24|          0|
+    |sext_ln1273_60_reg_9334                           |   24|   0|   24|          0|
+    |sext_ln1273_61_reg_9703                           |   24|   0|   24|          0|
+    |sext_ln1273_61_reg_9703_pp0_iter3_reg             |   24|   0|   24|          0|
+    |sext_ln1273_62_reg_8543                           |   24|   0|   24|          0|
+    |sext_ln1273_63_reg_9172                           |   24|   0|   24|          0|
+    |sext_ln1273_64_reg_9178                           |   24|   0|   24|          0|
+    |sext_ln1273_65_reg_8559                           |   24|   0|   24|          0|
+    |sext_ln1273_66_reg_8565                           |   24|   0|   24|          0|
+    |sext_ln1273_67_reg_9184                           |   24|   0|   24|          0|
+    |sext_ln1273_68_reg_9340                           |   24|   0|   24|          0|
+    |sext_ln1273_68_reg_9340_pp0_iter2_reg             |   24|   0|   24|          0|
+    |sext_ln1273_69_reg_9346                           |   24|   0|   24|          0|
+    |sext_ln1273_69_reg_9346_pp0_iter2_reg             |   24|   0|   24|          0|
+    |sext_ln1273_70_reg_8586                           |   24|   0|   24|          0|
+    |sext_ln1273_71_reg_9190                           |   24|   0|   24|          0|
+    |sext_ln1273_72_reg_9352                           |   24|   0|   24|          0|
+    |sext_ln1273_73_reg_8602                           |   24|   0|   24|          0|
+    |sext_ln1273_74_reg_9358                           |   24|   0|   24|          0|
+    |sext_ln1273_74_reg_9358_pp0_iter2_reg             |   24|   0|   24|          0|
+    |sext_ln1273_75_reg_8613                           |   24|   0|   24|          0|
+    |sext_ln1273_76_reg_9364                           |   24|   0|   24|          0|
+    |sext_ln1273_77_reg_9739                           |   24|   0|   24|          0|
+    |sext_ln1273_77_reg_9739_pp0_iter3_reg             |   24|   0|   24|          0|
+    |sext_ln1273_78_reg_8629                           |   24|   0|   24|          0|
+    |sext_ln1273_79_reg_9196                           |   24|   0|   24|          0|
+    |sext_ln1273_7_reg_9016                            |   24|   0|   24|          0|
+    |sext_ln1273_80_reg_9370                           |   24|   0|   24|          0|
+    |sext_ln1273_81_reg_8645                           |   24|   0|   24|          0|
+    |sext_ln1273_82_reg_8651                           |   24|   0|   24|          0|
+    |sext_ln1273_83_reg_9376                           |   24|   0|   24|          0|
+    |sext_ln1273_84_reg_9760                           |   24|   0|   24|          0|
+    |sext_ln1273_85_reg_9766                           |   24|   0|   24|          0|
+    |sext_ln1273_86_reg_8672                           |   24|   0|   24|          0|
+    |sext_ln1273_87_reg_9382                           |   24|   0|   24|          0|
+    |sext_ln1273_88_reg_9388                           |   24|   0|   24|          0|
+    |sext_ln1273_89_reg_8688                           |   24|   0|   24|          0|
+    |sext_ln1273_8_reg_9034                            |   24|   0|   24|          0|
+    |sext_ln1273_90_reg_9782                           |   24|   0|   24|          0|
+    |sext_ln1273_91_reg_8699                           |   24|   0|   24|          0|
+    |sext_ln1273_92_reg_9394                           |   24|   0|   24|          0|
+    |sext_ln1273_93_reg_10460                          |   24|   0|   24|          0|
+    |sext_ln1273_93_reg_10460_pp0_iter3_reg            |   24|   0|   24|          0|
+    |sext_ln1273_94_reg_8715                           |   24|   0|   24|          0|
+    |sext_ln1273_95_reg_9400                           |   24|   0|   24|          0|
+    |sext_ln1273_96_reg_9406                           |   24|   0|   24|          0|
+    |sext_ln1273_97_reg_8731                           |   24|   0|   24|          0|
+    |sext_ln1273_98_reg_8737                           |   24|   0|   24|          0|
+    |sext_ln1273_99_reg_9412                           |   24|   0|   24|          0|
+    |sext_ln1273_reg_8980                              |   24|   0|   24|          0|
+    |sub_ln1420_10_reg_11579                           |   28|   0|   28|          0|
+    |sub_ln1420_11_reg_11602                           |   28|   0|   28|          0|
+    |sub_ln1420_12_reg_11625                           |   28|   0|   28|          0|
+    |sub_ln1420_13_reg_11648                           |   28|   0|   28|          0|
+    |sub_ln1420_2_reg_11251                            |   28|   0|   28|          0|
+    |sub_ln1420_3_reg_11335                            |   28|   0|   28|          0|
+    |sub_ln1420_4_reg_11383                            |   28|   0|   28|          0|
+    |sub_ln1420_5_reg_11435                            |   28|   0|   28|          0|
+    |sub_ln1420_6_reg_11458                            |   28|   0|   28|          0|
+    |sub_ln1420_8_reg_11496                            |   28|   0|   28|          0|
+    |sub_ln1420_reg_11031                              |   28|   0|   28|          0|
+    |tmp_100_reg_8339                                  |   16|   0|   16|          0|
+    |tmp_102_reg_8350                                  |   16|   0|   16|          0|
+    |tmp_104_reg_8361                                  |   16|   0|   16|          0|
+    |tmp_105_reg_8366                                  |   16|   0|   16|          0|
+    |tmp_107_reg_8377                                  |   16|   0|   16|          0|
+    |tmp_108_reg_8382                                  |   16|   0|   16|          0|
+    |tmp_111_reg_8399                                  |   16|   0|   16|          0|
+    |tmp_112_reg_8404                                  |   16|   0|   16|          0|
+    |tmp_113_reg_8409                                  |   16|   0|   16|          0|
+    |tmp_115_reg_8420                                  |   16|   0|   16|          0|
+    |tmp_116_reg_8425                                  |   16|   0|   16|          0|
+    |tmp_118_reg_8436                                  |   16|   0|   16|          0|
+    |tmp_120_reg_8447                                  |   16|   0|   16|          0|
+    |tmp_121_reg_8452                                  |   16|   0|   16|          0|
+    |tmp_123_reg_8463                                  |   16|   0|   16|          0|
+    |tmp_124_reg_8468                                  |   16|   0|   16|          0|
+    |tmp_127_reg_8485                                  |   16|   0|   16|          0|
+    |tmp_128_reg_8490                                  |   16|   0|   16|          0|
+    |tmp_129_reg_8495                                  |   16|   0|   16|          0|
+    |tmp_131_reg_8506                                  |   16|   0|   16|          0|
+    |tmp_132_reg_8511                                  |   16|   0|   16|          0|
+    |tmp_134_reg_8522                                  |   16|   0|   16|          0|
+    |tmp_136_reg_8533                                  |   16|   0|   16|          0|
+    |tmp_137_reg_8538                                  |   16|   0|   16|          0|
+    |tmp_139_reg_8549                                  |   16|   0|   16|          0|
+    |tmp_140_reg_8554                                  |   16|   0|   16|          0|
+    |tmp_143_reg_8571                                  |   16|   0|   16|          0|
+    |tmp_144_reg_8576                                  |   16|   0|   16|          0|
+    |tmp_145_reg_8581                                  |   16|   0|   16|          0|
+    |tmp_147_reg_8592                                  |   16|   0|   16|          0|
+    |tmp_148_reg_8597                                  |   16|   0|   16|          0|
+    |tmp_150_reg_8608                                  |   16|   0|   16|          0|
+    |tmp_152_reg_8619                                  |   16|   0|   16|          0|
+    |tmp_153_reg_8624                                  |   16|   0|   16|          0|
+    |tmp_155_reg_8635                                  |   16|   0|   16|          0|
+    |tmp_156_reg_8640                                  |   16|   0|   16|          0|
+    |tmp_159_reg_8657                                  |   16|   0|   16|          0|
+    |tmp_160_reg_8662                                  |   16|   0|   16|          0|
+    |tmp_161_reg_8667                                  |   16|   0|   16|          0|
+    |tmp_163_reg_8678                                  |   16|   0|   16|          0|
+    |tmp_164_reg_8683                                  |   16|   0|   16|          0|
+    |tmp_166_reg_8694                                  |   16|   0|   16|          0|
+    |tmp_168_reg_8705                                  |   16|   0|   16|          0|
+    |tmp_169_reg_8710                                  |   16|   0|   16|          0|
+    |tmp_169_reg_8710_pp0_iter2_reg                    |   16|   0|   16|          0|
+    |tmp_171_reg_8721                                  |   16|   0|   16|          0|
+    |tmp_172_reg_8726                                  |   16|   0|   16|          0|
+    |tmp_175_reg_8743                                  |   16|   0|   16|          0|
+    |tmp_176_reg_8748                                  |   16|   0|   16|          0|
+    |tmp_177_reg_8753                                  |   16|   0|   16|          0|
+    |tmp_179_reg_8764                                  |   16|   0|   16|          0|
+    |tmp_180_reg_8769                                  |   16|   0|   16|          0|
+    |tmp_182_reg_8780                                  |   16|   0|   16|          0|
+    |tmp_184_reg_8791                                  |   16|   0|   16|          0|
+    |tmp_185_reg_8796                                  |   16|   0|   16|          0|
+    |tmp_185_reg_8796_pp0_iter2_reg                    |   16|   0|   16|          0|
+    |tmp_187_reg_8807                                  |   16|   0|   16|          0|
+    |tmp_188_reg_8812                                  |   16|   0|   16|          0|
+    |tmp_191_reg_8829                                  |   16|   0|   16|          0|
+    |tmp_192_reg_8834                                  |   16|   0|   16|          0|
+    |tmp_193_reg_8839                                  |   16|   0|   16|          0|
+    |tmp_195_reg_8850                                  |   16|   0|   16|          0|
+    |tmp_196_reg_8855                                  |   16|   0|   16|          0|
+    |tmp_198_reg_8866                                  |   16|   0|   16|          0|
+    |tmp_199_cast_reg_11225                            |   64|   0|   64|          0|
+    |tmp_199_reg_8871                                  |   16|   0|   16|          0|
+    |tmp_200_cast1_reg_11240                           |   32|   0|   32|          0|
+    |tmp_200_cast_reg_11235                            |   64|   0|   64|          0|
+    |tmp_200_reg_8876                                  |   16|   0|   16|          0|
+    |tmp_201_cast1_reg_11261                           |   32|   0|   32|          0|
+    |tmp_201_cast_reg_11256                            |   64|   0|   64|          0|
+    |tmp_201_reg_8881                                  |   16|   0|   16|          0|
+    |tmp_201_reg_8881_pp0_iter2_reg                    |   16|   0|   16|          0|
+    |tmp_202_cast1_reg_11271                           |   32|   0|   32|          0|
+    |tmp_202_cast_reg_11266                            |   64|   0|   64|          0|
+    |tmp_202_reg_8886                                  |   16|   0|   16|          0|
+    |tmp_203_cast1_reg_11281                           |   32|   0|   32|          0|
+    |tmp_203_cast_reg_11276                            |   64|   0|   64|          0|
+    |tmp_203_cast_reg_11276_pp0_iter5_reg              |   64|   0|   64|          0|
+    |tmp_203_reg_8891                                  |   16|   0|   16|          0|
+    |tmp_204_cast_reg_11291                            |   32|   0|   32|          0|
+    |tmp_204_cast_reg_11291_pp0_iter5_reg              |   32|   0|   32|          0|
+    |tmp_206_reg_11286                                 |   64|   0|   64|          0|
+    |tmp_206_reg_11286_pp0_iter5_reg                   |   64|   0|   64|          0|
+    |tmp_211_reg_11296                                 |   32|   0|   32|          0|
+    |tmp_211_reg_11296_pp0_iter5_reg                   |   32|   0|   32|          0|
+    |tmp_213_reg_9502                                  |    8|   0|    8|          0|
+    |tmp_214_reg_9507                                  |    8|   0|    8|          0|
+    |tmp_219_reg_9536                                  |    8|   0|    8|          0|
+    |tmp_222_reg_9553                                  |    8|   0|    8|          0|
+    |tmp_225_cast_reg_11485                            |   64|   0|   64|          0|
+    |tmp_225_reg_11306                                 |  224|   0|  224|          0|
+    |tmp_225_reg_11306_pp0_iter5_reg                   |  224|   0|  224|          0|
+    |tmp_226_cast1_reg_11506                           |   32|   0|   32|          0|
+    |tmp_226_cast_reg_11501                            |   64|   0|   64|          0|
+    |tmp_226_reg_11541                                 |   64|   0|   64|          0|
+    |tmp_226_reg_11541_pp0_iter7_reg                   |   64|   0|   64|          0|
+    |tmp_227_cast1_reg_11516                           |   32|   0|   32|          0|
+    |tmp_227_cast_reg_11511                            |   64|   0|   64|          0|
+    |tmp_227_reg_11551                                 |   32|   0|   32|          0|
+    |tmp_227_reg_11551_pp0_iter7_reg                   |   32|   0|   32|          0|
+    |tmp_228_cast1_reg_11526                           |   32|   0|   32|          0|
+    |tmp_228_cast_reg_11521                            |   64|   0|   64|          0|
+    |tmp_229_cast1_reg_11536                           |   32|   0|   32|          0|
+    |tmp_229_cast_reg_11531                            |   64|   0|   64|          0|
+    |tmp_229_cast_reg_11531_pp0_iter7_reg              |   64|   0|   64|          0|
+    |tmp_230_cast_reg_11546                            |   32|   0|   32|          0|
+    |tmp_230_cast_reg_11546_pp0_iter7_reg              |   32|   0|   32|          0|
+    |tmp_58_reg_8078                                   |   16|   0|   16|          0|
+    |tmp_59_reg_8083                                   |   16|   0|   16|          0|
+    |tmp_60_reg_8088                                   |   16|   0|   16|          0|
+    |tmp_61_reg_8093                                   |   16|   0|   16|          0|
+    |tmp_62_reg_8098                                   |   16|   0|   16|          0|
+    |tmp_63_reg_8103                                   |   16|   0|   16|          0|
+    |tmp_65_reg_8108                                   |   16|   0|   16|          0|
+    |tmp_73_reg_8179                                   |   16|   0|   16|          0|
+    |tmp_75_reg_8184                                   |   16|   0|   16|          0|
+    |tmp_77_reg_8189                                   |   16|   0|   16|          0|
+    |tmp_81_reg_8212                                   |   16|   0|   16|          0|
+    |tmp_83_reg_8217                                   |   16|   0|   16|          0|
+    |tmp_86_reg_8240                                   |   16|   0|   16|          0|
+    |tmp_88_reg_8263                                   |   16|   0|   16|          0|
+    |tmp_89_reg_8268                                   |   16|   0|   16|          0|
+    |tmp_91_reg_8291                                   |   16|   0|   16|          0|
+    |tmp_92_reg_8296                                   |   16|   0|   16|          0|
+    |tmp_95_reg_8313                                   |   16|   0|   16|          0|
+    |tmp_96_reg_8318                                   |   16|   0|   16|          0|
+    |tmp_97_reg_8323                                   |   16|   0|   16|          0|
+    |tmp_99_reg_8334                                   |   16|   0|   16|          0|
+    |tmp_reg_8006                                      |    4|   0|    4|          0|
+    |trunc_ln1273_reg_8138                             |   16|   0|   16|          0|
+    |trunc_ln813_10_reg_11636                          |  160|   0|  160|          0|
+    |trunc_ln813_11_reg_11658                          |  192|   0|  192|          0|
+    |trunc_ln813_1_reg_11323                           |   64|   0|   64|          0|
+    |trunc_ln813_2_reg_11371                           |   96|   0|   96|          0|
+    |trunc_ln813_3_reg_11423                           |  128|   0|  128|          0|
+    |trunc_ln813_4_reg_11446                           |  160|   0|  160|          0|
+    |trunc_ln813_5_reg_11469                           |  192|   0|  192|          0|
+    |trunc_ln813_6_reg_11562                           |   32|   0|   32|          0|
+    |trunc_ln813_8_reg_11590                           |   96|   0|   96|          0|
+    |trunc_ln813_9_reg_11613                           |  128|   0|  128|          0|
+    |trunc_ln838_reg_8073                              |   16|   0|   16|          0|
+    |y_offset_fu_766                                   |    5|   0|    5|          0|
+    |zext_ln1273_11_reg_9244                           |    8|   0|   24|         16|
+    |zext_ln1273_12_reg_8245                           |    8|   0|   24|         16|
+    |zext_ln1273_13_reg_9040                           |    8|   0|   24|         16|
+    |zext_ln1273_14_reg_9262                           |    8|   0|   24|         16|
+    |zext_ln1273_14_reg_9262_pp0_iter2_reg             |    8|   0|   24|         16|
+    |zext_ln1273_15_reg_8273                           |    8|   0|   24|         16|
+    |zext_ln1273_16_reg_9058                           |    8|   0|   24|         16|
+    |zext_ln1273_17_reg_9478                           |    8|   0|   24|         16|
+    |zext_ln1273_18_reg_8896                           |    8|   0|   24|         16|
+    |zext_ln1273_19_reg_8908                           |    8|   0|   24|         16|
+    |zext_ln1273_20_reg_9490                           |    8|   0|   24|         16|
+    |zext_ln1273_21_reg_9894                           |    8|   0|   24|         16|
+    |zext_ln1273_22_reg_9906                           |    8|   0|   24|         16|
+    |zext_ln1273_23_reg_8920                           |    8|   0|   24|         16|
+    |zext_ln1273_24_reg_9512                           |    8|   0|   24|         16|
+    |zext_ln1273_25_reg_9524                           |    8|   0|   24|         16|
+    |zext_ln1273_26_reg_8932                           |    8|   0|   24|         16|
+    |zext_ln1273_27_reg_9928                           |    8|   0|   24|         16|
+    |zext_ln1273_28_reg_8944                           |    8|   0|   24|         16|
+    |zext_ln1273_29_reg_9541                           |    8|   0|   24|         16|
+    |zext_ln1273_2_reg_9558                            |    8|   0|   24|         16|
+    |zext_ln1273_30_reg_10559                          |    8|   0|   24|         16|
+    |zext_ln1273_30_reg_10559_pp0_iter3_reg            |    8|   0|   24|         16|
+    |zext_ln1273_31_reg_8956                           |    8|   0|   24|         16|
+    |zext_ln1273_4_reg_8986                            |    8|   0|   24|         16|
+    |zext_ln1273_5_reg_9214                            |    8|   0|   24|         16|
+    |zext_ln1273_6_reg_9226                            |    8|   0|   24|         16|
+    |zext_ln1273_8_reg_9004                            |    8|   0|   24|         16|
+    |zext_ln1273_9_reg_9022                            |    8|   0|   24|         16|
+    |zext_ln1273_reg_8968                              |    8|   0|   24|         16|
+    |add_ln813_255_reg_11311                           |   64|  32|   32|          0|
+    |icmp_ln48_reg_7967                                |   64|  32|    1|          0|
+    |patches_addr_reg_8062                             |   64|  32|    9|          0|
+    |rhs_10_reg_11164                                  |   64|  32|   28|          0|
+    |rhs_12_reg_11394                                  |   64|  32|   28|          0|
+    |rhs_13_reg_11400                                  |   64|  32|   28|          0|
+    |rhs_14_reg_11406                                  |   64|  32|   28|          0|
+    |rhs_15_reg_11412                                  |   64|  32|   28|          0|
+    |rhs_4_reg_10814                                   |   64|  32|   28|          0|
+    |rhs_6_reg_11047                                   |   64|  32|   28|          0|
+    |rhs_7_reg_11153                                   |   64|  32|   28|          0|
+    |rhs_9_reg_11158                                   |   64|  32|   28|          0|
+    +--------------------------------------------------+-----+----+-----+-----------+
+    |Total                                             |17034| 384|17040|        480|
+    +--------------------------------------------------+-----+----+-----+-----------+
+
+
+
+================================================================
+== Interface
+================================================================
+* Summary: 
++------------------------------+-----+------+------------+------------------------------------------------+--------------+
+|           RTL Ports          | Dir | Bits |  Protocol  |                  Source Object                 |    C Type    |
++------------------------------+-----+------+------------+------------------------------------------------+--------------+
+|ap_clk                        |   in|     1|  ap_ctrl_hs|  patch_embed_accumulate_compute<16u, 288u, 18u>|  return value|
+|ap_rst                        |   in|     1|  ap_ctrl_hs|  patch_embed_accumulate_compute<16u, 288u, 18u>|  return value|
+|ap_start                      |   in|     1|  ap_ctrl_hs|  patch_embed_accumulate_compute<16u, 288u, 18u>|  return value|
+|ap_done                       |  out|     1|  ap_ctrl_hs|  patch_embed_accumulate_compute<16u, 288u, 18u>|  return value|
+|ap_continue                   |   in|     1|  ap_ctrl_hs|  patch_embed_accumulate_compute<16u, 288u, 18u>|  return value|
+|ap_idle                       |  out|     1|  ap_ctrl_hs|  patch_embed_accumulate_compute<16u, 288u, 18u>|  return value|
+|ap_ready                      |  out|     1|  ap_ctrl_hs|  patch_embed_accumulate_compute<16u, 288u, 18u>|  return value|
+|image_stream_dout             |   in|   256|     ap_fifo|                                    image_stream|       pointer|
+|image_stream_num_data_valid   |   in|     2|     ap_fifo|                                    image_stream|       pointer|
+|image_stream_fifo_cap         |   in|     2|     ap_fifo|                                    image_stream|       pointer|
+|image_stream_empty_n          |   in|     1|     ap_fifo|                                    image_stream|       pointer|
+|image_stream_read             |  out|     1|     ap_fifo|                                    image_stream|       pointer|
+|patches_address0              |  out|     9|   ap_memory|                                         patches|         array|
+|patches_ce0                   |  out|     1|   ap_memory|                                         patches|         array|
+|patches_we0                   |  out|     1|   ap_memory|                                         patches|         array|
+|patches_d0                    |  out|   512|   ap_memory|                                         patches|         array|
+|patches_address1              |  out|     9|   ap_memory|                                         patches|         array|
+|patches_ce1                   |  out|     1|   ap_memory|                                         patches|         array|
+|patches_q1                    |   in|   512|   ap_memory|                                         patches|         array|
+|patch_embed_bias_address0     |  out|     5|   ap_memory|                                patch_embed_bias|         array|
+|patch_embed_bias_ce0          |  out|     1|   ap_memory|                                patch_embed_bias|         array|
+|patch_embed_bias_q0           |   in|   128|   ap_memory|                                patch_embed_bias|         array|
+|patch_embed_weights_address0  |  out|    11|   ap_memory|                             patch_embed_weights|         array|
+|patch_embed_weights_ce0       |  out|     1|   ap_memory|                             patch_embed_weights|         array|
+|patch_embed_weights_q0        |   in|  2048|   ap_memory|                             patch_embed_weights|         array|
++------------------------------+-----+------+------------+------------------------------------------------+--------------+
+

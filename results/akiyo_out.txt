@@ -1,0 +1,125 @@
+﻿frame   0 done (I, dense boxes 4)
+frame   1 done (P, dense boxes 4)
+frame   2 done (P, dense boxes 4)
+frame   3 done (P, dense boxes 4)
+frame   4 done (P, dense boxes 3)
+frame   5 done (P, dense boxes 3)
+frame   6 done (P, dense boxes 3)
+frame   7 done (P, dense boxes 3)
+frame   8 done (P, dense boxes 2)
+frame   9 done (P, dense boxes 2)
+frame  10 done (P, dense boxes 3)
+frame  11 done (P, dense boxes 2)
+frame  12 done (I, dense boxes 4)
+frame  13 done (P, dense boxes 4)
+frame  14 done (P, dense boxes 3)
+frame  15 done (P, dense boxes 3)
+frame  16 done (P, dense boxes 4)
+frame  17 done (P, dense boxes 3)
+frame  18 done (P, dense boxes 2)
+frame  19 done (P, dense boxes 2)
+frame  20 done (P, dense boxes 4)
+frame  21 done (P, dense boxes 3)
+frame  22 done (P, dense boxes 3)
+frame  23 done (P, dense boxes 3)
+frame  24 done (I, dense boxes 4)
+frame  25 done (P, dense boxes 4)
+frame  26 done (P, dense boxes 4)
+frame  27 done (P, dense boxes 4)
+frame  28 done (P, dense boxes 5)
+frame  29 done (P, dense boxes 4)
+frame  30 done (P, dense boxes 4)
+frame  31 done (P, dense boxes 3)
+frame  32 done (P, dense boxes 3)
+frame  33 done (P, dense boxes 3)
+frame  34 done (P, dense boxes 4)
+frame  35 done (P, dense boxes 3)
+frame  36 done (I, dense boxes 3)
+frame  37 done (P, dense boxes 2)
+frame  38 done (P, dense boxes 4)
+frame  39 done (P, dense boxes 4)
+frame  40 done (P, dense boxes 4)
+frame  41 done (P, dense boxes 4)
+frame  42 done (P, dense boxes 4)
+frame  43 done (P, dense boxes 4)
+frame  44 done (P, dense boxes 4)
+frame  45 done (P, dense boxes 4)
+frame  46 done (P, dense boxes 4)
+frame  47 done (P, dense boxes 5)
+frame  48 done (I, dense boxes 5)
+frame  49 done (P, dense boxes 4)
+frame  50 done (P, dense boxes 4)
+frame  51 done (P, dense boxes 5)
+frame  52 done (P, dense boxes 5)
+frame  53 done (P, dense boxes 4)
+frame  54 done (P, dense boxes 4)
+frame  55 done (P, dense boxes 4)
+frame  56 done (P, dense boxes 4)
+frame  57 done (P, dense boxes 4)
+frame  58 done (P, dense boxes 4)
+frame  59 done (P, dense boxes 4)
+
+P-frames only (I-frames are dense in every policy), mv source = prevgop, score >= 0.5, max-age = 3, mv-tol = 0 px, residual correction = off, box shift = vel
+dense model: 3.58 boxes per P-frame on average
+baseline 'skip the frame, keep the previous frame's boxes' (100% saved on that frame): precision 0.910 recall 0.924 F1 0.917
+mode  policy reuse in rows/497  speedup MAC saved | precision  recall     F1   AP50   AP75     AP extra/fr missed/fr cos(det)
+layer A         L1-12      228    1.96x     47.0% |     0.954   0.939  0.946  0.989  0.988  0.988     0.16      0.22   0.9994
+layer B0        L1-12      202    2.15x     51.6% |     0.898   0.934  0.915  0.985  0.985  0.980     0.38      0.24   0.9984
+layer B1        L1-12      183    2.33x     54.9% |     0.917   0.949  0.933  0.985  0.985  0.977     0.31      0.18   0.9978
+layer B2        L1-12      176    2.41x     56.1% |     0.900   0.959  0.929  0.981  0.981  0.974     0.38      0.15   0.9977
+layer B3        L1-12      174    2.42x     56.5% |     0.890   0.944  0.916  0.981  0.981  0.975     0.42      0.20   0.9975
+
+equal-compute baselines: dense model on every p-th frame of the GOP, boxes of the last computed
+frame reused in between (no token gating). Same P-frames, same pseudo ground truth:
+baseline                 P-frames run  speedup MAC saved | precision  recall     F1   AP50   AP75     AP
+run 1 of every 2                45.5%    2.20x     54.5% |     0.946   0.980  0.963  0.995  0.995  0.993
+run 1 of every 2 +shift         45.5%    2.20x     54.5% |     0.946   0.980  0.963  0.995  0.995  0.993
+run 1 of every 3                27.3%    3.67x     72.7% |     0.930   0.939  0.934  0.978  0.976  0.971
+run 1 of every 3 +shift         27.3%    3.67x     72.7% |     0.930   0.939  0.934  0.978  0.976  0.971
+run 1 of every 4                18.2%    5.50x     81.8% |     0.882   0.949  0.914  0.980  0.980  0.973
+run 1 of every 4 +shift         18.2%    5.50x     81.8% |     0.882   0.949  0.914  0.980  0.980  0.972
+
+codec-guided frame skipping: skip a P-frame while the macroblocks that really changed since the
+last computed frame (INTRA, or mean|residual| > R) stay below tau; otherwise run the dense model:
+rule                     P-frames run  speedup MAC saved | precision  recall     F1   AP50   AP75     AP
+R=1 tau=0.02                    70.9%    1.41x     29.1% |     0.961   0.995  0.978  0.995  0.995  0.995
+R=1 tau=0.02 +shift             70.9%    1.41x     29.1% |     0.961   0.995  0.978  0.995  0.995  0.995
+R=1 tau=0.05                    36.4%    2.75x     63.6% |     0.903   0.990  0.944  0.988  0.988  0.984
+R=1 tau=0.05 +shift             36.4%    2.75x     63.6% |     0.903   0.990  0.944  0.988  0.988  0.984
+R=1 tau=0.10                    10.9%    9.17x     89.1% |     0.856   0.934  0.893  0.965  0.965  0.950
+R=1 tau=0.10 +shift             10.9%    9.17x     89.1% |     0.856   0.934  0.893  0.965  0.965  0.951
+R=1 tau=0.20                     0.0% 1000000000.00x    100.0% |     0.786   0.878  0.830  0.922  0.911  0.881
+R=1 tau=0.20 +shift              0.0% 1000000000.00x    100.0% |     0.786   0.878  0.830  0.922  0.911  0.881
+R=2 tau=0.02                    27.3%    3.67x     72.7% |     0.897   0.975  0.934  0.983  0.982  0.972
+R=2 tau=0.02 +shift             27.3%    3.67x     72.7% |     0.897   0.975  0.934  0.983  0.982  0.974
+R=2 tau=0.05                     1.8%   55.00x     98.2% |     0.800   0.893  0.844  0.927  0.916  0.888
+R=2 tau=0.05 +shift              1.8%   55.00x     98.2% |     0.800   0.893  0.844  0.927  0.916  0.888
+R=2 tau=0.10                     0.0% 1000000000.00x    100.0% |     0.786   0.878  0.830  0.922  0.911  0.881
+R=2 tau=0.10 +shift              0.0% 1000000000.00x    100.0% |     0.786   0.878  0.830  0.922  0.911  0.881
+R=2 tau=0.20                     0.0% 1000000000.00x    100.0% |     0.786   0.878  0.830  0.922  0.911  0.881
+R=2 tau=0.20 +shift              0.0% 1000000000.00x    100.0% |     0.786   0.878  0.830  0.922  0.911  0.881
+
+codec-guided frame skipping + token reuse on the computed frames
+(token rule R2: reuse what did not really change; A: reuse only blocks COPIED in every frame since;
+ L1-K: reuse in the first K layers only):
+rule                         P-frames run tokens/run  speedup MAC saved | precision  recall     F1   AP50   AP75     AP
+R=2 tau=0.05 + R2                    1.8%        121  176.09x     99.4% |     0.786   0.878  0.830  0.922  0.911  0.881
+R=2 tau=0.05 + R2 +shift             1.8%        121  176.09x     99.4% |     0.786   0.878  0.830  0.922  0.911  0.881
+R=2 tau=0.10 + R2                    0.0%          0 1000000000.00x    100.0% |     0.786   0.878  0.830  0.922  0.911  0.881
+R=2 tau=0.10 + R2 +shift             0.0%          0 1000000000.00x    100.0% |     0.786   0.878  0.830  0.922  0.911  0.881
+R=2 tau=0.05 + A                     1.8%        270   93.33x     98.9% |     0.800   0.893  0.844  0.929  0.918  0.889
+R=2 tau=0.05 + A +shift              1.8%        270   93.33x     98.9% |     0.800   0.893  0.844  0.929  0.918  0.889
+R=1 tau=0.10 + A                    10.9%        250   16.68x     93.8% |     0.846   0.949  0.895  0.965  0.965  0.950
+R=1 tau=0.10 + A +shift             10.9%        250   16.68x     93.8% |     0.846   0.949  0.895  0.965  0.965  0.950
+R=2 tau=0.10 + A                     0.0%          0 1000000000.00x    100.0% |     0.786   0.878  0.830  0.922  0.911  0.881
+R=2 tau=0.10 + A +shift              0.0%          0 1000000000.00x    100.0% |     0.786   0.878  0.830  0.922  0.911  0.881
+
+F1 by position in the GOP (frames since the last I-frame) - drift check:
+mode  policy reuse in  pos 1-3  pos 4-7   pos 8+
+layer A         L1-12    0.939    0.951    0.947
+layer B0        L1-12    0.923    0.921    0.902
+layer B1        L1-12    0.906    0.927    0.962
+layer B2        L1-12    0.922    0.916    0.949
+layer B3        L1-12    0.914    0.896    0.941
+
+per-frame results: akiyo.csv

@@ -1,0 +1,128 @@
+
+
+================================================================
+== Vitis HLS Report for 'patch_embed_accumulate_16u_288u_18u_Block_entry2_proc'
+================================================================
+* Date:           Fri Nov 20 01:52:17 2026
+
+* Version:        2022.2 (Build 3670227 on Oct 13 2022)
+* Project:        vitis_hls_project
+* Solution:       solution1 (Vitis Kernel Flow Target)
+* Product family: zynquplus
+* Target device:  xczu9eg-ffvb1156-2-e
+
+
+================================================================
+== Performance Estimates
+================================================================
++ Timing: 
+    * Summary: 
+    +--------+---------+----------+------------+
+    |  Clock |  Target | Estimated| Uncertainty|
+    +--------+---------+----------+------------+
+    |ap_clk  |  3.33 ns|      0 ns|     0.90 ns|
+    +--------+---------+----------+------------+
+
++ Latency: 
+    * Summary: 
+    +---------+---------+----------+----------+-----+-----+---------+
+    |  Latency (cycles) |  Latency (absolute) |  Interval | Pipeline|
+    |   min   |   max   |    min   |    max   | min | max |   Type  |
+    +---------+---------+----------+----------+-----+-----+---------+
+    |        0|        0|      0 ns|      0 ns|    0|    0|       no|
+    +---------+---------+----------+----------+-----+-----+---------+
+
+    + Detail: 
+        * Instance: 
+        N/A
+
+        * Loop: 
+        N/A
+
+
+
+================================================================
+== Utilization Estimates
+================================================================
+* Summary: 
++-----------------+---------+------+--------+--------+-----+
+|       Name      | BRAM_18K|  DSP |   FF   |   LUT  | URAM|
++-----------------+---------+------+--------+--------+-----+
+|DSP              |        -|     -|       -|       -|    -|
+|Expression       |        -|     -|       0|       2|    -|
+|FIFO             |        -|     -|       -|       -|    -|
+|Instance         |        -|     -|       -|       -|    -|
+|Memory           |        -|     -|       -|       -|    -|
+|Multiplexer      |        -|     -|       -|      18|    -|
+|Register         |        -|     -|       7|       -|    -|
++-----------------+---------+------+--------+--------+-----+
+|Total            |        0|     0|       7|      20|    0|
++-----------------+---------+------+--------+--------+-----+
+|Available        |     1824|  2520|  548160|  274080|    0|
++-----------------+---------+------+--------+--------+-----+
+|Utilization (%)  |        0|     0|      ~0|      ~0|    0|
++-----------------+---------+------+--------+--------+-----+
+
++ Detail: 
+    * Instance: 
+    N/A
+
+    * DSP: 
+    N/A
+
+    * Memory: 
+    N/A
+
+    * FIFO: 
+    N/A
+
+    * Expression: 
+    +-----------------+----------+----+---+----+------------+------------+
+    |  Variable Name  | Operation| DSP| FF| LUT| Bitwidth P0| Bitwidth P1|
+    +-----------------+----------+----+---+----+------------+------------+
+    |ap_block_state1  |        or|   0|  0|   2|           1|           1|
+    +-----------------+----------+----+---+----+------------+------------+
+    |Total            |          |   0|  0|   2|           1|           1|
+    +-----------------+----------+----+---+----+------------+------------+
+
+    * Multiplexer: 
+    +-----------+----+-----------+-----+-----------+
+    |    Name   | LUT| Input Size| Bits| Total Bits|
+    +-----------+----+-----------+-----+-----------+
+    |ap_done    |   9|          2|    1|          2|
+    |ap_return  |   9|          2|    5|         10|
+    +-----------+----+-----------+-----+-----------+
+    |Total      |  18|          4|    6|         12|
+    +-----------+----+-----------+-----+-----------+
+
+    * Register: 
+    +----------------+---+----+-----+-----------+
+    |      Name      | FF| LUT| Bits| Const Bits|
+    +----------------+---+----+-----+-----------+
+    |ap_CS_fsm       |  1|   0|    1|          0|
+    |ap_done_reg     |  1|   0|    1|          0|
+    |ap_return_preg  |  5|   0|    9|          4|
+    +----------------+---+----+-----+-----------+
+    |Total           |  7|   0|   11|          4|
+    +----------------+---+----+-----+-----------+
+
+
+
+================================================================
+== Interface
+================================================================
+* Summary: 
++-------------+-----+-----+------------+----------------------------------------------------------+--------------+
+|  RTL Ports  | Dir | Bits|  Protocol  |                       Source Object                      |    C Type    |
++-------------+-----+-----+------------+----------------------------------------------------------+--------------+
+|ap_clk       |   in|    1|  ap_ctrl_hs|  patch_embed_accumulate<16u, 288u, 18u>_Block_entry2_proc|  return value|
+|ap_rst       |   in|    1|  ap_ctrl_hs|  patch_embed_accumulate<16u, 288u, 18u>_Block_entry2_proc|  return value|
+|ap_start     |   in|    1|  ap_ctrl_hs|  patch_embed_accumulate<16u, 288u, 18u>_Block_entry2_proc|  return value|
+|ap_done      |  out|    1|  ap_ctrl_hs|  patch_embed_accumulate<16u, 288u, 18u>_Block_entry2_proc|  return value|
+|ap_continue  |   in|    1|  ap_ctrl_hs|  patch_embed_accumulate<16u, 288u, 18u>_Block_entry2_proc|  return value|
+|ap_idle      |  out|    1|  ap_ctrl_hs|  patch_embed_accumulate<16u, 288u, 18u>_Block_entry2_proc|  return value|
+|ap_ready     |  out|    1|  ap_ctrl_hs|  patch_embed_accumulate<16u, 288u, 18u>_Block_entry2_proc|  return value|
+|ap_return    |  out|    9|  ap_ctrl_hs|  patch_embed_accumulate<16u, 288u, 18u>_Block_entry2_proc|  return value|
+|y_block      |   in|    5|     ap_none|                                                   y_block|        scalar|
++-------------+-----+-----+------------+----------------------------------------------------------+--------------+
+

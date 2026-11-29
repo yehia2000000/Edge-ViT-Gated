@@ -1,0 +1,31 @@
+# Files that the scripts make again (see README.md). Keep them out of git: they are large.
+
+# Vitis HLS and Vivado projects, checkpoints and simulation activity
+vitis_hls_project*/
+vivado_impl*/
+*.dcp
+*.saif
+*.wdb
+.Xil/
+*.jou
+*.str
+
+# videos and decoder outputs (download the .y4m, decode the .264 in videos/)
+*.yuv
+*.y4m
+mb_info*.txt
+trace_dec.txt
+
+# exported weights and test data (scripts/export_yolos.py, scripts/make_synthetic.py)
+data/
+
+# builds and Python caches
+build/
+vit_csim
+vit_csim.exe
+__pycache__/
+*.pyc
+*.bak
+
+# backups of old runs
+old_*/

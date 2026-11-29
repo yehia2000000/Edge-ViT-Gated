@@ -1,0 +1,219 @@
+
+
+================================================================
+== Vitis HLS Report for 'write_attn_softmax_info'
+================================================================
+* Date:           Fri Nov 20 01:55:38 2026
+
+* Version:        2022.2 (Build 3670227 on Oct 13 2022)
+* Project:        vitis_hls_project
+* Solution:       solution1 (Vitis Kernel Flow Target)
+* Product family: zynquplus
+* Target device:  xczu9eg-ffvb1156-2-e
+
+
+================================================================
+== Performance Estimates
+================================================================
++ Timing: 
+    * Summary: 
+    +--------+---------+----------+------------+
+    |  Clock |  Target | Estimated| Uncertainty|
+    +--------+---------+----------+------------+
+    |ap_clk  |  3.33 ns|  2.433 ns|     0.90 ns|
+    +--------+---------+----------+------------+
+
++ Latency: 
+    * Summary: 
+    +---------+---------+----------+----------+-----+-----+---------+
+    |  Latency (cycles) |  Latency (absolute) |  Interval | Pipeline|
+    |   min   |   max   |    min   |    max   | min | max |   Type  |
+    +---------+---------+----------+----------+-----+-----+---------+
+    |       75|      571|  0.250 us|  1.903 us|   75|  571|       no|
+    +---------+---------+----------+----------+-----+-----+---------+
+
+    + Detail: 
+        * Instance: 
+        +-------------------------------------------------------------------+---------------------------------------------------------+---------+---------+-----------+----------+-----+-----+---------+
+        |                                                                   |                                                         |  Latency (cycles) |  Latency (absolute)  |  Interval | Pipeline|
+        |                              Instance                             |                          Module                         |   min   |   max   |    min    |    max   | min | max |   Type  |
+        +-------------------------------------------------------------------+---------------------------------------------------------+---------+---------+-----------+----------+-----+-----+---------+
+        |grp_write_attn_softmax_info_Pipeline_ln304_for_each_q_patch_fu_75  |write_attn_softmax_info_Pipeline_ln304_for_each_q_patch  |        4|      500|  13.332 ns|  1.666 us|    4|  500|       no|
+        +-------------------------------------------------------------------+---------------------------------------------------------+---------+---------+-----------+----------+-----+-----+---------+
+
+        * Loop: 
+        N/A
+
+
+
+================================================================
+== Utilization Estimates
+================================================================
+* Summary: 
++-----------------+---------+------+--------+--------+-----+
+|       Name      | BRAM_18K|  DSP |   FF   |   LUT  | URAM|
++-----------------+---------+------+--------+--------+-----+
+|DSP              |        -|     -|       -|       -|    -|
+|Expression       |        -|     -|       0|       2|    -|
+|FIFO             |        -|     -|       -|       -|    -|
+|Instance         |        -|     -|     271|      89|    -|
+|Memory           |        -|     -|       -|       -|    -|
+|Multiplexer      |        -|     -|       -|     577|    -|
+|Register         |        -|     -|     142|       -|    -|
++-----------------+---------+------+--------+--------+-----+
+|Total            |        0|     0|     413|     668|    0|
++-----------------+---------+------+--------+--------+-----+
+|Available        |     1824|  2520|  548160|  274080|    0|
++-----------------+---------+------+--------+--------+-----+
+|Utilization (%)  |        0|     0|      ~0|      ~0|    0|
++-----------------+---------+------+--------+--------+-----+
+
++ Detail: 
+    * Instance: 
+    +-------------------------------------------------------------------+---------------------------------------------------------+---------+----+-----+----+-----+
+    |                              Instance                             |                          Module                         | BRAM_18K| DSP|  FF | LUT| URAM|
+    +-------------------------------------------------------------------+---------------------------------------------------------+---------+----+-----+----+-----+
+    |grp_write_attn_softmax_info_Pipeline_ln304_for_each_q_patch_fu_75  |write_attn_softmax_info_Pipeline_ln304_for_each_q_patch  |        0|   0|  271|  89|    0|
+    +-------------------------------------------------------------------+---------------------------------------------------------+---------+----+-----+----+-----+
+    |Total                                                              |                                                         |        0|   0|  271|  89|    0|
+    +-------------------------------------------------------------------+---------------------------------------------------------+---------+----+-----+----+-----+
+
+    * DSP: 
+    N/A
+
+    * Memory: 
+    N/A
+
+    * FIFO: 
+    N/A
+
+    * Expression: 
+    +-----------------+----------+----+---+----+------------+------------+
+    |  Variable Name  | Operation| DSP| FF| LUT| Bitwidth P0| Bitwidth P1|
+    +-----------------+----------+----+---+----+------------+------------+
+    |ap_block_state1  |        or|   0|  0|   2|           1|           1|
+    +-----------------+----------+----+---+----+------------+------------+
+    |Total            |          |   0|  0|   2|           1|           1|
+    +-----------------+----------+----+---+----+------------+------------+
+
+    * Multiplexer: 
+    +-------------------------------+-----+-----------+-----+-----------+
+    |              Name             | LUT | Input Size| Bits| Total Bits|
+    +-------------------------------+-----+-----------+-----+-----------+
+    |ap_NS_fsm                      |  377|         73|    1|         73|
+    |ap_done                        |    9|          2|    1|          2|
+    |attn_softmax_info_blk_n        |    9|          2|    1|          2|
+    |attn_softmax_info_stream_read  |    9|          2|    1|          2|
+    |inout4_blk_n_AW                |    9|          2|    1|          2|
+    |inout4_blk_n_B                 |    9|          2|    1|          2|
+    |m_axi_inout4_AWADDR            |   14|          3|   64|        192|
+    |m_axi_inout4_AWBURST           |    9|          2|    2|          4|
+    |m_axi_inout4_AWCACHE           |    9|          2|    4|          8|
+    |m_axi_inout4_AWID              |    9|          2|    1|          2|
+    |m_axi_inout4_AWLEN             |   14|          3|   32|         96|
+    |m_axi_inout4_AWLOCK            |    9|          2|    2|          4|
+    |m_axi_inout4_AWPROT            |    9|          2|    3|          6|
+    |m_axi_inout4_AWQOS             |    9|          2|    4|          8|
+    |m_axi_inout4_AWREGION          |    9|          2|    4|          8|
+    |m_axi_inout4_AWSIZE            |    9|          2|    3|          6|
+    |m_axi_inout4_AWUSER            |    9|          2|    1|          2|
+    |m_axi_inout4_AWVALID           |   14|          3|    1|          3|
+    |m_axi_inout4_BREADY            |   14|          3|    1|          3|
+    |m_axi_inout4_WVALID            |    9|          2|    1|          2|
+    |nq_blk_n                       |    9|          2|    1|          2|
+    +-------------------------------+-----+-----------+-----+-----------+
+    |Total                          |  577|        117|  130|        429|
+    +-------------------------------+-----+-----------+-----+-----------+
+
+    * Register: 
+    +--------------------------------------------------------------------------------+----+----+-----+-----------+
+    |                                      Name                                      | FF | LUT| Bits| Const Bits|
+    +--------------------------------------------------------------------------------+----+----+-----+-----------+
+    |ap_CS_fsm                                                                       |  72|   0|   72|          0|
+    |ap_done_reg                                                                     |   1|   0|    1|          0|
+    |grp_write_attn_softmax_info_Pipeline_ln304_for_each_q_patch_fu_75_ap_start_reg  |   1|   0|    1|          0|
+    |nq_read_reg_109                                                                 |   9|   0|    9|          0|
+    |trunc_ln_reg_115                                                                |  59|   0|   59|          0|
+    +--------------------------------------------------------------------------------+----+----+-----+-----------+
+    |Total                                                                           | 142|   0|  142|          0|
+    +--------------------------------------------------------------------------------+----+----+-----+-----------+
+
+
+
+================================================================
+== Interface
+================================================================
+* Summary: 
++-----------------------------------------+-----+-----+------------+--------------------------+--------------+
+|                RTL Ports                | Dir | Bits|  Protocol  |       Source Object      |    C Type    |
++-----------------------------------------+-----+-----+------------+--------------------------+--------------+
+|ap_clk                                   |   in|    1|  ap_ctrl_hs|   write_attn_softmax_info|  return value|
+|ap_rst                                   |   in|    1|  ap_ctrl_hs|   write_attn_softmax_info|  return value|
+|ap_start                                 |   in|    1|  ap_ctrl_hs|   write_attn_softmax_info|  return value|
+|ap_done                                  |  out|    1|  ap_ctrl_hs|   write_attn_softmax_info|  return value|
+|ap_continue                              |   in|    1|  ap_ctrl_hs|   write_attn_softmax_info|  return value|
+|ap_idle                                  |  out|    1|  ap_ctrl_hs|   write_attn_softmax_info|  return value|
+|ap_ready                                 |  out|    1|  ap_ctrl_hs|   write_attn_softmax_info|  return value|
+|attn_softmax_info_stream_dout            |   in|  256|     ap_fifo|  attn_softmax_info_stream|       pointer|
+|attn_softmax_info_stream_num_data_valid  |   in|    2|     ap_fifo|  attn_softmax_info_stream|       pointer|
+|attn_softmax_info_stream_fifo_cap        |   in|    2|     ap_fifo|  attn_softmax_info_stream|       pointer|
+|attn_softmax_info_stream_empty_n         |   in|    1|     ap_fifo|  attn_softmax_info_stream|       pointer|
+|attn_softmax_info_stream_read            |  out|    1|     ap_fifo|  attn_softmax_info_stream|       pointer|
+|m_axi_inout4_AWVALID                     |  out|    1|       m_axi|                    inout4|       pointer|
+|m_axi_inout4_AWREADY                     |   in|    1|       m_axi|                    inout4|       pointer|
+|m_axi_inout4_AWADDR                      |  out|   64|       m_axi|                    inout4|       pointer|
+|m_axi_inout4_AWID                        |  out|    1|       m_axi|                    inout4|       pointer|
+|m_axi_inout4_AWLEN                       |  out|   32|       m_axi|                    inout4|       pointer|
+|m_axi_inout4_AWSIZE                      |  out|    3|       m_axi|                    inout4|       pointer|
+|m_axi_inout4_AWBURST                     |  out|    2|       m_axi|                    inout4|       pointer|
+|m_axi_inout4_AWLOCK                      |  out|    2|       m_axi|                    inout4|       pointer|
+|m_axi_inout4_AWCACHE                     |  out|    4|       m_axi|                    inout4|       pointer|
+|m_axi_inout4_AWPROT                      |  out|    3|       m_axi|                    inout4|       pointer|
+|m_axi_inout4_AWQOS                       |  out|    4|       m_axi|                    inout4|       pointer|
+|m_axi_inout4_AWREGION                    |  out|    4|       m_axi|                    inout4|       pointer|
+|m_axi_inout4_AWUSER                      |  out|    1|       m_axi|                    inout4|       pointer|
+|m_axi_inout4_WVALID                      |  out|    1|       m_axi|                    inout4|       pointer|
+|m_axi_inout4_WREADY                      |   in|    1|       m_axi|                    inout4|       pointer|
+|m_axi_inout4_WDATA                       |  out|  256|       m_axi|                    inout4|       pointer|
+|m_axi_inout4_WSTRB                       |  out|   32|       m_axi|                    inout4|       pointer|
+|m_axi_inout4_WLAST                       |  out|    1|       m_axi|                    inout4|       pointer|
+|m_axi_inout4_WID                         |  out|    1|       m_axi|                    inout4|       pointer|
+|m_axi_inout4_WUSER                       |  out|    1|       m_axi|                    inout4|       pointer|
+|m_axi_inout4_ARVALID                     |  out|    1|       m_axi|                    inout4|       pointer|
+|m_axi_inout4_ARREADY                     |   in|    1|       m_axi|                    inout4|       pointer|
+|m_axi_inout4_ARADDR                      |  out|   64|       m_axi|                    inout4|       pointer|
+|m_axi_inout4_ARID                        |  out|    1|       m_axi|                    inout4|       pointer|
+|m_axi_inout4_ARLEN                       |  out|   32|       m_axi|                    inout4|       pointer|
+|m_axi_inout4_ARSIZE                      |  out|    3|       m_axi|                    inout4|       pointer|
+|m_axi_inout4_ARBURST                     |  out|    2|       m_axi|                    inout4|       pointer|
+|m_axi_inout4_ARLOCK                      |  out|    2|       m_axi|                    inout4|       pointer|
+|m_axi_inout4_ARCACHE                     |  out|    4|       m_axi|                    inout4|       pointer|
+|m_axi_inout4_ARPROT                      |  out|    3|       m_axi|                    inout4|       pointer|
+|m_axi_inout4_ARQOS                       |  out|    4|       m_axi|                    inout4|       pointer|
+|m_axi_inout4_ARREGION                    |  out|    4|       m_axi|                    inout4|       pointer|
+|m_axi_inout4_ARUSER                      |  out|    1|       m_axi|                    inout4|       pointer|
+|m_axi_inout4_RVALID                      |   in|    1|       m_axi|                    inout4|       pointer|
+|m_axi_inout4_RREADY                      |  out|    1|       m_axi|                    inout4|       pointer|
+|m_axi_inout4_RDATA                       |   in|  256|       m_axi|                    inout4|       pointer|
+|m_axi_inout4_RLAST                       |   in|    1|       m_axi|                    inout4|       pointer|
+|m_axi_inout4_RID                         |   in|    1|       m_axi|                    inout4|       pointer|
+|m_axi_inout4_RFIFONUM                    |   in|    9|       m_axi|                    inout4|       pointer|
+|m_axi_inout4_RUSER                       |   in|    1|       m_axi|                    inout4|       pointer|
+|m_axi_inout4_RRESP                       |   in|    2|       m_axi|                    inout4|       pointer|
+|m_axi_inout4_BVALID                      |   in|    1|       m_axi|                    inout4|       pointer|
+|m_axi_inout4_BREADY                      |  out|    1|       m_axi|                    inout4|       pointer|
+|m_axi_inout4_BRESP                       |   in|    2|       m_axi|                    inout4|       pointer|
+|m_axi_inout4_BID                         |   in|    1|       m_axi|                    inout4|       pointer|
+|m_axi_inout4_BUSER                       |   in|    1|       m_axi|                    inout4|       pointer|
+|attn_softmax_info_dout                   |   in|   64|     ap_fifo|         attn_softmax_info|       pointer|
+|attn_softmax_info_num_data_valid         |   in|    4|     ap_fifo|         attn_softmax_info|       pointer|
+|attn_softmax_info_fifo_cap               |   in|    4|     ap_fifo|         attn_softmax_info|       pointer|
+|attn_softmax_info_empty_n                |   in|    1|     ap_fifo|         attn_softmax_info|       pointer|
+|attn_softmax_info_read                   |  out|    1|     ap_fifo|         attn_softmax_info|       pointer|
+|nq_dout                                  |   in|    9|     ap_fifo|                        nq|       pointer|
+|nq_num_data_valid                        |   in|    2|     ap_fifo|                        nq|       pointer|
+|nq_fifo_cap                              |   in|    2|     ap_fifo|                        nq|       pointer|
+|nq_empty_n                               |   in|    1|     ap_fifo|                        nq|       pointer|
+|nq_read                                  |  out|    1|     ap_fifo|                        nq|       pointer|
++-----------------------------------------+-----+-----+------------+--------------------------+--------------+
+

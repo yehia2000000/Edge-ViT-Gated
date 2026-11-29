@@ -1,0 +1,44 @@
+#-----------------------------------------------------------
+# xsim v2022.2 (64-bit)
+# SW Build 3671981 on Fri Oct 14 05:00:03 MDT 2022
+# IP Build 3669848 on Fri Oct 14 08:30:02 MDT 2022
+# Start of session at: Fri Nov 20 03:00:50 2026
+# Process ID: 24076
+# Current directory: F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif
+# Command line: xsim.exe -log xsim.log -mode tcl -source {xsim.dir/vit_rtl/xsim_script.tcl}
+# Log file: F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/xsim.log
+# Journal file: F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif\xsim.jou
+# Running On: Yehia, OS: Windows, CPU Frequency: 2803 MHz, CPU Physical cores: 4, Host memory: 16910 MB
+#-----------------------------------------------------------
+source xsim.dir/vit_rtl/xsim_script.tcl
+# xsim {vit_rtl} -autoloadwcfg -tclbatch {run.tcl}
+Time resolution is 1 ps
+source run.tcl
+## set dut /apatb_ViT_compute_top/AESL_inst_ViT_compute
+## puts "== SAIF on $dut"
+== SAIF on /apatb_ViT_compute_top/AESL_inst_ViT_compute
+## open_saif vit_rtl.saif
+get_objects: Time (s): cpu = 00:55:14 ; elapsed = 00:55:35 . Memory (MB): peak = 288.543 ; gain = 28.164
+## log_saif [get_objects -r $dut/*]
+## run all
+////////////////////////////////////////////////////////////////////////////////////
+// Inter-Transaction Progress: Completed Transaction / Total Transaction
+// Intra-Transaction Progress: Measured Latency / Latency Estimation * 100%
+//
+// RTL Simulation : "Inter-Transaction Progress" ["Intra-Transaction Progress"] @ "Simulation Time"
+////////////////////////////////////////////////////////////////////////////////////
+// RTL Simulation : 0 / 2 [n/a] @ "122000"
+// RTL Simulation : 0 / 2 [n/a] @ "36360129000"
+// RTL Simulation : 1 / 2 [n/a] @ "55405443000"
+// RTL Simulation : 1 / 2 [n/a] @ "91765446000"
+// RTL Simulation : 2 / 2 [n/a] @ "91866716000"
+////////////////////////////////////////////////////////////////////////////////////
+$finish called at time : 91866737862 ps : File "F:/thesis_imp/Edge-ViT-Gated/vitis_hls_project/solution1/sim/saif/ViT_compute.autotb.v" Line 1177
+run: Time (s): cpu = 00:01:54 ; elapsed = 29:36:42 . Memory (MB): peak = 288.543 ; gain = 0.000
+## close_saif
+close_saif: Time (s): cpu = 00:00:00 ; elapsed = 00:01:48 . Memory (MB): peak = 288.543 ; gain = 0.000
+## puts "== SAIF written: vit_rtl.saif"
+== SAIF written: vit_rtl.saif
+## quit
+INFO: xsimkernel Simulation Memory Usage: 1891128 KB (Peak: 1891128 KB), Simulation CPU Usage: 81573671 ms
+INFO: [Common 17-206] Exiting xsim at Sat Nov 21 09:35:20 2026...

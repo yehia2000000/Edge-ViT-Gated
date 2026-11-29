@@ -1,0 +1,200 @@
+
+
+================================================================
+== Vitis HLS Report for 'load_linear_weights'
+================================================================
+* Date:           Fri Nov 20 01:54:13 2026
+
+* Version:        2022.2 (Build 3670227 on Oct 13 2022)
+* Project:        vitis_hls_project
+* Solution:       solution1 (Vitis Kernel Flow Target)
+* Product family: zynquplus
+* Target device:  xczu9eg-ffvb1156-2-e
+
+
+================================================================
+== Performance Estimates
+================================================================
++ Timing: 
+    * Summary: 
+    +--------+---------+----------+------------+
+    |  Clock |  Target | Estimated| Uncertainty|
+    +--------+---------+----------+------------+
+    |ap_clk  |  3.33 ns|  2.433 ns|     0.90 ns|
+    +--------+---------+----------+------------+
+
++ Latency: 
+    * Summary: 
+    +---------+---------+-----------+----------+-----+-------+---------+
+    |  Latency (cycles) |  Latency (absolute)  |   Interval  | Pipeline|
+    |   min   |   max   |    min    |    max   | min |  max  |   Type  |
+    +---------+---------+-----------+----------+-----+-------+---------+
+    |        6|    65551|  19.998 ns|  0.218 ms|    6|  65551|       no|
+    +---------+---------+-----------+----------+-----+-------+---------+
+
+    + Detail: 
+        * Instance: 
+        +----------------------------------------------------------------+------------------------------------------------------+---------+---------+----------+----------+-----+-------+---------+
+        |                                                                |                                                      |  Latency (cycles) |  Latency (absolute) |   Interval  | Pipeline|
+        |                            Instance                            |                        Module                        |   min   |   max   |    min   |    max   | min |  max  |   Type  |
+        +----------------------------------------------------------------+------------------------------------------------------+---------+---------+----------+----------+-----+-------+---------+
+        |grp_load_linear_weights_Pipeline_ln44_for_each_src_block_fu_66  |load_linear_weights_Pipeline_ln44_for_each_src_block  |        2|    65547|  6.666 ns|  0.218 ms|    2|  65547|       no|
+        +----------------------------------------------------------------+------------------------------------------------------+---------+---------+----------+----------+-----+-------+---------+
+
+        * Loop: 
+        N/A
+
+
+
+================================================================
+== Utilization Estimates
+================================================================
+* Summary: 
++-----------------+---------+------+--------+--------+-----+
+|       Name      | BRAM_18K|  DSP |   FF   |   LUT  | URAM|
++-----------------+---------+------+--------+--------+-----+
+|DSP              |        -|     1|       -|       -|    -|
+|Expression       |        -|     -|       0|      47|    -|
+|FIFO             |        -|     -|       -|       -|    -|
+|Instance         |        0|     -|   10419|    3719|    0|
+|Memory           |        -|     -|       -|       -|    -|
+|Multiplexer      |        -|     -|       -|      49|    -|
+|Register         |        -|     -|      54|       -|    -|
++-----------------+---------+------+--------+--------+-----+
+|Total            |        0|     1|   10473|    3815|    0|
++-----------------+---------+------+--------+--------+-----+
+|Available        |     1824|  2520|  548160|  274080|    0|
++-----------------+---------+------+--------+--------+-----+
+|Utilization (%)  |        0|    ~0|       1|       1|    0|
++-----------------+---------+------+--------+--------+-----+
+
++ Detail: 
+    * Instance: 
+    +----------------------------------------------------------------+------------------------------------------------------+---------+----+-------+------+-----+
+    |                            Instance                            |                        Module                        | BRAM_18K| DSP|   FF  |  LUT | URAM|
+    +----------------------------------------------------------------+------------------------------------------------------+---------+----+-------+------+-----+
+    |grp_load_linear_weights_Pipeline_ln44_for_each_src_block_fu_66  |load_linear_weights_Pipeline_ln44_for_each_src_block  |        0|   0|  10419|  3719|    0|
+    +----------------------------------------------------------------+------------------------------------------------------+---------+----+-------+------+-----+
+    |Total                                                           |                                                      |        0|   0|  10419|  3719|    0|
+    +----------------------------------------------------------------+------------------------------------------------------+---------+----+-------+------+-----+
+
+    * DSP: 
+    +------------------------------+-------------------------+-----------+
+    |           Instance           |          Module         | Expression|
+    +------------------------------+-------------------------+-----------+
+    |mul_mul_6ns_10ns_16_4_1_U481  |mul_mul_6ns_10ns_16_4_1  |    i0 * i1|
+    +------------------------------+-------------------------+-----------+
+
+    * Memory: 
+    N/A
+
+    * FIFO: 
+    N/A
+
+    * Expression: 
+    +------------------------------+----------+----+---+----+------------+------------+
+    |         Variable Name        | Operation| DSP| FF| LUT| Bitwidth P0| Bitwidth P1|
+    +------------------------------+----------+----+---+----+------------+------------+
+    |add_ln54_fu_91_p2             |         +|   0|  0|  17|          10|           4|
+    |last_src_col_block_fu_111_p2  |         +|   0|  0|  13|           6|           2|
+    |last_src_row_fu_117_p2        |         +|   0|  0|  17|          10|           2|
+    +------------------------------+----------+----+---+----+------------+------------+
+    |Total                         |          |   0|  0|  47|          26|           8|
+    +------------------------------+----------+----+---+----+------------+------------+
+
+    * Multiplexer: 
+    +-----------------------+----+-----------+-----+-----------+
+    |          Name         | LUT| Input Size| Bits| Total Bits|
+    +-----------------------+----+-----------+-----+-----------+
+    |ap_NS_fsm              |  31|          6|    1|          6|
+    |m_axi_weights_ARVALID  |   9|          2|    1|          2|
+    |m_axi_weights_RREADY   |   9|          2|    1|          2|
+    +-----------------------+----+-----------+-----+-----------+
+    |Total                  |  49|         10|    3|         10|
+    +-----------------------+----+-----------+-----+-----------+
+
+    * Register: 
+    +-----------------------------------------------------------------------------+----+----+-----+-----------+
+    |                                     Name                                    | FF | LUT| Bits| Const Bits|
+    +-----------------------------------------------------------------------------+----+----+-----+-----------+
+    |ap_CS_fsm                                                                    |   5|   0|    5|          0|
+    |empty_reg_130                                                                |  10|   0|   10|          0|
+    |grp_load_linear_weights_Pipeline_ln44_for_each_src_block_fu_66_ap_start_reg  |   1|   0|    1|          0|
+    |last_src_col_block_reg_155                                                   |   6|   0|    6|          0|
+    |last_src_row_reg_165                                                         |  10|   0|   10|          0|
+    |num_src_blocks_reg_160                                                       |  16|   0|   16|          0|
+    |num_src_col_blocks_reg_140                                                   |   6|   0|    6|          0|
+    +-----------------------------------------------------------------------------+----+----+-----+-----------+
+    |Total                                                                        |  54|   0|   54|          0|
+    +-----------------------------------------------------------------------------+----+----+-----+-----------+
+
+
+
+================================================================
+== Interface
+================================================================
+* Summary: 
++------------------------+-----+------+------------+---------------------+--------------+
+|        RTL Ports       | Dir | Bits |  Protocol  |    Source Object    |    C Type    |
++------------------------+-----+------+------------+---------------------+--------------+
+|ap_clk                  |   in|     1|  ap_ctrl_hs|  load_linear_weights|  return value|
+|ap_rst                  |   in|     1|  ap_ctrl_hs|  load_linear_weights|  return value|
+|ap_start                |   in|     1|  ap_ctrl_hs|  load_linear_weights|  return value|
+|ap_done                 |  out|     1|  ap_ctrl_hs|  load_linear_weights|  return value|
+|ap_idle                 |  out|     1|  ap_ctrl_hs|  load_linear_weights|  return value|
+|ap_ready                |  out|     1|  ap_ctrl_hs|  load_linear_weights|  return value|
+|weights_dst_address0    |  out|    10|   ap_memory|          weights_dst|         array|
+|weights_dst_ce0         |  out|     1|   ap_memory|          weights_dst|         array|
+|weights_dst_we0         |  out|     1|   ap_memory|          weights_dst|         array|
+|weights_dst_d0          |  out|  4096|   ap_memory|          weights_dst|         array|
+|m_axi_weights_AWVALID   |  out|     1|       m_axi|              weights|       pointer|
+|m_axi_weights_AWREADY   |   in|     1|       m_axi|              weights|       pointer|
+|m_axi_weights_AWADDR    |  out|    64|       m_axi|              weights|       pointer|
+|m_axi_weights_AWID      |  out|     1|       m_axi|              weights|       pointer|
+|m_axi_weights_AWLEN     |  out|    32|       m_axi|              weights|       pointer|
+|m_axi_weights_AWSIZE    |  out|     3|       m_axi|              weights|       pointer|
+|m_axi_weights_AWBURST   |  out|     2|       m_axi|              weights|       pointer|
+|m_axi_weights_AWLOCK    |  out|     2|       m_axi|              weights|       pointer|
+|m_axi_weights_AWCACHE   |  out|     4|       m_axi|              weights|       pointer|
+|m_axi_weights_AWPROT    |  out|     3|       m_axi|              weights|       pointer|
+|m_axi_weights_AWQOS     |  out|     4|       m_axi|              weights|       pointer|
+|m_axi_weights_AWREGION  |  out|     4|       m_axi|              weights|       pointer|
+|m_axi_weights_AWUSER    |  out|     1|       m_axi|              weights|       pointer|
+|m_axi_weights_WVALID    |  out|     1|       m_axi|              weights|       pointer|
+|m_axi_weights_WREADY    |   in|     1|       m_axi|              weights|       pointer|
+|m_axi_weights_WDATA     |  out|   256|       m_axi|              weights|       pointer|
+|m_axi_weights_WSTRB     |  out|    32|       m_axi|              weights|       pointer|
+|m_axi_weights_WLAST     |  out|     1|       m_axi|              weights|       pointer|
+|m_axi_weights_WID       |  out|     1|       m_axi|              weights|       pointer|
+|m_axi_weights_WUSER     |  out|     1|       m_axi|              weights|       pointer|
+|m_axi_weights_ARVALID   |  out|     1|       m_axi|              weights|       pointer|
+|m_axi_weights_ARREADY   |   in|     1|       m_axi|              weights|       pointer|
+|m_axi_weights_ARADDR    |  out|    64|       m_axi|              weights|       pointer|
+|m_axi_weights_ARID      |  out|     1|       m_axi|              weights|       pointer|
+|m_axi_weights_ARLEN     |  out|    32|       m_axi|              weights|       pointer|
+|m_axi_weights_ARSIZE    |  out|     3|       m_axi|              weights|       pointer|
+|m_axi_weights_ARBURST   |  out|     2|       m_axi|              weights|       pointer|
+|m_axi_weights_ARLOCK    |  out|     2|       m_axi|              weights|       pointer|
+|m_axi_weights_ARCACHE   |  out|     4|       m_axi|              weights|       pointer|
+|m_axi_weights_ARPROT    |  out|     3|       m_axi|              weights|       pointer|
+|m_axi_weights_ARQOS     |  out|     4|       m_axi|              weights|       pointer|
+|m_axi_weights_ARREGION  |  out|     4|       m_axi|              weights|       pointer|
+|m_axi_weights_ARUSER    |  out|     1|       m_axi|              weights|       pointer|
+|m_axi_weights_RVALID    |   in|     1|       m_axi|              weights|       pointer|
+|m_axi_weights_RREADY    |  out|     1|       m_axi|              weights|       pointer|
+|m_axi_weights_RDATA     |   in|   256|       m_axi|              weights|       pointer|
+|m_axi_weights_RLAST     |   in|     1|       m_axi|              weights|       pointer|
+|m_axi_weights_RID       |   in|     1|       m_axi|              weights|       pointer|
+|m_axi_weights_RFIFONUM  |   in|     9|       m_axi|              weights|       pointer|
+|m_axi_weights_RUSER     |   in|     1|       m_axi|              weights|       pointer|
+|m_axi_weights_RRESP     |   in|     2|       m_axi|              weights|       pointer|
+|m_axi_weights_BVALID    |   in|     1|       m_axi|              weights|       pointer|
+|m_axi_weights_BREADY    |  out|     1|       m_axi|              weights|       pointer|
+|m_axi_weights_BRESP     |   in|     2|       m_axi|              weights|       pointer|
+|m_axi_weights_BID       |   in|     1|       m_axi|              weights|       pointer|
+|m_axi_weights_BUSER     |   in|     1|       m_axi|              weights|       pointer|
+|weights_src             |   in|    64|     ap_none|          weights_src|        scalar|
+|out_dim_offset          |   in|    32|     ap_none|       out_dim_offset|        scalar|
+|in_dim_offset           |   in|    32|     ap_none|        in_dim_offset|        scalar|
++------------------------+-----+------+------------+---------------------+--------------+
+

@@ -1,0 +1,277 @@
+
+
+================================================================
+== Vitis HLS Report for 'apply_reuse'
+================================================================
+* Date:           Fri Nov 20 01:56:51 2026
+
+* Version:        2022.2 (Build 3670227 on Oct 13 2022)
+* Project:        vitis_hls_project
+* Solution:       solution1 (Vitis Kernel Flow Target)
+* Product family: zynquplus
+* Target device:  xczu9eg-ffvb1156-2-e
+
+
+================================================================
+== Performance Estimates
+================================================================
++ Timing: 
+    * Summary: 
+    +--------+---------+----------+------------+
+    |  Clock |  Target | Estimated| Uncertainty|
+    +--------+---------+----------+------------+
+    |ap_clk  |  3.33 ns|  2.433 ns|     0.90 ns|
+    +--------+---------+----------+------------+
+
++ Latency: 
+    * Summary: 
+    +---------+---------+-----------+----------+-----+-------+---------+
+    |  Latency (cycles) |  Latency (absolute)  |   Interval  | Pipeline|
+    |   min   |   max   |    min    |    max   | min |  max  |   Type  |
+    +---------+---------+-----------+----------+-----+-------+---------+
+    |        5|    47860|  16.665 ns|  0.160 ms|    5|  47860|       no|
+    +---------+---------+-----------+----------+-----+-------+---------+
+
+    + Detail: 
+        * Instance: 
+        +--------------------------------------------------------+----------------------------------------------+---------+---------+-----------+----------+-----+-------+---------+
+        |                                                        |                                              |  Latency (cycles) |  Latency (absolute)  |   Interval  | Pipeline|
+        |                        Instance                        |                    Module                    |   min   |   max   |    min    |    max   | min |  max  |   Type  |
+        +--------------------------------------------------------+----------------------------------------------+---------+---------+-----------+----------+-----+-------+---------+
+        |grp_apply_reuse_Pipeline_ln63_for_each_dim_block_fu_74  |apply_reuse_Pipeline_ln63_for_each_dim_block  |        4|    47859|  13.332 ns|  0.160 ms|    4|  47859|       no|
+        +--------------------------------------------------------+----------------------------------------------+---------+---------+-----------+----------+-----+-------+---------+
+
+        * Loop: 
+        N/A
+
+
+
+================================================================
+== Utilization Estimates
+================================================================
+* Summary: 
++-----------------+---------+------+--------+--------+-----+
+|       Name      | BRAM_18K|  DSP |   FF   |   LUT  | URAM|
++-----------------+---------+------+--------+--------+-----+
+|DSP              |        -|     -|       -|       -|    -|
+|Expression       |        -|     -|       0|      21|    -|
+|FIFO             |        -|     -|       -|       -|    -|
+|Instance         |        -|    64|   10047|    5054|    -|
+|Memory           |        -|     -|       -|       -|    -|
+|Multiplexer      |        -|     -|       -|      59|    -|
+|Register         |        -|     -|      14|       -|    -|
++-----------------+---------+------+--------+--------+-----+
+|Total            |        0|    64|   10061|    5134|    0|
++-----------------+---------+------+--------+--------+-----+
+|Available        |     1824|  2520|  548160|  274080|    0|
++-----------------+---------+------+--------+--------+-----+
+|Utilization (%)  |        0|     2|       1|       1|    0|
++-----------------+---------+------+--------+--------+-----+
+
++ Detail: 
+    * Instance: 
+    +--------------------------------------------------------+----------------------------------------------+---------+----+-------+------+-----+
+    |                        Instance                        |                    Module                    | BRAM_18K| DSP|   FF  |  LUT | URAM|
+    +--------------------------------------------------------+----------------------------------------------+---------+----+-------+------+-----+
+    |grp_apply_reuse_Pipeline_ln63_for_each_dim_block_fu_74  |apply_reuse_Pipeline_ln63_for_each_dim_block  |        0|  64|  10047|  5054|    0|
+    +--------------------------------------------------------+----------------------------------------------+---------+----+-------+------+-----+
+    |Total                                                   |                                              |        0|  64|  10047|  5054|    0|
+    +--------------------------------------------------------+----------------------------------------------+---------+----+-------+------+-----+
+
+    * DSP: 
+    N/A
+
+    * Memory: 
+    N/A
+
+    * FIFO: 
+    N/A
+
+    * Expression: 
+    +-----------------+----------+----+---+----+------------+------------+
+    |  Variable Name  | Operation| DSP| FF| LUT| Bitwidth P0| Bitwidth P1|
+    +-----------------+----------+----+---+----+------------+------------+
+    |bound_fu_129_p2  |         -|   0|  0|  21|          14|          14|
+    +-----------------+----------+----+---+----+------------+------------+
+    |Total            |          |   0|  0|  21|          14|          14|
+    +-----------------+----------+----+---+----+------------+------------+
+
+    * Multiplexer: 
+    +----------------------+----+-----------+-----+-----------+
+    |         Name         | LUT| Input Size| Bits| Total Bits|
+    +----------------------+----+-----------+-----+-----------+
+    |ap_NS_fsm             |  14|          3|    1|          3|
+    |m_axi_inout2_AWVALID  |   9|          2|    1|          2|
+    |m_axi_inout2_BREADY   |   9|          2|    1|          2|
+    |m_axi_inout2_WVALID   |   9|          2|    1|          2|
+    |m_axi_inout3_ARVALID  |   9|          2|    1|          2|
+    |m_axi_inout3_RREADY   |   9|          2|    1|          2|
+    +----------------------+----+-----------+-----+-----------+
+    |Total                 |  59|         13|    6|         13|
+    +----------------------+----+-----------+-----+-----------+
+
+    * Register: 
+    +---------------------------------------------------------------------+----+----+-----+-----------+
+    |                                 Name                                | FF | LUT| Bits| Const Bits|
+    +---------------------------------------------------------------------+----+----+-----+-----------+
+    |ap_CS_fsm                                                            |   2|   0|    2|          0|
+    |bound_reg_146                                                        |  11|   0|   14|          3|
+    |grp_apply_reuse_Pipeline_ln63_for_each_dim_block_fu_74_ap_start_reg  |   1|   0|    1|          0|
+    +---------------------------------------------------------------------+----+----+-----+-----------+
+    |Total                                                                |  14|   0|   17|          3|
+    +---------------------------------------------------------------------+----+----+-----+-----------+
+
+
+
+================================================================
+== Interface
+================================================================
+* Summary: 
++--------------------------------+-----+-----+------------+-----------------------+--------------+
+|            RTL Ports           | Dir | Bits|  Protocol  |     Source Object     |    C Type    |
++--------------------------------+-----+-----+------------+-----------------------+--------------+
+|ap_clk                          |   in|    1|  ap_ctrl_hs|            apply_reuse|  return value|
+|ap_rst                          |   in|    1|  ap_ctrl_hs|            apply_reuse|  return value|
+|ap_start                        |   in|    1|  ap_ctrl_hs|            apply_reuse|  return value|
+|ap_done                         |  out|    1|  ap_ctrl_hs|            apply_reuse|  return value|
+|ap_idle                         |  out|    1|  ap_ctrl_hs|            apply_reuse|  return value|
+|ap_ready                        |  out|    1|  ap_ctrl_hs|            apply_reuse|  return value|
+|m_axi_inout2_AWVALID            |  out|    1|       m_axi|                 inout2|       pointer|
+|m_axi_inout2_AWREADY            |   in|    1|       m_axi|                 inout2|       pointer|
+|m_axi_inout2_AWADDR             |  out|   64|       m_axi|                 inout2|       pointer|
+|m_axi_inout2_AWID               |  out|    1|       m_axi|                 inout2|       pointer|
+|m_axi_inout2_AWLEN              |  out|   32|       m_axi|                 inout2|       pointer|
+|m_axi_inout2_AWSIZE             |  out|    3|       m_axi|                 inout2|       pointer|
+|m_axi_inout2_AWBURST            |  out|    2|       m_axi|                 inout2|       pointer|
+|m_axi_inout2_AWLOCK             |  out|    2|       m_axi|                 inout2|       pointer|
+|m_axi_inout2_AWCACHE            |  out|    4|       m_axi|                 inout2|       pointer|
+|m_axi_inout2_AWPROT             |  out|    3|       m_axi|                 inout2|       pointer|
+|m_axi_inout2_AWQOS              |  out|    4|       m_axi|                 inout2|       pointer|
+|m_axi_inout2_AWREGION           |  out|    4|       m_axi|                 inout2|       pointer|
+|m_axi_inout2_AWUSER             |  out|    1|       m_axi|                 inout2|       pointer|
+|m_axi_inout2_WVALID             |  out|    1|       m_axi|                 inout2|       pointer|
+|m_axi_inout2_WREADY             |   in|    1|       m_axi|                 inout2|       pointer|
+|m_axi_inout2_WDATA              |  out|  256|       m_axi|                 inout2|       pointer|
+|m_axi_inout2_WSTRB              |  out|   32|       m_axi|                 inout2|       pointer|
+|m_axi_inout2_WLAST              |  out|    1|       m_axi|                 inout2|       pointer|
+|m_axi_inout2_WID                |  out|    1|       m_axi|                 inout2|       pointer|
+|m_axi_inout2_WUSER              |  out|    1|       m_axi|                 inout2|       pointer|
+|m_axi_inout2_ARVALID            |  out|    1|       m_axi|                 inout2|       pointer|
+|m_axi_inout2_ARREADY            |   in|    1|       m_axi|                 inout2|       pointer|
+|m_axi_inout2_ARADDR             |  out|   64|       m_axi|                 inout2|       pointer|
+|m_axi_inout2_ARID               |  out|    1|       m_axi|                 inout2|       pointer|
+|m_axi_inout2_ARLEN              |  out|   32|       m_axi|                 inout2|       pointer|
+|m_axi_inout2_ARSIZE             |  out|    3|       m_axi|                 inout2|       pointer|
+|m_axi_inout2_ARBURST            |  out|    2|       m_axi|                 inout2|       pointer|
+|m_axi_inout2_ARLOCK             |  out|    2|       m_axi|                 inout2|       pointer|
+|m_axi_inout2_ARCACHE            |  out|    4|       m_axi|                 inout2|       pointer|
+|m_axi_inout2_ARPROT             |  out|    3|       m_axi|                 inout2|       pointer|
+|m_axi_inout2_ARQOS              |  out|    4|       m_axi|                 inout2|       pointer|
+|m_axi_inout2_ARREGION           |  out|    4|       m_axi|                 inout2|       pointer|
+|m_axi_inout2_ARUSER             |  out|    1|       m_axi|                 inout2|       pointer|
+|m_axi_inout2_RVALID             |   in|    1|       m_axi|                 inout2|       pointer|
+|m_axi_inout2_RREADY             |  out|    1|       m_axi|                 inout2|       pointer|
+|m_axi_inout2_RDATA              |   in|  256|       m_axi|                 inout2|       pointer|
+|m_axi_inout2_RLAST              |   in|    1|       m_axi|                 inout2|       pointer|
+|m_axi_inout2_RID                |   in|    1|       m_axi|                 inout2|       pointer|
+|m_axi_inout2_RFIFONUM           |   in|    9|       m_axi|                 inout2|       pointer|
+|m_axi_inout2_RUSER              |   in|    1|       m_axi|                 inout2|       pointer|
+|m_axi_inout2_RRESP              |   in|    2|       m_axi|                 inout2|       pointer|
+|m_axi_inout2_BVALID             |   in|    1|       m_axi|                 inout2|       pointer|
+|m_axi_inout2_BREADY             |  out|    1|       m_axi|                 inout2|       pointer|
+|m_axi_inout2_BRESP              |   in|    2|       m_axi|                 inout2|       pointer|
+|m_axi_inout2_BID                |   in|    1|       m_axi|                 inout2|       pointer|
+|m_axi_inout2_BUSER              |   in|    1|       m_axi|                 inout2|       pointer|
+|x                               |   in|   64|     ap_none|                      x|        scalar|
+|m_axi_inout3_AWVALID            |  out|    1|       m_axi|                 inout3|       pointer|
+|m_axi_inout3_AWREADY            |   in|    1|       m_axi|                 inout3|       pointer|
+|m_axi_inout3_AWADDR             |  out|   64|       m_axi|                 inout3|       pointer|
+|m_axi_inout3_AWID               |  out|    1|       m_axi|                 inout3|       pointer|
+|m_axi_inout3_AWLEN              |  out|   32|       m_axi|                 inout3|       pointer|
+|m_axi_inout3_AWSIZE             |  out|    3|       m_axi|                 inout3|       pointer|
+|m_axi_inout3_AWBURST            |  out|    2|       m_axi|                 inout3|       pointer|
+|m_axi_inout3_AWLOCK             |  out|    2|       m_axi|                 inout3|       pointer|
+|m_axi_inout3_AWCACHE            |  out|    4|       m_axi|                 inout3|       pointer|
+|m_axi_inout3_AWPROT             |  out|    3|       m_axi|                 inout3|       pointer|
+|m_axi_inout3_AWQOS              |  out|    4|       m_axi|                 inout3|       pointer|
+|m_axi_inout3_AWREGION           |  out|    4|       m_axi|                 inout3|       pointer|
+|m_axi_inout3_AWUSER             |  out|    1|       m_axi|                 inout3|       pointer|
+|m_axi_inout3_WVALID             |  out|    1|       m_axi|                 inout3|       pointer|
+|m_axi_inout3_WREADY             |   in|    1|       m_axi|                 inout3|       pointer|
+|m_axi_inout3_WDATA              |  out|  256|       m_axi|                 inout3|       pointer|
+|m_axi_inout3_WSTRB              |  out|   32|       m_axi|                 inout3|       pointer|
+|m_axi_inout3_WLAST              |  out|    1|       m_axi|                 inout3|       pointer|
+|m_axi_inout3_WID                |  out|    1|       m_axi|                 inout3|       pointer|
+|m_axi_inout3_WUSER              |  out|    1|       m_axi|                 inout3|       pointer|
+|m_axi_inout3_ARVALID            |  out|    1|       m_axi|                 inout3|       pointer|
+|m_axi_inout3_ARREADY            |   in|    1|       m_axi|                 inout3|       pointer|
+|m_axi_inout3_ARADDR             |  out|   64|       m_axi|                 inout3|       pointer|
+|m_axi_inout3_ARID               |  out|    1|       m_axi|                 inout3|       pointer|
+|m_axi_inout3_ARLEN              |  out|   32|       m_axi|                 inout3|       pointer|
+|m_axi_inout3_ARSIZE             |  out|    3|       m_axi|                 inout3|       pointer|
+|m_axi_inout3_ARBURST            |  out|    2|       m_axi|                 inout3|       pointer|
+|m_axi_inout3_ARLOCK             |  out|    2|       m_axi|                 inout3|       pointer|
+|m_axi_inout3_ARCACHE            |  out|    4|       m_axi|                 inout3|       pointer|
+|m_axi_inout3_ARPROT             |  out|    3|       m_axi|                 inout3|       pointer|
+|m_axi_inout3_ARQOS              |  out|    4|       m_axi|                 inout3|       pointer|
+|m_axi_inout3_ARREGION           |  out|    4|       m_axi|                 inout3|       pointer|
+|m_axi_inout3_ARUSER             |  out|    1|       m_axi|                 inout3|       pointer|
+|m_axi_inout3_RVALID             |   in|    1|       m_axi|                 inout3|       pointer|
+|m_axi_inout3_RREADY             |  out|    1|       m_axi|                 inout3|       pointer|
+|m_axi_inout3_RDATA              |   in|  256|       m_axi|                 inout3|       pointer|
+|m_axi_inout3_RLAST              |   in|    1|       m_axi|                 inout3|       pointer|
+|m_axi_inout3_RID                |   in|    1|       m_axi|                 inout3|       pointer|
+|m_axi_inout3_RFIFONUM           |   in|    9|       m_axi|                 inout3|       pointer|
+|m_axi_inout3_RUSER              |   in|    1|       m_axi|                 inout3|       pointer|
+|m_axi_inout3_RRESP              |   in|    2|       m_axi|                 inout3|       pointer|
+|m_axi_inout3_BVALID             |   in|    1|       m_axi|                 inout3|       pointer|
+|m_axi_inout3_BREADY             |  out|    1|       m_axi|                 inout3|       pointer|
+|m_axi_inout3_BRESP              |   in|    2|       m_axi|                 inout3|       pointer|
+|m_axi_inout3_BID                |   in|    1|       m_axi|                 inout3|       pointer|
+|m_axi_inout3_BUSER              |   in|    1|       m_axi|                 inout3|       pointer|
+|cache_prev                      |   in|   64|     ap_none|             cache_prev|        scalar|
+|reuse_count                     |   in|    9|     ap_none|            reuse_count|       pointer|
+|reuse_tokens_address0           |  out|    9|   ap_memory|           reuse_tokens|         array|
+|reuse_tokens_ce0                |  out|    1|   ap_memory|           reuse_tokens|         array|
+|reuse_tokens_q0                 |   in|   32|   ap_memory|           reuse_tokens|         array|
+|reuse_tokens_address1           |  out|    9|   ap_memory|           reuse_tokens|         array|
+|reuse_tokens_ce1                |  out|    1|   ap_memory|           reuse_tokens|         array|
+|reuse_tokens_q1                 |   in|   32|   ap_memory|           reuse_tokens|         array|
+|p_ZL10reuse_srcs_0_address0     |  out|    9|   ap_memory|     p_ZL10reuse_srcs_0|         array|
+|p_ZL10reuse_srcs_0_ce0          |  out|    1|   ap_memory|     p_ZL10reuse_srcs_0|         array|
+|p_ZL10reuse_srcs_0_q0           |   in|   32|   ap_memory|     p_ZL10reuse_srcs_0|         array|
+|p_ZL10reuse_srcs_0_address1     |  out|    9|   ap_memory|     p_ZL10reuse_srcs_0|         array|
+|p_ZL10reuse_srcs_0_ce1          |  out|    1|   ap_memory|     p_ZL10reuse_srcs_0|         array|
+|p_ZL10reuse_srcs_0_q1           |   in|   32|   ap_memory|     p_ZL10reuse_srcs_0|         array|
+|p_ZL10reuse_srcs_1_address0     |  out|    9|   ap_memory|     p_ZL10reuse_srcs_1|         array|
+|p_ZL10reuse_srcs_1_ce0          |  out|    1|   ap_memory|     p_ZL10reuse_srcs_1|         array|
+|p_ZL10reuse_srcs_1_q0           |   in|   32|   ap_memory|     p_ZL10reuse_srcs_1|         array|
+|p_ZL10reuse_srcs_1_address1     |  out|    9|   ap_memory|     p_ZL10reuse_srcs_1|         array|
+|p_ZL10reuse_srcs_1_ce1          |  out|    1|   ap_memory|     p_ZL10reuse_srcs_1|         array|
+|p_ZL10reuse_srcs_1_q1           |   in|   32|   ap_memory|     p_ZL10reuse_srcs_1|         array|
+|p_ZL10reuse_srcs_2_address0     |  out|    9|   ap_memory|     p_ZL10reuse_srcs_2|         array|
+|p_ZL10reuse_srcs_2_ce0          |  out|    1|   ap_memory|     p_ZL10reuse_srcs_2|         array|
+|p_ZL10reuse_srcs_2_q0           |   in|   32|   ap_memory|     p_ZL10reuse_srcs_2|         array|
+|p_ZL10reuse_srcs_2_address1     |  out|    9|   ap_memory|     p_ZL10reuse_srcs_2|         array|
+|p_ZL10reuse_srcs_2_ce1          |  out|    1|   ap_memory|     p_ZL10reuse_srcs_2|         array|
+|p_ZL10reuse_srcs_2_q1           |   in|   32|   ap_memory|     p_ZL10reuse_srcs_2|         array|
+|p_ZL10reuse_srcs_3_address0     |  out|    9|   ap_memory|     p_ZL10reuse_srcs_3|         array|
+|p_ZL10reuse_srcs_3_ce0          |  out|    1|   ap_memory|     p_ZL10reuse_srcs_3|         array|
+|p_ZL10reuse_srcs_3_q0           |   in|   32|   ap_memory|     p_ZL10reuse_srcs_3|         array|
+|p_ZL10reuse_srcs_3_address1     |  out|    9|   ap_memory|     p_ZL10reuse_srcs_3|         array|
+|p_ZL10reuse_srcs_3_ce1          |  out|    1|   ap_memory|     p_ZL10reuse_srcs_3|         array|
+|p_ZL10reuse_srcs_3_q1           |   in|   32|   ap_memory|     p_ZL10reuse_srcs_3|         array|
+|p_ZL13reuse_weights_0_address0  |  out|    9|   ap_memory|  p_ZL13reuse_weights_0|         array|
+|p_ZL13reuse_weights_0_ce0       |  out|    1|   ap_memory|  p_ZL13reuse_weights_0|         array|
+|p_ZL13reuse_weights_0_q0        |   in|   23|   ap_memory|  p_ZL13reuse_weights_0|         array|
+|p_ZL13reuse_weights_1_address0  |  out|    9|   ap_memory|  p_ZL13reuse_weights_1|         array|
+|p_ZL13reuse_weights_1_ce0       |  out|    1|   ap_memory|  p_ZL13reuse_weights_1|         array|
+|p_ZL13reuse_weights_1_q0        |   in|   23|   ap_memory|  p_ZL13reuse_weights_1|         array|
+|p_ZL13reuse_weights_2_address0  |  out|    9|   ap_memory|  p_ZL13reuse_weights_2|         array|
+|p_ZL13reuse_weights_2_ce0       |  out|    1|   ap_memory|  p_ZL13reuse_weights_2|         array|
+|p_ZL13reuse_weights_2_q0        |   in|   23|   ap_memory|  p_ZL13reuse_weights_2|         array|
+|p_ZL13reuse_weights_3_address0  |  out|    9|   ap_memory|  p_ZL13reuse_weights_3|         array|
+|p_ZL13reuse_weights_3_ce0       |  out|    1|   ap_memory|  p_ZL13reuse_weights_3|         array|
+|p_ZL13reuse_weights_3_q0        |   in|   23|   ap_memory|  p_ZL13reuse_weights_3|         array|
++--------------------------------+-----+-----+------------+-----------------------+--------------+
+

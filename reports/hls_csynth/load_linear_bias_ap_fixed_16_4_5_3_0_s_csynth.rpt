@@ -1,0 +1,194 @@
+
+
+================================================================
+== Vitis HLS Report for 'load_linear_bias_ap_fixed_16_4_5_3_0_s'
+================================================================
+* Date:           Fri Nov 20 01:54:17 2026
+
+* Version:        2022.2 (Build 3670227 on Oct 13 2022)
+* Project:        vitis_hls_project
+* Solution:       solution1 (Vitis Kernel Flow Target)
+* Product family: zynquplus
+* Target device:  xczu9eg-ffvb1156-2-e
+
+
+================================================================
+== Performance Estimates
+================================================================
++ Timing: 
+    * Summary: 
+    +--------+---------+----------+------------+
+    |  Clock |  Target | Estimated| Uncertainty|
+    +--------+---------+----------+------------+
+    |ap_clk  |  3.33 ns|  2.433 ns|     0.90 ns|
+    +--------+---------+----------+------------+
+
++ Latency: 
+    * Summary: 
+    +---------+---------+----------+----------+-----+-----+---------+
+    |  Latency (cycles) |  Latency (absolute) |  Interval | Pipeline|
+    |   min   |   max   |    min   |    max   | min | max |   Type  |
+    +---------+---------+----------+----------+-----+-----+---------+
+    |       86|       86|  0.287 us|  0.287 us|   86|   86|       no|
+    +---------+---------+----------+----------+-----+-----+---------+
+
+    + Detail: 
+        * Instance: 
+        +----------------------------------------------------------------------------------+------------------------------------------------------------------------+---------+---------+-----------+-----------+-----+-----+---------+
+        |                                                                                  |                                                                        |  Latency (cycles) |   Latency (absolute)  |  Interval | Pipeline|
+        |                                     Instance                                     |                                 Module                                 |   min   |   max   |    min    |    max    | min | max |   Type  |
+        +----------------------------------------------------------------------------------+------------------------------------------------------------------------+---------+---------+-----------+-----------+-----+-----+---------+
+        |grp_load_linear_bias_ap_fixed_16_4_5_3_0_Pipeline_ln127_for_each_src_block_fu_53  |load_linear_bias_ap_fixed_16_4_5_3_0_Pipeline_ln127_for_each_src_block  |       15|       15|  49.995 ns|  49.995 ns|   15|   15|       no|
+        +----------------------------------------------------------------------------------+------------------------------------------------------------------------+---------+---------+-----------+-----------+-----+-----+---------+
+
+        * Loop: 
+        N/A
+
+
+
+================================================================
+== Utilization Estimates
+================================================================
+* Summary: 
++-----------------+---------+------+--------+--------+-----+
+|       Name      | BRAM_18K|  DSP |   FF   |   LUT  | URAM|
++-----------------+---------+------+--------+--------+-----+
+|DSP              |        -|     -|       -|       -|    -|
+|Expression       |        -|     -|       -|       -|    -|
+|FIFO             |        -|     -|       -|       -|    -|
+|Instance         |        -|     -|     274|      72|    -|
+|Memory           |        -|     -|       -|       -|    -|
+|Multiplexer      |        -|     -|       -|     518|    -|
+|Register         |        -|     -|     132|       -|    -|
++-----------------+---------+------+--------+--------+-----+
+|Total            |        0|     0|     406|     590|    0|
++-----------------+---------+------+--------+--------+-----+
+|Available        |     1824|  2520|  548160|  274080|    0|
++-----------------+---------+------+--------+--------+-----+
+|Utilization (%)  |        0|     0|      ~0|      ~0|    0|
++-----------------+---------+------+--------+--------+-----+
+
++ Detail: 
+    * Instance: 
+    +----------------------------------------------------------------------------------+------------------------------------------------------------------------+---------+----+-----+----+-----+
+    |                                     Instance                                     |                                 Module                                 | BRAM_18K| DSP|  FF | LUT| URAM|
+    +----------------------------------------------------------------------------------+------------------------------------------------------------------------+---------+----+-----+----+-----+
+    |grp_load_linear_bias_ap_fixed_16_4_5_3_0_Pipeline_ln127_for_each_src_block_fu_53  |load_linear_bias_ap_fixed_16_4_5_3_0_Pipeline_ln127_for_each_src_block  |        0|   0|  274|  72|    0|
+    +----------------------------------------------------------------------------------+------------------------------------------------------------------------+---------+----+-----+----+-----+
+    |Total                                                                             |                                                                        |        0|   0|  274|  72|    0|
+    +----------------------------------------------------------------------------------+------------------------------------------------------------------------+---------+----+-----+----+-----+
+
+    * DSP: 
+    N/A
+
+    * Memory: 
+    N/A
+
+    * FIFO: 
+    N/A
+
+    * Expression: 
+    N/A
+
+    * Multiplexer: 
+    +------------------------+-----+-----------+-----+-----------+
+    |          Name          | LUT | Input Size| Bits| Total Bits|
+    +------------------------+-----+-----------+-----+-----------+
+    |ap_NS_fsm               |  377|         73|    1|         73|
+    |m_axi_weights_ARADDR    |   14|          3|   64|        192|
+    |m_axi_weights_ARBURST   |    9|          2|    2|          4|
+    |m_axi_weights_ARCACHE   |    9|          2|    4|          8|
+    |m_axi_weights_ARID      |    9|          2|    1|          2|
+    |m_axi_weights_ARLEN     |   14|          3|   32|         96|
+    |m_axi_weights_ARLOCK    |    9|          2|    2|          4|
+    |m_axi_weights_ARPROT    |    9|          2|    3|          6|
+    |m_axi_weights_ARQOS     |    9|          2|    4|          8|
+    |m_axi_weights_ARREGION  |    9|          2|    4|          8|
+    |m_axi_weights_ARSIZE    |    9|          2|    3|          6|
+    |m_axi_weights_ARUSER    |    9|          2|    1|          2|
+    |m_axi_weights_ARVALID   |   14|          3|    1|          3|
+    |m_axi_weights_RREADY    |    9|          2|    1|          2|
+    |weights_blk_n_AR        |    9|          2|    1|          2|
+    +------------------------+-----+-----------+-----+-----------+
+    |Total                   |  518|        104|  124|        416|
+    +------------------------+-----+-----------+-----+-----------+
+
+    * Register: 
+    +-----------------------------------------------------------------------------------------------+----+----+-----+-----------+
+    |                                              Name                                             | FF | LUT| Bits| Const Bits|
+    +-----------------------------------------------------------------------------------------------+----+----+-----+-----------+
+    |ap_CS_fsm                                                                                      |  72|   0|   72|          0|
+    |grp_load_linear_bias_ap_fixed_16_4_5_3_0_Pipeline_ln127_for_each_src_block_fu_53_ap_start_reg  |   1|   0|    1|          0|
+    |trunc_ln_reg_83                                                                                |  59|   0|   59|          0|
+    +-----------------------------------------------------------------------------------------------+----+----+-----+-----------+
+    |Total                                                                                          | 132|   0|  132|          0|
+    +-----------------------------------------------------------------------------------------------+----+----+-----+-----------+
+
+
+
+================================================================
+== Interface
+================================================================
+* Summary: 
++------------------------+-----+-----+------------+---------------------------------------------+--------------+
+|        RTL Ports       | Dir | Bits|  Protocol  |                Source Object                |    C Type    |
++------------------------+-----+-----+------------+---------------------------------------------+--------------+
+|ap_clk                  |   in|    1|  ap_ctrl_hs|  load_linear_bias<ap_fixed<16, 4, 5, 3, 0> >|  return value|
+|ap_rst                  |   in|    1|  ap_ctrl_hs|  load_linear_bias<ap_fixed<16, 4, 5, 3, 0> >|  return value|
+|ap_start                |   in|    1|  ap_ctrl_hs|  load_linear_bias<ap_fixed<16, 4, 5, 3, 0> >|  return value|
+|ap_done                 |  out|    1|  ap_ctrl_hs|  load_linear_bias<ap_fixed<16, 4, 5, 3, 0> >|  return value|
+|ap_idle                 |  out|    1|  ap_ctrl_hs|  load_linear_bias<ap_fixed<16, 4, 5, 3, 0> >|  return value|
+|ap_ready                |  out|    1|  ap_ctrl_hs|  load_linear_bias<ap_fixed<16, 4, 5, 3, 0> >|  return value|
+|bias_dst_address0       |  out|    6|   ap_memory|                                     bias_dst|         array|
+|bias_dst_ce0            |  out|    1|   ap_memory|                                     bias_dst|         array|
+|bias_dst_we0            |  out|    1|   ap_memory|                                     bias_dst|         array|
+|bias_dst_d0             |  out|  272|   ap_memory|                                     bias_dst|         array|
+|m_axi_weights_AWVALID   |  out|    1|       m_axi|                                      weights|       pointer|
+|m_axi_weights_AWREADY   |   in|    1|       m_axi|                                      weights|       pointer|
+|m_axi_weights_AWADDR    |  out|   64|       m_axi|                                      weights|       pointer|
+|m_axi_weights_AWID      |  out|    1|       m_axi|                                      weights|       pointer|
+|m_axi_weights_AWLEN     |  out|   32|       m_axi|                                      weights|       pointer|
+|m_axi_weights_AWSIZE    |  out|    3|       m_axi|                                      weights|       pointer|
+|m_axi_weights_AWBURST   |  out|    2|       m_axi|                                      weights|       pointer|
+|m_axi_weights_AWLOCK    |  out|    2|       m_axi|                                      weights|       pointer|
+|m_axi_weights_AWCACHE   |  out|    4|       m_axi|                                      weights|       pointer|
+|m_axi_weights_AWPROT    |  out|    3|       m_axi|                                      weights|       pointer|
+|m_axi_weights_AWQOS     |  out|    4|       m_axi|                                      weights|       pointer|
+|m_axi_weights_AWREGION  |  out|    4|       m_axi|                                      weights|       pointer|
+|m_axi_weights_AWUSER    |  out|    1|       m_axi|                                      weights|       pointer|
+|m_axi_weights_WVALID    |  out|    1|       m_axi|                                      weights|       pointer|
+|m_axi_weights_WREADY    |   in|    1|       m_axi|                                      weights|       pointer|
+|m_axi_weights_WDATA     |  out|  256|       m_axi|                                      weights|       pointer|
+|m_axi_weights_WSTRB     |  out|   32|       m_axi|                                      weights|       pointer|
+|m_axi_weights_WLAST     |  out|    1|       m_axi|                                      weights|       pointer|
+|m_axi_weights_WID       |  out|    1|       m_axi|                                      weights|       pointer|
+|m_axi_weights_WUSER     |  out|    1|       m_axi|                                      weights|       pointer|
+|m_axi_weights_ARVALID   |  out|    1|       m_axi|                                      weights|       pointer|
+|m_axi_weights_ARREADY   |   in|    1|       m_axi|                                      weights|       pointer|
+|m_axi_weights_ARADDR    |  out|   64|       m_axi|                                      weights|       pointer|
+|m_axi_weights_ARID      |  out|    1|       m_axi|                                      weights|       pointer|
+|m_axi_weights_ARLEN     |  out|   32|       m_axi|                                      weights|       pointer|
+|m_axi_weights_ARSIZE    |  out|    3|       m_axi|                                      weights|       pointer|
+|m_axi_weights_ARBURST   |  out|    2|       m_axi|                                      weights|       pointer|
+|m_axi_weights_ARLOCK    |  out|    2|       m_axi|                                      weights|       pointer|
+|m_axi_weights_ARCACHE   |  out|    4|       m_axi|                                      weights|       pointer|
+|m_axi_weights_ARPROT    |  out|    3|       m_axi|                                      weights|       pointer|
+|m_axi_weights_ARQOS     |  out|    4|       m_axi|                                      weights|       pointer|
+|m_axi_weights_ARREGION  |  out|    4|       m_axi|                                      weights|       pointer|
+|m_axi_weights_ARUSER    |  out|    1|       m_axi|                                      weights|       pointer|
+|m_axi_weights_RVALID    |   in|    1|       m_axi|                                      weights|       pointer|
+|m_axi_weights_RREADY    |  out|    1|       m_axi|                                      weights|       pointer|
+|m_axi_weights_RDATA     |   in|  256|       m_axi|                                      weights|       pointer|
+|m_axi_weights_RLAST     |   in|    1|       m_axi|                                      weights|       pointer|
+|m_axi_weights_RID       |   in|    1|       m_axi|                                      weights|       pointer|
+|m_axi_weights_RFIFONUM  |   in|    9|       m_axi|                                      weights|       pointer|
+|m_axi_weights_RUSER     |   in|    1|       m_axi|                                      weights|       pointer|
+|m_axi_weights_RRESP     |   in|    2|       m_axi|                                      weights|       pointer|
+|m_axi_weights_BVALID    |   in|    1|       m_axi|                                      weights|       pointer|
+|m_axi_weights_BREADY    |  out|    1|       m_axi|                                      weights|       pointer|
+|m_axi_weights_BRESP     |   in|    2|       m_axi|                                      weights|       pointer|
+|m_axi_weights_BID       |   in|    1|       m_axi|                                      weights|       pointer|
+|m_axi_weights_BUSER     |   in|    1|       m_axi|                                      weights|       pointer|
+|bias_src                |   in|   64|     ap_none|                                     bias_src|        scalar|
++------------------------+-----+-----+------------+---------------------------------------------+--------------+
+

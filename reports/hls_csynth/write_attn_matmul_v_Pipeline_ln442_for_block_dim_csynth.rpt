@@ -1,0 +1,374 @@
+
+
+================================================================
+== Vitis HLS Report for 'write_attn_matmul_v_Pipeline_ln442_for_block_dim'
+================================================================
+* Date:           Fri Nov 20 01:56:20 2026
+
+* Version:        2022.2 (Build 3670227 on Oct 13 2022)
+* Project:        vitis_hls_project
+* Solution:       solution1 (Vitis Kernel Flow Target)
+* Product family: zynquplus
+* Target device:  xczu9eg-ffvb1156-2-e
+
+
+================================================================
+== Performance Estimates
+================================================================
++ Timing: 
+    * Summary: 
+    +--------+---------+----------+------------+
+    |  Clock |  Target | Estimated| Uncertainty|
+    +--------+---------+----------+------------+
+    |ap_clk  |  3.33 ns|  2.433 ns|     0.90 ns|
+    +--------+---------+----------+------------+
+
++ Latency: 
+    * Summary: 
+    +---------+---------+----------+-----------+-----+-------+---------+
+    |  Latency (cycles) |  Latency (absolute)  |   Interval  | Pipeline|
+    |   min   |   max   |    min   |    max    | min |  max  |   Type  |
+    +---------+---------+----------+-----------+-----+-------+---------+
+    |       97|    12001|  0.323 us|  39.999 us|   97|  12001|       no|
+    +---------+---------+----------+-----------+-----+-------+---------+
+
+    + Detail: 
+        * Instance: 
+        N/A
+
+        * Loop: 
+        +---------------------------------------------+---------+---------+----------+-----------+-----------+------------+----------+
+        |                                             |  Latency (cycles) | Iteration|  Initiation Interval  |    Trip    |          |
+        |                  Loop Name                  |   min   |   max   |  Latency |  achieved |   target  |    Count   | Pipelined|
+        +---------------------------------------------+---------+---------+----------+-----------+-----------+------------+----------+
+        |- _ln438_for_each_slot__ln442_for_block_dim  |       95|    11999|        73|          1|          1|  24 ~ 11928|       yes|
+        +---------------------------------------------+---------+---------+----------+-----------+-----------+------------+----------+
+
+
+
+================================================================
+== Utilization Estimates
+================================================================
+* Summary: 
++-----------------+---------+------+--------+--------+-----+
+|       Name      | BRAM_18K|  DSP |   FF   |   LUT  | URAM|
++-----------------+---------+------+--------+--------+-----+
+|DSP              |        -|     -|       -|       -|    -|
+|Expression       |        -|     -|       0|     317|    -|
+|FIFO             |        -|     -|       -|       -|    -|
+|Instance         |        -|     -|       -|       -|    -|
+|Memory           |        -|     -|       -|       -|    -|
+|Multiplexer      |        -|     -|       -|     108|    -|
+|Register         |        -|     -|     749|      96|    -|
++-----------------+---------+------+--------+--------+-----+
+|Total            |        0|     0|     749|     521|    0|
++-----------------+---------+------+--------+--------+-----+
+|Available        |     1824|  2520|  548160|  274080|    0|
++-----------------+---------+------+--------+--------+-----+
+|Utilization (%)  |        0|     0|      ~0|      ~0|    0|
++-----------------+---------+------+--------+--------+-----+
+
++ Detail: 
+    * Instance: 
+    N/A
+
+    * DSP: 
+    N/A
+
+    * Memory: 
+    N/A
+
+    * FIFO: 
+    N/A
+
+    * Expression: 
+    +------------------------------------+----------+----+---+----+------------+------------+
+    |            Variable Name           | Operation| DSP| FF| LUT| Bitwidth P0| Bitwidth P1|
+    +------------------------------------+----------+----+---+----+------------+------------+
+    |add_ln438_1_fu_354_p2               |         +|   0|  0|  71|          64|          64|
+    |add_ln438_2_fu_215_p2               |         +|   0|  0|  21|          14|           1|
+    |add_ln438_fu_221_p2                 |         +|   0|  0|  16|           9|           1|
+    |add_ln442_fu_252_p2                 |         +|   0|  0|  12|           5|           1|
+    |sub_ln442_1_fu_337_p2               |         -|   0|  0|  50|          43|          43|
+    |sub_ln442_fu_309_p2                 |         -|   0|  0|  50|          43|          43|
+    |ap_block_state4_io                  |       and|   0|  0|   2|           1|           1|
+    |ap_block_state73_pp0_stage0_iter72  |       and|   0|  0|   2|           1|           1|
+    |ap_condition_1017                   |       and|   0|  0|   2|           1|           1|
+    |icmp_ln438_fu_209_p2                |      icmp|   0|  0|  12|          14|          14|
+    |icmp_ln442_1_fu_266_p2              |      icmp|   0|  0|   9|           5|           5|
+    |icmp_ln442_fu_227_p2                |      icmp|   0|  0|   9|           5|           5|
+    |ap_block_pp0_stage0_01001           |        or|   0|  0|   2|           1|           1|
+    |ap_block_pp0_stage0_11001           |        or|   0|  0|   2|           1|           1|
+    |or_ln438_fu_233_p2                  |        or|   0|  0|   2|           1|           1|
+    |select_ln438_1_fu_244_p3            |    select|   0|  0|   9|           1|           9|
+    |select_ln438_fu_343_p3              |    select|   0|  0|  39|           1|          43|
+    |select_ln442_fu_258_p3              |    select|   0|  0|   5|           1|           1|
+    |ap_enable_pp0                       |       xor|   0|  0|   2|           1|           2|
+    +------------------------------------+----------+----+---+----+------------+------------+
+    |Total                               |          |   0|  0| 317|         212|         238|
+    +------------------------------------+----------+----+---+----+------------+------------+
+
+    * Multiplexer: 
+    +--------------------------------------+----+-----------+-----+-----------+
+    |                 Name                 | LUT| Input Size| Bits| Total Bits|
+    +--------------------------------------+----+-----------+-----+-----------+
+    |ap_done_int                           |   9|          2|    1|          2|
+    |ap_enable_reg_pp0_iter3               |   9|          2|    1|          2|
+    |ap_sig_allocacmp_dim_block_2          |   9|          2|    5|         10|
+    |ap_sig_allocacmp_indvar_flatten_load  |   9|          2|   14|         28|
+    |ap_sig_allocacmp_slot_1               |   9|          2|    9|         18|
+    |attn_matmul_v_stream_blk_n            |   9|          2|    1|          2|
+    |dim_block_fu_94                       |   9|          2|    5|         10|
+    |indvar_flatten_fu_102                 |   9|          2|   14|         28|
+    |inout1_blk_n_AW                       |   9|          2|    1|          2|
+    |inout1_blk_n_B                        |   9|          2|    1|          2|
+    |inout1_blk_n_W                        |   9|          2|    1|          2|
+    |slot_fu_98                            |   9|          2|    9|         18|
+    +--------------------------------------+----+-----------+-----+-----------+
+    |Total                                 | 108|         24|   62|        124|
+    +--------------------------------------+----+-----------+-----+-----------+
+
+    * Register: 
+    +-----------------------------------+-----+----+-----+-----------+
+    |                Name               |  FF | LUT| Bits| Const Bits|
+    +-----------------------------------+-----+----+-----+-----------+
+    |ap_CS_fsm                          |    1|   0|    1|          0|
+    |ap_done_reg                        |    1|   0|    1|          0|
+    |ap_enable_reg_pp0_iter1            |    1|   0|    1|          0|
+    |ap_enable_reg_pp0_iter10           |    1|   0|    1|          0|
+    |ap_enable_reg_pp0_iter11           |    1|   0|    1|          0|
+    |ap_enable_reg_pp0_iter12           |    1|   0|    1|          0|
+    |ap_enable_reg_pp0_iter13           |    1|   0|    1|          0|
+    |ap_enable_reg_pp0_iter14           |    1|   0|    1|          0|
+    |ap_enable_reg_pp0_iter15           |    1|   0|    1|          0|
+    |ap_enable_reg_pp0_iter16           |    1|   0|    1|          0|
+    |ap_enable_reg_pp0_iter17           |    1|   0|    1|          0|
+    |ap_enable_reg_pp0_iter18           |    1|   0|    1|          0|
+    |ap_enable_reg_pp0_iter19           |    1|   0|    1|          0|
+    |ap_enable_reg_pp0_iter2            |    1|   0|    1|          0|
+    |ap_enable_reg_pp0_iter20           |    1|   0|    1|          0|
+    |ap_enable_reg_pp0_iter21           |    1|   0|    1|          0|
+    |ap_enable_reg_pp0_iter22           |    1|   0|    1|          0|
+    |ap_enable_reg_pp0_iter23           |    1|   0|    1|          0|
+    |ap_enable_reg_pp0_iter24           |    1|   0|    1|          0|
+    |ap_enable_reg_pp0_iter25           |    1|   0|    1|          0|
+    |ap_enable_reg_pp0_iter26           |    1|   0|    1|          0|
+    |ap_enable_reg_pp0_iter27           |    1|   0|    1|          0|
+    |ap_enable_reg_pp0_iter28           |    1|   0|    1|          0|
+    |ap_enable_reg_pp0_iter29           |    1|   0|    1|          0|
+    |ap_enable_reg_pp0_iter3            |    1|   0|    1|          0|
+    |ap_enable_reg_pp0_iter30           |    1|   0|    1|          0|
+    |ap_enable_reg_pp0_iter31           |    1|   0|    1|          0|
+    |ap_enable_reg_pp0_iter32           |    1|   0|    1|          0|
+    |ap_enable_reg_pp0_iter33           |    1|   0|    1|          0|
+    |ap_enable_reg_pp0_iter34           |    1|   0|    1|          0|
+    |ap_enable_reg_pp0_iter35           |    1|   0|    1|          0|
+    |ap_enable_reg_pp0_iter36           |    1|   0|    1|          0|
+    |ap_enable_reg_pp0_iter37           |    1|   0|    1|          0|
+    |ap_enable_reg_pp0_iter38           |    1|   0|    1|          0|
+    |ap_enable_reg_pp0_iter39           |    1|   0|    1|          0|
+    |ap_enable_reg_pp0_iter4            |    1|   0|    1|          0|
+    |ap_enable_reg_pp0_iter40           |    1|   0|    1|          0|
+    |ap_enable_reg_pp0_iter41           |    1|   0|    1|          0|
+    |ap_enable_reg_pp0_iter42           |    1|   0|    1|          0|
+    |ap_enable_reg_pp0_iter43           |    1|   0|    1|          0|
+    |ap_enable_reg_pp0_iter44           |    1|   0|    1|          0|
+    |ap_enable_reg_pp0_iter45           |    1|   0|    1|          0|
+    |ap_enable_reg_pp0_iter46           |    1|   0|    1|          0|
+    |ap_enable_reg_pp0_iter47           |    1|   0|    1|          0|
+    |ap_enable_reg_pp0_iter48           |    1|   0|    1|          0|
+    |ap_enable_reg_pp0_iter49           |    1|   0|    1|          0|
+    |ap_enable_reg_pp0_iter5            |    1|   0|    1|          0|
+    |ap_enable_reg_pp0_iter50           |    1|   0|    1|          0|
+    |ap_enable_reg_pp0_iter51           |    1|   0|    1|          0|
+    |ap_enable_reg_pp0_iter52           |    1|   0|    1|          0|
+    |ap_enable_reg_pp0_iter53           |    1|   0|    1|          0|
+    |ap_enable_reg_pp0_iter54           |    1|   0|    1|          0|
+    |ap_enable_reg_pp0_iter55           |    1|   0|    1|          0|
+    |ap_enable_reg_pp0_iter56           |    1|   0|    1|          0|
+    |ap_enable_reg_pp0_iter57           |    1|   0|    1|          0|
+    |ap_enable_reg_pp0_iter58           |    1|   0|    1|          0|
+    |ap_enable_reg_pp0_iter59           |    1|   0|    1|          0|
+    |ap_enable_reg_pp0_iter6            |    1|   0|    1|          0|
+    |ap_enable_reg_pp0_iter60           |    1|   0|    1|          0|
+    |ap_enable_reg_pp0_iter61           |    1|   0|    1|          0|
+    |ap_enable_reg_pp0_iter62           |    1|   0|    1|          0|
+    |ap_enable_reg_pp0_iter63           |    1|   0|    1|          0|
+    |ap_enable_reg_pp0_iter64           |    1|   0|    1|          0|
+    |ap_enable_reg_pp0_iter65           |    1|   0|    1|          0|
+    |ap_enable_reg_pp0_iter66           |    1|   0|    1|          0|
+    |ap_enable_reg_pp0_iter67           |    1|   0|    1|          0|
+    |ap_enable_reg_pp0_iter68           |    1|   0|    1|          0|
+    |ap_enable_reg_pp0_iter69           |    1|   0|    1|          0|
+    |ap_enable_reg_pp0_iter7            |    1|   0|    1|          0|
+    |ap_enable_reg_pp0_iter70           |    1|   0|    1|          0|
+    |ap_enable_reg_pp0_iter71           |    1|   0|    1|          0|
+    |ap_enable_reg_pp0_iter72           |    1|   0|    1|          0|
+    |ap_enable_reg_pp0_iter8            |    1|   0|    1|          0|
+    |ap_enable_reg_pp0_iter9            |    1|   0|    1|          0|
+    |ap_loop_exit_ready_pp0_iter10_reg  |    1|   0|    1|          0|
+    |ap_loop_exit_ready_pp0_iter11_reg  |    1|   0|    1|          0|
+    |ap_loop_exit_ready_pp0_iter12_reg  |    1|   0|    1|          0|
+    |ap_loop_exit_ready_pp0_iter13_reg  |    1|   0|    1|          0|
+    |ap_loop_exit_ready_pp0_iter14_reg  |    1|   0|    1|          0|
+    |ap_loop_exit_ready_pp0_iter15_reg  |    1|   0|    1|          0|
+    |ap_loop_exit_ready_pp0_iter16_reg  |    1|   0|    1|          0|
+    |ap_loop_exit_ready_pp0_iter17_reg  |    1|   0|    1|          0|
+    |ap_loop_exit_ready_pp0_iter18_reg  |    1|   0|    1|          0|
+    |ap_loop_exit_ready_pp0_iter19_reg  |    1|   0|    1|          0|
+    |ap_loop_exit_ready_pp0_iter1_reg   |    1|   0|    1|          0|
+    |ap_loop_exit_ready_pp0_iter20_reg  |    1|   0|    1|          0|
+    |ap_loop_exit_ready_pp0_iter21_reg  |    1|   0|    1|          0|
+    |ap_loop_exit_ready_pp0_iter22_reg  |    1|   0|    1|          0|
+    |ap_loop_exit_ready_pp0_iter23_reg  |    1|   0|    1|          0|
+    |ap_loop_exit_ready_pp0_iter24_reg  |    1|   0|    1|          0|
+    |ap_loop_exit_ready_pp0_iter25_reg  |    1|   0|    1|          0|
+    |ap_loop_exit_ready_pp0_iter26_reg  |    1|   0|    1|          0|
+    |ap_loop_exit_ready_pp0_iter27_reg  |    1|   0|    1|          0|
+    |ap_loop_exit_ready_pp0_iter28_reg  |    1|   0|    1|          0|
+    |ap_loop_exit_ready_pp0_iter29_reg  |    1|   0|    1|          0|
+    |ap_loop_exit_ready_pp0_iter2_reg   |    1|   0|    1|          0|
+    |ap_loop_exit_ready_pp0_iter30_reg  |    1|   0|    1|          0|
+    |ap_loop_exit_ready_pp0_iter31_reg  |    1|   0|    1|          0|
+    |ap_loop_exit_ready_pp0_iter32_reg  |    1|   0|    1|          0|
+    |ap_loop_exit_ready_pp0_iter33_reg  |    1|   0|    1|          0|
+    |ap_loop_exit_ready_pp0_iter34_reg  |    1|   0|    1|          0|
+    |ap_loop_exit_ready_pp0_iter35_reg  |    1|   0|    1|          0|
+    |ap_loop_exit_ready_pp0_iter36_reg  |    1|   0|    1|          0|
+    |ap_loop_exit_ready_pp0_iter37_reg  |    1|   0|    1|          0|
+    |ap_loop_exit_ready_pp0_iter38_reg  |    1|   0|    1|          0|
+    |ap_loop_exit_ready_pp0_iter39_reg  |    1|   0|    1|          0|
+    |ap_loop_exit_ready_pp0_iter3_reg   |    1|   0|    1|          0|
+    |ap_loop_exit_ready_pp0_iter40_reg  |    1|   0|    1|          0|
+    |ap_loop_exit_ready_pp0_iter41_reg  |    1|   0|    1|          0|
+    |ap_loop_exit_ready_pp0_iter42_reg  |    1|   0|    1|          0|
+    |ap_loop_exit_ready_pp0_iter43_reg  |    1|   0|    1|          0|
+    |ap_loop_exit_ready_pp0_iter44_reg  |    1|   0|    1|          0|
+    |ap_loop_exit_ready_pp0_iter45_reg  |    1|   0|    1|          0|
+    |ap_loop_exit_ready_pp0_iter46_reg  |    1|   0|    1|          0|
+    |ap_loop_exit_ready_pp0_iter47_reg  |    1|   0|    1|          0|
+    |ap_loop_exit_ready_pp0_iter48_reg  |    1|   0|    1|          0|
+    |ap_loop_exit_ready_pp0_iter49_reg  |    1|   0|    1|          0|
+    |ap_loop_exit_ready_pp0_iter4_reg   |    1|   0|    1|          0|
+    |ap_loop_exit_ready_pp0_iter50_reg  |    1|   0|    1|          0|
+    |ap_loop_exit_ready_pp0_iter51_reg  |    1|   0|    1|          0|
+    |ap_loop_exit_ready_pp0_iter52_reg  |    1|   0|    1|          0|
+    |ap_loop_exit_ready_pp0_iter53_reg  |    1|   0|    1|          0|
+    |ap_loop_exit_ready_pp0_iter54_reg  |    1|   0|    1|          0|
+    |ap_loop_exit_ready_pp0_iter55_reg  |    1|   0|    1|          0|
+    |ap_loop_exit_ready_pp0_iter56_reg  |    1|   0|    1|          0|
+    |ap_loop_exit_ready_pp0_iter57_reg  |    1|   0|    1|          0|
+    |ap_loop_exit_ready_pp0_iter58_reg  |    1|   0|    1|          0|
+    |ap_loop_exit_ready_pp0_iter59_reg  |    1|   0|    1|          0|
+    |ap_loop_exit_ready_pp0_iter5_reg   |    1|   0|    1|          0|
+    |ap_loop_exit_ready_pp0_iter60_reg  |    1|   0|    1|          0|
+    |ap_loop_exit_ready_pp0_iter61_reg  |    1|   0|    1|          0|
+    |ap_loop_exit_ready_pp0_iter62_reg  |    1|   0|    1|          0|
+    |ap_loop_exit_ready_pp0_iter63_reg  |    1|   0|    1|          0|
+    |ap_loop_exit_ready_pp0_iter64_reg  |    1|   0|    1|          0|
+    |ap_loop_exit_ready_pp0_iter65_reg  |    1|   0|    1|          0|
+    |ap_loop_exit_ready_pp0_iter66_reg  |    1|   0|    1|          0|
+    |ap_loop_exit_ready_pp0_iter67_reg  |    1|   0|    1|          0|
+    |ap_loop_exit_ready_pp0_iter68_reg  |    1|   0|    1|          0|
+    |ap_loop_exit_ready_pp0_iter69_reg  |    1|   0|    1|          0|
+    |ap_loop_exit_ready_pp0_iter6_reg   |    1|   0|    1|          0|
+    |ap_loop_exit_ready_pp0_iter70_reg  |    1|   0|    1|          0|
+    |ap_loop_exit_ready_pp0_iter71_reg  |    1|   0|    1|          0|
+    |ap_loop_exit_ready_pp0_iter7_reg   |    1|   0|    1|          0|
+    |ap_loop_exit_ready_pp0_iter8_reg   |    1|   0|    1|          0|
+    |ap_loop_exit_ready_pp0_iter9_reg   |    1|   0|    1|          0|
+    |attn_matmul_v_stream_read_reg_460  |  256|   0|  256|          0|
+    |dim_block_fu_94                    |    5|   0|    5|          0|
+    |expert_queues_1_load_reg_444       |   32|   0|   32|          0|
+    |icmp_ln438_reg_416                 |    1|   0|    1|          0|
+    |icmp_ln442_1_reg_434               |    1|   0|    1|          0|
+    |icmp_ln442_reg_420                 |    1|   0|    1|          0|
+    |icmp_ln442_reg_420_pp0_iter1_reg   |    1|   0|    1|          0|
+    |indvar_flatten_fu_102              |   14|   0|   14|          0|
+    |or_ln438_reg_425                   |    1|   0|    1|          0|
+    |patch_reg_438                      |   32|   0|   32|          0|
+    |sext_ln442_mid2_v_reg_450          |   59|   0|   59|          0|
+    |slot_fu_98                         |    9|   0|    9|          0|
+    |icmp_ln438_reg_416                 |   64|  32|    1|          0|
+    |icmp_ln442_1_reg_434               |   64|  32|    1|          0|
+    |or_ln438_reg_425                   |   64|  32|    1|          0|
+    +-----------------------------------+-----+----+-----+-----------+
+    |Total                              |  749|  96|  560|          0|
+    +-----------------------------------+-----+----+-----+-----------+
+
+
+
+================================================================
+== Interface
+================================================================
+* Summary: 
++-------------------------------------+-----+-----+------------+---------------------------------------------------+--------------+
+|              RTL Ports              | Dir | Bits|  Protocol  |                   Source Object                   |    C Type    |
++-------------------------------------+-----+-----+------------+---------------------------------------------------+--------------+
+|ap_clk                               |   in|    1|  ap_ctrl_hs|  write_attn_matmul_v_Pipeline__ln442_for_block_dim|  return value|
+|ap_rst                               |   in|    1|  ap_ctrl_hs|  write_attn_matmul_v_Pipeline__ln442_for_block_dim|  return value|
+|ap_start                             |   in|    1|  ap_ctrl_hs|  write_attn_matmul_v_Pipeline__ln442_for_block_dim|  return value|
+|ap_done                              |  out|    1|  ap_ctrl_hs|  write_attn_matmul_v_Pipeline__ln442_for_block_dim|  return value|
+|ap_idle                              |  out|    1|  ap_ctrl_hs|  write_attn_matmul_v_Pipeline__ln442_for_block_dim|  return value|
+|ap_ready                             |  out|    1|  ap_ctrl_hs|  write_attn_matmul_v_Pipeline__ln442_for_block_dim|  return value|
+|m_axi_inout1_AWVALID                 |  out|    1|       m_axi|                                             inout1|       pointer|
+|m_axi_inout1_AWREADY                 |   in|    1|       m_axi|                                             inout1|       pointer|
+|m_axi_inout1_AWADDR                  |  out|   64|       m_axi|                                             inout1|       pointer|
+|m_axi_inout1_AWID                    |  out|    1|       m_axi|                                             inout1|       pointer|
+|m_axi_inout1_AWLEN                   |  out|   32|       m_axi|                                             inout1|       pointer|
+|m_axi_inout1_AWSIZE                  |  out|    3|       m_axi|                                             inout1|       pointer|
+|m_axi_inout1_AWBURST                 |  out|    2|       m_axi|                                             inout1|       pointer|
+|m_axi_inout1_AWLOCK                  |  out|    2|       m_axi|                                             inout1|       pointer|
+|m_axi_inout1_AWCACHE                 |  out|    4|       m_axi|                                             inout1|       pointer|
+|m_axi_inout1_AWPROT                  |  out|    3|       m_axi|                                             inout1|       pointer|
+|m_axi_inout1_AWQOS                   |  out|    4|       m_axi|                                             inout1|       pointer|
+|m_axi_inout1_AWREGION                |  out|    4|       m_axi|                                             inout1|       pointer|
+|m_axi_inout1_AWUSER                  |  out|    1|       m_axi|                                             inout1|       pointer|
+|m_axi_inout1_WVALID                  |  out|    1|       m_axi|                                             inout1|       pointer|
+|m_axi_inout1_WREADY                  |   in|    1|       m_axi|                                             inout1|       pointer|
+|m_axi_inout1_WDATA                   |  out|  256|       m_axi|                                             inout1|       pointer|
+|m_axi_inout1_WSTRB                   |  out|   32|       m_axi|                                             inout1|       pointer|
+|m_axi_inout1_WLAST                   |  out|    1|       m_axi|                                             inout1|       pointer|
+|m_axi_inout1_WID                     |  out|    1|       m_axi|                                             inout1|       pointer|
+|m_axi_inout1_WUSER                   |  out|    1|       m_axi|                                             inout1|       pointer|
+|m_axi_inout1_ARVALID                 |  out|    1|       m_axi|                                             inout1|       pointer|
+|m_axi_inout1_ARREADY                 |   in|    1|       m_axi|                                             inout1|       pointer|
+|m_axi_inout1_ARADDR                  |  out|   64|       m_axi|                                             inout1|       pointer|
+|m_axi_inout1_ARID                    |  out|    1|       m_axi|                                             inout1|       pointer|
+|m_axi_inout1_ARLEN                   |  out|   32|       m_axi|                                             inout1|       pointer|
+|m_axi_inout1_ARSIZE                  |  out|    3|       m_axi|                                             inout1|       pointer|
+|m_axi_inout1_ARBURST                 |  out|    2|       m_axi|                                             inout1|       pointer|
+|m_axi_inout1_ARLOCK                  |  out|    2|       m_axi|                                             inout1|       pointer|
+|m_axi_inout1_ARCACHE                 |  out|    4|       m_axi|                                             inout1|       pointer|
+|m_axi_inout1_ARPROT                  |  out|    3|       m_axi|                                             inout1|       pointer|
+|m_axi_inout1_ARQOS                   |  out|    4|       m_axi|                                             inout1|       pointer|
+|m_axi_inout1_ARREGION                |  out|    4|       m_axi|                                             inout1|       pointer|
+|m_axi_inout1_ARUSER                  |  out|    1|       m_axi|                                             inout1|       pointer|
+|m_axi_inout1_RVALID                  |   in|    1|       m_axi|                                             inout1|       pointer|
+|m_axi_inout1_RREADY                  |  out|    1|       m_axi|                                             inout1|       pointer|
+|m_axi_inout1_RDATA                   |   in|  256|       m_axi|                                             inout1|       pointer|
+|m_axi_inout1_RLAST                   |   in|    1|       m_axi|                                             inout1|       pointer|
+|m_axi_inout1_RID                     |   in|    1|       m_axi|                                             inout1|       pointer|
+|m_axi_inout1_RFIFONUM                |   in|    9|       m_axi|                                             inout1|       pointer|
+|m_axi_inout1_RUSER                   |   in|    1|       m_axi|                                             inout1|       pointer|
+|m_axi_inout1_RRESP                   |   in|    2|       m_axi|                                             inout1|       pointer|
+|m_axi_inout1_BVALID                  |   in|    1|       m_axi|                                             inout1|       pointer|
+|m_axi_inout1_BREADY                  |  out|    1|       m_axi|                                             inout1|       pointer|
+|m_axi_inout1_BRESP                   |   in|    2|       m_axi|                                             inout1|       pointer|
+|m_axi_inout1_BID                     |   in|    1|       m_axi|                                             inout1|       pointer|
+|m_axi_inout1_BUSER                   |   in|    1|       m_axi|                                             inout1|       pointer|
+|attn_matmul_v_stream_dout            |   in|  256|     ap_fifo|                               attn_matmul_v_stream|       pointer|
+|attn_matmul_v_stream_num_data_valid  |   in|    2|     ap_fifo|                               attn_matmul_v_stream|       pointer|
+|attn_matmul_v_stream_fifo_cap        |   in|    2|     ap_fifo|                               attn_matmul_v_stream|       pointer|
+|attn_matmul_v_stream_empty_n         |   in|    1|     ap_fifo|                               attn_matmul_v_stream|       pointer|
+|attn_matmul_v_stream_read            |  out|    1|     ap_fifo|                               attn_matmul_v_stream|       pointer|
+|bound                                |   in|   14|     ap_none|                                              bound|        scalar|
+|attn_matmul_v_load                   |   in|   64|     ap_none|                                 attn_matmul_v_load|        scalar|
+|expert_queues_1_address0             |  out|    9|   ap_memory|                                    expert_queues_1|         array|
+|expert_queues_1_ce0                  |  out|    1|   ap_memory|                                    expert_queues_1|         array|
+|expert_queues_1_q0                   |   in|   32|   ap_memory|                                    expert_queues_1|         array|
+|expert_queues_1_address1             |  out|    9|   ap_memory|                                    expert_queues_1|         array|
+|expert_queues_1_ce1                  |  out|    1|   ap_memory|                                    expert_queues_1|         array|
+|expert_queues_1_q1                   |   in|   32|   ap_memory|                                    expert_queues_1|         array|
++-------------------------------------+-----+-----+------------+---------------------------------------------------+--------------+
+
